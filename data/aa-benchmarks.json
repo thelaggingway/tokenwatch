@@ -1,13 +1,13 @@
 {
   "_meta": {
-    "fetched_at": "2026-11-23T17:05:37.961Z",
+    "fetched_at": "2026-11-30T18:02:14.039Z",
     "source": "artificialanalysis.ai/api/v2/language/models/free",
-    "count": 116
+    "count": 117
   },
   "models": [
     {
       "slug": "claude-sonnet-5-5-medium",
-      "intelligence_index": 30.8,
+      "intelligence_index": 30.9,
       "coding_index": null,
       "agentic_index": null
     },
@@ -25,7 +25,7 @@
     },
     {
       "slug": "gpt-6-1-sol-xhigh",
-      "intelligence_index": 52.5,
+      "intelligence_index": 52.4,
       "coding_index": null,
       "agentic_index": null
     },
@@ -36,7 +36,7 @@
       "agentic_index": null
     },
     {
-      "slug": "step-5",
+      "slug": "step-5-preview",
       "intelligence_index": 28.5,
       "coding_index": null,
       "agentic_index": null
@@ -48,14 +48,14 @@
       "agentic_index": null
     },
     {
-      "slug": "granite-4-2-3b",
-      "intelligence_index": 4.7,
+      "slug": "claude-fable-5-2-medium",
+      "intelligence_index": 56.3,
       "coding_index": null,
       "agentic_index": null
     },
     {
-      "slug": "claude-fable-5-2-medium",
-      "intelligence_index": 56.4,
+      "slug": "ernie-5-5-flash",
+      "intelligence_index": 31.3,
       "coding_index": null,
       "agentic_index": null
     },
@@ -67,19 +67,13 @@
     },
     {
       "slug": "gemini-4-carbon-medium",
-      "intelligence_index": 58.3,
+      "intelligence_index": 58.4,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "inkling",
       "intelligence_index": 12.5,
-      "coding_index": null,
-      "agentic_index": null
-    },
-    {
-      "slug": "granite-4-2-30b",
-      "intelligence_index": 5.5,
       "coding_index": null,
       "agentic_index": null
     },
@@ -91,13 +85,25 @@
     },
     {
       "slug": "mimo-v2-6-flash",
-      "intelligence_index": 26.7,
+      "intelligence_index": 26.8,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "solar-pro4",
       "intelligence_index": 14.2,
+      "coding_index": null,
+      "agentic_index": null
+    },
+    {
+      "slug": "step-5",
+      "intelligence_index": 40.4,
+      "coding_index": null,
+      "agentic_index": null
+    },
+    {
+      "slug": "quasar-1-2-358b",
+      "intelligence_index": 23.1,
       "coding_index": null,
       "agentic_index": null
     },
@@ -109,7 +115,7 @@
     },
     {
       "slug": "glm-5-3-flash",
-      "intelligence_index": 27.8,
+      "intelligence_index": 27.7,
       "coding_index": null,
       "agentic_index": null
     },
@@ -127,13 +133,13 @@
     },
     {
       "slug": "gpt-6-astra-xhigh",
-      "intelligence_index": 55.3,
+      "intelligence_index": 55.4,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "claude-haiku-5-5-high",
-      "intelligence_index": 29.9,
+      "intelligence_index": 30,
       "coding_index": null,
       "agentic_index": null
     },
@@ -163,7 +169,7 @@
     },
     {
       "slug": "minimax-m3",
-      "intelligence_index": 18.9,
+      "intelligence_index": 19,
       "coding_index": null,
       "agentic_index": null
     },
@@ -175,7 +181,7 @@
     },
     {
       "slug": "gpt-6-2-sol-xhigh",
-      "intelligence_index": 55.7,
+      "intelligence_index": 55.6,
       "coding_index": null,
       "agentic_index": null
     },
@@ -223,7 +229,7 @@
     },
     {
       "slug": "mistral-large-4-preview",
-      "intelligence_index": 25.3,
+      "intelligence_index": 25.2,
       "coding_index": null,
       "agentic_index": null
     },
@@ -265,7 +271,7 @@
     },
     {
       "slug": "claude-fable-5-1",
-      "intelligence_index": 49.2,
+      "intelligence_index": 49.3,
       "coding_index": null,
       "agentic_index": null
     },
@@ -301,7 +307,7 @@
     },
     {
       "slug": "gemini-4-argon-medium",
-      "intelligence_index": 47.6,
+      "intelligence_index": 47.7,
       "coding_index": null,
       "agentic_index": null
     },
@@ -319,7 +325,7 @@
     },
     {
       "slug": "ling-3-1-flash",
-      "intelligence_index": 29.6,
+      "intelligence_index": 29.7,
       "coding_index": null,
       "agentic_index": null
     },
@@ -343,19 +349,19 @@
     },
     {
       "slug": "gpt-6-2-astra-xhigh",
-      "intelligence_index": 61.6,
+      "intelligence_index": 61.8,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "claude-fable-5-2",
-      "intelligence_index": 64.6,
+      "intelligence_index": 64.8,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "grok-4-7",
-      "intelligence_index": 35.5,
+      "intelligence_index": 35.4,
       "coding_index": null,
       "agentic_index": null
     },
@@ -373,7 +379,7 @@
     },
     {
       "slug": "joyai-vl",
-      "intelligence_index": 28,
+      "intelligence_index": 27.9,
       "coding_index": null,
       "agentic_index": null
     },
@@ -391,13 +397,19 @@
     },
     {
       "slug": "kimi-k3-1-pro",
-      "intelligence_index": 46.5,
+      "intelligence_index": 46.6,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "reflection-beam",
       "intelligence_index": 17.7,
+      "coding_index": null,
+      "agentic_index": null
+    },
+    {
+      "slug": "gemma-4-26b-a4b",
+      "intelligence_index": 4,
       "coding_index": null,
       "agentic_index": null
     },
@@ -421,7 +433,7 @@
     },
     {
       "slug": "gpt-6-2-astra",
-      "intelligence_index": 62.1,
+      "intelligence_index": 62.2,
       "coding_index": null,
       "agentic_index": null
     },
@@ -433,13 +445,13 @@
     },
     {
       "slug": "muse-ember-xhigh",
-      "intelligence_index": 34.1,
+      "intelligence_index": 34.2,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gemini-4-neon",
-      "intelligence_index": 61.4,
+      "intelligence_index": 61.5,
       "coding_index": null,
       "agentic_index": null
     },
@@ -451,7 +463,7 @@
     },
     {
       "slug": "gpt-6-luna-high",
-      "intelligence_index": 21.4,
+      "intelligence_index": 21.5,
       "coding_index": null,
       "agentic_index": null
     },
@@ -469,13 +481,19 @@
     },
     {
       "slug": "gpt-6-2-sol-medium",
-      "intelligence_index": 52.7,
+      "intelligence_index": 52.4,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "deepseek-v4-pro",
       "intelligence_index": 23.1,
+      "coding_index": null,
+      "agentic_index": null
+    },
+    {
+      "slug": "midm-k-3-0-pro",
+      "intelligence_index": 10.6,
       "coding_index": null,
       "agentic_index": null
     },
@@ -487,7 +505,7 @@
     },
     {
       "slug": "gemini-3-8-flash",
-      "intelligence_index": 30.8,
+      "intelligence_index": 30.7,
       "coding_index": null,
       "agentic_index": null
     },
@@ -505,7 +523,7 @@
     },
     {
       "slug": "gemini-4-carbon",
-      "intelligence_index": 60,
+      "intelligence_index": 60.1,
       "coding_index": null,
       "agentic_index": null
     },
@@ -523,7 +541,7 @@
     },
     {
       "slug": "qwen3-8-flash-next",
-      "intelligence_index": 28.6,
+      "intelligence_index": 28.5,
       "coding_index": null,
       "agentic_index": null
     },
@@ -535,7 +553,7 @@
     },
     {
       "slug": "gemini-4-neon-high",
-      "intelligence_index": 59.6,
+      "intelligence_index": 59.8,
       "coding_index": null,
       "agentic_index": null
     },
@@ -571,7 +589,7 @@
     },
     {
       "slug": "gpt-6-astra-low",
-      "intelligence_index": 43.3,
+      "intelligence_index": 43.5,
       "coding_index": null,
       "agentic_index": null
     },
@@ -584,12 +602,6 @@
     {
       "slug": "gpt-6-2-sol-low",
       "intelligence_index": 40.6,
-      "coding_index": null,
-      "agentic_index": null
-    },
-    {
-      "slug": "granite-4-2-8b",
-      "intelligence_index": 5.1,
       "coding_index": null,
       "agentic_index": null
     },
@@ -607,7 +619,7 @@
     },
     {
       "slug": "gpt-6-1-terra",
-      "intelligence_index": 51.3,
+      "intelligence_index": 51.4,
       "coding_index": null,
       "agentic_index": null
     },
@@ -619,13 +631,13 @@
     },
     {
       "slug": "claude-sonnet-5-5",
-      "intelligence_index": 54.5,
+      "intelligence_index": 54.7,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gpt-6-1-sol",
-      "intelligence_index": 54.6,
+      "intelligence_index": 54.7,
       "coding_index": null,
       "agentic_index": null
     },
@@ -667,7 +679,7 @@
     },
     {
       "slug": "gpt-5-6-terra",
-      "intelligence_index": 32.3,
+      "intelligence_index": 32.2,
       "coding_index": null,
       "agentic_index": null
     },
@@ -679,25 +691,19 @@
     },
     {
       "slug": "deepseek-v4-1-flash-1017-high",
-      "intelligence_index": 28.6,
+      "intelligence_index": 28.7,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gpt-6-1-terra-medium",
-      "intelligence_index": 38.2,
+      "intelligence_index": 38.1,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gpt-6-sol",
-      "intelligence_index": 44.2,
-      "coding_index": null,
-      "agentic_index": null
-    },
-    {
-      "slug": "lfm3-1-7b",
-      "intelligence_index": 6,
+      "intelligence_index": 44.1,
       "coding_index": null,
       "agentic_index": null
     }

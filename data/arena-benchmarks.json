@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-11-23T17:06:02.822Z",
+    "fetched_at": "2026-11-30T18:02:16.823Z",
     "source": "Arena Leaderboard Dataset (Text Arena, style-controlled)",
     "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
     "data_url": "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Fleaderboard-dataset&config=text_style_control&split=latest",
