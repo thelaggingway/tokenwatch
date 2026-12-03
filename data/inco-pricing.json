@@ -1,7 +1,31 @@
 {
   "source_url": "https://api.inco.ai/v1/models",
-  "fetched_at": "2026-11-18T22:45:27.010Z",
+  "fetched_at": "2026-12-03T09:34:01.481Z",
   "models": [
+    {
+      "id": "kimi-k3.1-pro:fast",
+      "name": "Kimi K3.1 Pro (Fast)",
+      "context_length": 1048576,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "input": 4,
+      "output": 20,
+      "cache_read": 0.2
+    },
+    {
+      "id": "kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro (Standard)",
+      "context_length": 1048576,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "input": 2,
+      "output": 10,
+      "cache_read": 0.2
+    },
     {
       "id": "glm-5.3-flash",
       "name": "GLM 5.3 Flash",
@@ -79,30 +103,6 @@
       "cache_read": 0.06
     },
     {
-      "id": "kimi-k3.1-pro:fast",
-      "name": "Kimi K3.1 Pro (Fast)",
-      "context_length": 1048576,
-      "input_modalities": [
-        "text",
-        "image"
-      ],
-      "input": 6,
-      "output": 30,
-      "cache_read": 0.6
-    },
-    {
-      "id": "kimi-k3.1-pro",
-      "name": "Kimi K3.1 Pro (Standard)",
-      "context_length": 1048576,
-      "input_modalities": [
-        "text",
-        "image"
-      ],
-      "input": 3,
-      "output": 15,
-      "cache_read": 0.3
-    },
-    {
       "id": "glm-5.3",
       "name": "GLM 5.3",
       "context_length": 1048576,
@@ -112,17 +112,6 @@
       "input": 1.4,
       "output": 4.4,
       "cache_read": 0.26
-    },
-    {
-      "id": "glm-5.3:fast",
-      "name": "GLM 5.3 (Fast)",
-      "context_length": 1048576,
-      "input_modalities": [
-        "text"
-      ],
-      "input": 2.8,
-      "output": 8.8,
-      "cache_read": 0.52
     }
   ]
 }

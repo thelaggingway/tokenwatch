@@ -1,6 +1,6 @@
 {
   "source_url": "https://zro.moonmath.ai/pricing",
-  "fetched_at": "2026-12-02T07:22:29.113Z",
+  "fetched_at": "2026-12-03T09:34:02.016Z",
   "models": [
     {
       "id": "deepseek-v4.1-flash",
@@ -61,40 +61,30 @@
     {
       "id": "gemini-4-argon",
       "name": "Gemini 4 Argon",
-      "input": 1.8,
-      "output": 9,
-      "cache_read": 0.09,
+      "input": 3.6,
+      "output": 18,
+      "cache_read": 0.18,
       "cache_write": null,
       "context_length": 1000000,
-      "original_input": 3.6,
-      "original_output": 18,
-      "original_cache_read": 0.18,
-      "discount": 0.5,
-      "promotion": {
-        "label": "50% off · limited time",
-        "discount": 0.5,
-        "source_url": "https://zro.moonmath.ai/pricing",
-        "note": "Current rendered price is authoritative; the stated end date is informational and may end early."
-      }
+      "original_input": null,
+      "original_output": null,
+      "original_cache_read": null,
+      "discount": 0,
+      "promotion": null
     },
     {
       "id": "gemini-4-carbon",
       "name": "Gemini 4 Carbon",
-      "input": 1.8,
-      "output": 9,
-      "cache_read": 0.09,
+      "input": 3.6,
+      "output": 18,
+      "cache_read": 0.18,
       "cache_write": null,
       "context_length": 1000000,
-      "original_input": 3.6,
-      "original_output": 18,
-      "original_cache_read": 0.18,
-      "discount": 0.5,
-      "promotion": {
-        "label": "50% off · limited time",
-        "discount": 0.5,
-        "source_url": "https://zro.moonmath.ai/pricing",
-        "note": "Current rendered price is authoritative; the stated end date is informational and may end early."
-      }
+      "original_input": null,
+      "original_output": null,
+      "original_cache_read": null,
+      "discount": 0,
+      "promotion": null
     },
     {
       "id": "gemini-4-hydrogen",
