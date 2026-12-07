@@ -1,139 +1,145 @@
 {
   "_meta": {
-    "fetched_at": "2026-11-30T18:02:14.039Z",
+    "fetched_at": "2026-12-07T18:09:16.686Z",
     "source": "artificialanalysis.ai/api/v2/language/models/free",
-    "count": 117
+    "count": 120
   },
   "models": [
     {
+      "slug": "minimax-m4",
+      "intelligence_index": 47,
+      "coding_index": null,
+      "agentic_index": null
+    },
+    {
       "slug": "claude-sonnet-5-5-medium",
-      "intelligence_index": 30.9,
+      "intelligence_index": 31,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "claude-fable-5-1-low",
-      "intelligence_index": 38.7,
+      "intelligence_index": 39,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "apodex-1-1",
-      "intelligence_index": 13.7,
+      "intelligence_index": 14,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gpt-6-1-sol-xhigh",
-      "intelligence_index": 52.4,
+      "intelligence_index": 52,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gemini-3-5-flash-lite",
-      "intelligence_index": 11.7,
+      "intelligence_index": 12,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "step-5-preview",
-      "intelligence_index": 28.5,
+      "intelligence_index": 29,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gemini-4-neon-low",
-      "intelligence_index": 44.1,
+      "intelligence_index": 44,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "claude-fable-5-2-medium",
-      "intelligence_index": 56.3,
+      "intelligence_index": 56,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "ernie-5-5-flash",
-      "intelligence_index": 31.3,
+      "intelligence_index": 31,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gpt-6-1-terra-non-reasoning",
-      "intelligence_index": 30.5,
+      "intelligence_index": 30,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gemini-4-carbon-medium",
-      "intelligence_index": 58.4,
+      "intelligence_index": 58,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "inkling",
-      "intelligence_index": 12.5,
+      "intelligence_index": 13,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "k2-horizon-7b",
-      "intelligence_index": 10.6,
+      "intelligence_index": 11,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "mimo-v2-6-flash",
-      "intelligence_index": 26.8,
+      "intelligence_index": 27,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "solar-pro4",
-      "intelligence_index": 14.2,
+      "intelligence_index": 14,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "step-5",
-      "intelligence_index": 40.4,
+      "intelligence_index": 40,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "quasar-1-2-358b",
-      "intelligence_index": 23.1,
+      "intelligence_index": 23,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "k-exaone-2-0",
-      "intelligence_index": 7.6,
+      "intelligence_index": 8,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "glm-5-3-flash",
-      "intelligence_index": 27.7,
+      "intelligence_index": 28,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gpt-6-luna-xhigh",
-      "intelligence_index": 23.5,
+      "intelligence_index": 23,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "north-mini-code",
-      "intelligence_index": 3.4,
+      "intelligence_index": 3,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gpt-6-astra-xhigh",
-      "intelligence_index": 55.4,
+      "intelligence_index": 55,
       "coding_index": null,
       "agentic_index": null
     },
@@ -145,25 +151,25 @@
     },
     {
       "slug": "grok-4-7-low",
-      "intelligence_index": 31.1,
+      "intelligence_index": 31,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "mimo-v2-6-pro",
-      "intelligence_index": 29.9,
+      "intelligence_index": 30,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "claude-sonnet-5-5-high",
-      "intelligence_index": 41.5,
+      "intelligence_index": 41,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "grok-4-7-high",
-      "intelligence_index": 35.2,
+      "intelligence_index": 35,
       "coding_index": null,
       "agentic_index": null
     },
@@ -175,49 +181,55 @@
     },
     {
       "slug": "mistral-large-4-medium",
-      "intelligence_index": 23.1,
+      "intelligence_index": 23,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gpt-6-2-sol-xhigh",
-      "intelligence_index": 55.6,
+      "intelligence_index": 56,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "nemotron-3-5-lightning",
-      "intelligence_index": 5.5,
+      "intelligence_index": 6,
+      "coding_index": null,
+      "agentic_index": null
+    },
+    {
+      "slug": "glm-5-4-low",
+      "intelligence_index": 31,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "lfm3-vl-2b",
-      "intelligence_index": 1.7,
+      "intelligence_index": 2,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gemini-4-neon-medium",
-      "intelligence_index": 54.9,
+      "intelligence_index": 55,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "command-a-plus",
-      "intelligence_index": 6.2,
+      "intelligence_index": 6,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gpt-6-astra",
-      "intelligence_index": 56.9,
+      "intelligence_index": 57,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "claude-opus-5-5",
-      "intelligence_index": 59.1,
+      "intelligence_index": 59,
       "coding_index": null,
       "agentic_index": null
     },
@@ -229,7 +241,7 @@
     },
     {
       "slug": "mistral-large-4-preview",
-      "intelligence_index": 25.2,
+      "intelligence_index": 25,
       "coding_index": null,
       "agentic_index": null
     },
@@ -241,169 +253,169 @@
     },
     {
       "slug": "muse-spark-open",
-      "intelligence_index": 24.9,
+      "intelligence_index": 25,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gpt-6-luna-medium",
-      "intelligence_index": 18.5,
+      "intelligence_index": 18,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "muse-wonder-high",
-      "intelligence_index": 40.5,
+      "intelligence_index": 41,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "claude-fable-5-1-medium",
-      "intelligence_index": 43.2,
+      "intelligence_index": 43,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gpt-6-1-sol-high",
-      "intelligence_index": 50.3,
+      "intelligence_index": 50,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "claude-fable-5-1",
-      "intelligence_index": 49.3,
+      "intelligence_index": 49,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "mistral-small-4",
-      "intelligence_index": 4.3,
+      "intelligence_index": 4,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "claude-haiku-5-5-xhigh",
-      "intelligence_index": 34.6,
+      "intelligence_index": 35,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gpt-5-6-luna",
-      "intelligence_index": 23.8,
+      "intelligence_index": 24,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "claude-haiku-5-5-low",
-      "intelligence_index": 18.6,
+      "intelligence_index": 19,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "claude-opus-5-5-low",
-      "intelligence_index": 34.8,
+      "intelligence_index": 35,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gemini-4-argon-medium",
-      "intelligence_index": 47.7,
+      "intelligence_index": 48,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "nanbeige4-3-33b",
-      "intelligence_index": 20.4,
+      "intelligence_index": 20,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "kimi-k3-low",
-      "intelligence_index": 17.4,
+      "intelligence_index": 17,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "ling-3-1-flash",
-      "intelligence_index": 29.7,
+      "intelligence_index": 30,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "k2-horizon-mova-36b-a4b",
-      "intelligence_index": 13.8,
+      "intelligence_index": 14,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "deepseek-v4-1-flash-1017-non-reasoning",
-      "intelligence_index": 18.5,
+      "intelligence_index": 19,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "muse-glimmer",
-      "intelligence_index": 6.3,
+      "intelligence_index": 6,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gpt-6-2-astra-xhigh",
-      "intelligence_index": 61.8,
+      "intelligence_index": 62,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "claude-fable-5-2",
-      "intelligence_index": 64.8,
+      "intelligence_index": 65,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "grok-4-7",
-      "intelligence_index": 35.4,
+      "intelligence_index": 35,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gemini-3-1-flash-lite-preview",
-      "intelligence_index": 6.2,
+      "intelligence_index": 6,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "nvidia-nemotron-3-ultra-550b-a55b",
-      "intelligence_index": 11.8,
+      "intelligence_index": 12,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "joyai-vl",
-      "intelligence_index": 27.9,
+      "intelligence_index": 28,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gpt-6-luna-non-reasoning",
-      "intelligence_index": 9.4,
+      "intelligence_index": 9,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "qwen3-8-27b-medium",
-      "intelligence_index": 17.5,
+      "intelligence_index": 18,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "kimi-k3-1-pro",
-      "intelligence_index": 46.6,
+      "intelligence_index": 47,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "reflection-beam",
-      "intelligence_index": 17.7,
+      "intelligence_index": 18,
       "coding_index": null,
       "agentic_index": null
     },
@@ -415,61 +427,67 @@
     },
     {
       "slug": "gpt-6-luna",
-      "intelligence_index": 27.9,
+      "intelligence_index": 28,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "inkling-small",
-      "intelligence_index": 12.9,
+      "intelligence_index": 13,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gemini-3-8-flash-medium",
-      "intelligence_index": 30.1,
+      "intelligence_index": 30,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gpt-6-2-astra",
-      "intelligence_index": 62.2,
+      "intelligence_index": 62,
+      "coding_index": null,
+      "agentic_index": null
+    },
+    {
+      "slug": "ling-3-2-flash",
+      "intelligence_index": 33,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "claude-fable-5-2-xhigh",
-      "intelligence_index": 62.2,
+      "intelligence_index": 62,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "muse-ember-xhigh",
-      "intelligence_index": 34.2,
+      "intelligence_index": 34,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gemini-4-neon",
-      "intelligence_index": 61.5,
+      "intelligence_index": 62,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "claude-haiku-5-5",
-      "intelligence_index": 36.5,
+      "intelligence_index": 37,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gpt-6-luna-high",
-      "intelligence_index": 21.5,
+      "intelligence_index": 21,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "qwen3-8-27b-low",
-      "intelligence_index": 15.7,
+      "intelligence_index": 16,
       "coding_index": null,
       "agentic_index": null
     },
@@ -481,31 +499,31 @@
     },
     {
       "slug": "gpt-6-2-sol-medium",
-      "intelligence_index": 52.4,
+      "intelligence_index": 52,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "deepseek-v4-pro",
-      "intelligence_index": 23.1,
+      "intelligence_index": 23,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "midm-k-3-0-pro",
-      "intelligence_index": 10.6,
+      "intelligence_index": 11,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gemini-4-hydrogen-low",
-      "intelligence_index": 26.9,
+      "intelligence_index": 27,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gemini-3-8-flash",
-      "intelligence_index": 30.7,
+      "intelligence_index": 31,
       "coding_index": null,
       "agentic_index": null
     },
@@ -516,32 +534,38 @@
       "agentic_index": null
     },
     {
+      "slug": "minicpm5-15b-a2-5b",
+      "intelligence_index": 11,
+      "coding_index": null,
+      "agentic_index": null
+    },
+    {
       "slug": "k2-horizon-32b",
-      "intelligence_index": 13.9,
+      "intelligence_index": 14,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gemini-4-carbon",
-      "intelligence_index": 60.1,
+      "intelligence_index": 60,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "claude-sonnet-5-5-xhigh",
-      "intelligence_index": 49.9,
+      "intelligence_index": 50,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "muse-spark-1-3",
-      "intelligence_index": 36.6,
+      "intelligence_index": 37,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "qwen3-8-flash-next",
-      "intelligence_index": 28.5,
+      "intelligence_index": 28,
       "coding_index": null,
       "agentic_index": null
     },
@@ -553,91 +577,97 @@
     },
     {
       "slug": "gemini-4-neon-high",
-      "intelligence_index": 59.8,
+      "intelligence_index": 60,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "claude-fable-5-1-high",
-      "intelligence_index": 47.2,
+      "intelligence_index": 47,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "k2-horizon-0-9b",
-      "intelligence_index": 2.7,
+      "intelligence_index": 3,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "nvidia-nemotron-3-nano-4b",
-      "intelligence_index": 1.8,
+      "intelligence_index": 2,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gpt-6-2-sol",
-      "intelligence_index": 57.3,
+      "intelligence_index": 57,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gpt-6-1-sol-medium",
-      "intelligence_index": 46.3,
+      "intelligence_index": 46,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gpt-6-astra-low",
-      "intelligence_index": 43.5,
+      "intelligence_index": 43,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "claude-4-5-haiku-reasoning",
-      "intelligence_index": 7.4,
+      "intelligence_index": 7,
+      "coding_index": null,
+      "agentic_index": null
+    },
+    {
+      "slug": "tencent-hy4-flash",
+      "intelligence_index": 24,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gpt-6-2-sol-low",
-      "intelligence_index": 40.6,
+      "intelligence_index": 41,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "claude-haiku-5-5-medium",
-      "intelligence_index": 24.6,
+      "intelligence_index": 25,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "qwen3-8-27b",
-      "intelligence_index": 20.1,
+      "intelligence_index": 20,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gpt-6-1-terra",
-      "intelligence_index": 51.4,
+      "intelligence_index": 51,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "qwen3-8-max",
-      "intelligence_index": 33.7,
+      "intelligence_index": 34,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "claude-sonnet-5-5",
-      "intelligence_index": 54.7,
+      "intelligence_index": 55,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gpt-6-1-sol",
-      "intelligence_index": 54.7,
+      "intelligence_index": 55,
       "coding_index": null,
       "agentic_index": null
     },
@@ -649,13 +679,13 @@
     },
     {
       "slug": "gemini-4-carbon-low",
-      "intelligence_index": 54.2,
+      "intelligence_index": 54,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "claude-opus-5",
-      "intelligence_index": 44.2,
+      "intelligence_index": 44,
       "coding_index": null,
       "agentic_index": null
     },
@@ -667,43 +697,31 @@
     },
     {
       "slug": "k2-horizon-375b-a23b",
-      "intelligence_index": 17.8,
+      "intelligence_index": 18,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "claude-sonnet-5-5-low",
-      "intelligence_index": 25.6,
+      "intelligence_index": 26,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gpt-5-6-terra",
-      "intelligence_index": 32.2,
+      "intelligence_index": 32,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "gpt-6-luna-low",
-      "intelligence_index": 9.7,
+      "intelligence_index": 10,
       "coding_index": null,
       "agentic_index": null
     },
     {
       "slug": "deepseek-v4-1-flash-1017-high",
-      "intelligence_index": 28.7,
-      "coding_index": null,
-      "agentic_index": null
-    },
-    {
-      "slug": "gpt-6-1-terra-medium",
-      "intelligence_index": 38.1,
-      "coding_index": null,
-      "agentic_index": null
-    },
-    {
-      "slug": "gpt-6-sol",
-      "intelligence_index": 44.1,
+      "intelligence_index": 29,
       "coding_index": null,
       "agentic_index": null
     }
