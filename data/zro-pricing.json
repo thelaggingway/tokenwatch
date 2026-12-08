@@ -1,6 +1,6 @@
 {
   "source_url": "https://zro.moonmath.ai/pricing",
-  "fetched_at": "2026-12-07T01:35:07.154Z",
+  "fetched_at": "2026-12-08T12:33:06.262Z",
   "models": [
     {
       "id": "deepseek-v4.1-flash",
@@ -22,6 +22,20 @@
       "input": 1.4,
       "output": 4.2,
       "cache_read": 0.3,
+      "cache_write": null,
+      "context_length": 1000000,
+      "original_input": null,
+      "original_output": null,
+      "original_cache_read": null,
+      "discount": 0,
+      "promotion": null
+    },
+    {
+      "id": "ergo",
+      "name": "Ergo",
+      "input": 1,
+      "output": 3,
+      "cache_read": 0.03,
       "cache_write": null,
       "context_length": 1000000,
       "original_input": null,

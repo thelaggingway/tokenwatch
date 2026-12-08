@@ -1,6 +1,6 @@
 {
   "source_url": "https://api.inco.ai/v1/models",
-  "fetched_at": "2026-12-07T01:35:06.583Z",
+  "fetched_at": "2026-12-08T12:33:05.821Z",
   "models": [
     {
       "id": "kimi-k3.1-pro:fast",
@@ -101,17 +101,6 @@
       "input": 0.3,
       "output": 1.2,
       "cache_read": 0.06
-    },
-    {
-      "id": "glm-5.3",
-      "name": "GLM 5.3",
-      "context_length": 1048576,
-      "input_modalities": [
-        "text"
-      ],
-      "input": 1.4,
-      "output": 4.4,
-      "cache_read": 0.26
     }
   ]
 }
