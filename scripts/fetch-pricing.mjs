@@ -57,7 +57,7 @@
 
 import { appendFile, readFile } from 'node:fs/promises';
 import {
-  perTokToPerM, centsToDollars, passthrough, parseArilo, parseSference, parseAvian, parseBatchrate, openRouterEndpointSlug, selectOpenRouterEndpoints, parseNeuralwatt, parseMerius, parseAster,
+  perTokToPerM, passthrough, parseWafer, parseArilo, parseSference, parseAvian, parseBatchrate, openRouterEndpointSlug, selectOpenRouterEndpoints, parseNeuralwatt, parseMerius, parseAster,
   parseCoralbricks, parseSingularity, parseRuninfra, parsePrimalabs, dropIndirectPrimalabsRows, parseLlmgateway, dropCoveredLlmgatewayRows,
   parseRunanywhere, parseEngy, parseOpenscale,
   parseAlchemy, ALCHEMY_MODELS_DOC_URL, ALCHEMY_MODELS_API_URL,
@@ -721,28 +721,6 @@ function parseEmber(data) {
       cache_write: perTokToPerM(m.pricing?.cache_write),
     },
   }));
-}
-
-function parseWafer(data) {
-  return (data.data || [])
-    .filter((m) => m.wafer?.pricing)
-    .map((m) => {
-      const p = m.wafer.pricing;
-      return {
-        id: m.id,
-        name: m.wafer?.display_name || m.id,
-        provider: 'wafer',
-        quantization: null,
-        discount: 0,
-        context_length: m.wafer?.context_length ?? m.max_model_len ?? null,
-        pricing: {
-          input: centsToDollars(p.input_cents_per_million),
-          output: centsToDollars(p.output_cents_per_million),
-          cache_read: centsToDollars(p.cache_read_cents_per_million),
-          cache_write: centsToDollars(p.cache_write_cents_per_million),
-        },
-      };
-    });
 }
 
 function parseSynthetic(data) {

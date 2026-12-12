@@ -21,8 +21,37 @@ export const perTokToPerM = (v) => { const n = num(v); return n === null ? null 
 /** cents/M → $/M tokens */
 export const centsToDollars = (v) => { const n = num(v); return n === null ? null : n / 100; };
 export const passthrough = (v) => num(v);
+/** microcents/M → $/M tokens (1 cent = 1e6 microcents) */
+export const microcentsToDollars = (v) => { const n = num(v); return n === null ? null : n / 1e8; };
 
 // ── direct provider parsers ───────────────────────────────────────────────────
+
+/** Wafer https://pass.wafer.ai/v1/models. Wafer bills `<leg>_microcents_per_million` when
+ * present, else the whole-cent field (https://docs.wafer.ai/serverless/usage#how-requests-are-billed).
+ * Cache reads keep the cents fallback too: some models (Ergo) publish only cents. */
+export function parseWafer(data) {
+  const rate = (p, leg) =>
+    microcentsToDollars(p[`${leg}_microcents_per_million`]) ?? centsToDollars(p[`${leg}_cents_per_million`]);
+  return (data.data || [])
+    .filter((m) => m.wafer?.pricing)
+    .map((m) => {
+      const p = m.wafer.pricing;
+      return {
+        id: m.id,
+        name: m.wafer?.display_name || m.id,
+        provider: 'wafer',
+        quantization: null,
+        discount: 0,
+        context_length: m.wafer?.context_length ?? m.max_model_len ?? null,
+        pricing: {
+          input: rate(p, 'input'),
+          output: rate(p, 'output'),
+          cache_read: rate(p, 'cache_read'),
+          cache_write: rate(p, 'cache_write'),
+        },
+      };
+    });
+}
 
 /** Arilo https://api.arilo.id/v1/models → requested DeepSeek SKU (costs already USD/M). */
 export function parseArilo(data) {
