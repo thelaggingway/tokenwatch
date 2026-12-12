@@ -67,7 +67,7 @@ All prices are stored as **USD per million tokens ($/M)**. Conversion by source:
 - OpenRouter `/endpoints`: $/token → ×1e6
 - SambaNova / EmberCloud / Lilac: $/token → ×1e6
 - DeepInfra / HyperCharm / Aster Labs / Avian / Makora / Xiaomimimo / OpenCode Go / SingularityAPI / RunInfra: $/M (passthrough)
-- Wafer: cents/M → ÷100
+- Wafer: microcents/M → ÷1e8 when present (what Wafer bills), else cents/M → ÷100 (`parseWafer()` in `scripts/lib.mjs`)
 - Synthetic: $/token → ×1e6, cache_read = input × 0.20 (per spec, not from API)
 
 ### Endpoint fields captured from OpenRouter
