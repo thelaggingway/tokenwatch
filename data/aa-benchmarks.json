@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "fetched_at": "2026-12-07T18:09:16.686Z",
+    "fetched_at": "2026-12-15T00:11:11.009Z",
     "source": "artificialanalysis.ai/api/v2/language/models/free",
-    "count": 120
+    "count": 132
   },
   "models": [
     {
@@ -62,6 +62,12 @@
     {
       "slug": "ernie-5-5-flash",
       "intelligence_index": 31,
+      "coding_index": null,
+      "agentic_index": null
+    },
+    {
+      "slug": "gpt-6-3-astra-low",
+      "intelligence_index": 43,
       "coding_index": null,
       "agentic_index": null
     },
@@ -132,6 +138,18 @@
       "agentic_index": null
     },
     {
+      "slug": "qwen4-35b-a3b-high",
+      "intelligence_index": 23,
+      "coding_index": null,
+      "agentic_index": null
+    },
+    {
+      "slug": "gpt-6-3-astra",
+      "intelligence_index": 64,
+      "coding_index": null,
+      "agentic_index": null
+    },
+    {
       "slug": "north-mini-code",
       "intelligence_index": 3,
       "coding_index": null,
@@ -158,6 +176,12 @@
     {
       "slug": "mimo-v2-6-pro",
       "intelligence_index": 30,
+      "coding_index": null,
+      "agentic_index": null
+    },
+    {
+      "slug": "gpt-6-3-astra-xhigh",
+      "intelligence_index": 62,
       "coding_index": null,
       "agentic_index": null
     },
@@ -282,14 +306,38 @@
       "agentic_index": null
     },
     {
+      "slug": "nex-n3-flash-preview",
+      "intelligence_index": 30,
+      "coding_index": null,
+      "agentic_index": null
+    },
+    {
       "slug": "claude-fable-5-1",
       "intelligence_index": 49,
       "coding_index": null,
       "agentic_index": null
     },
     {
+      "slug": "minimax-m4-medium",
+      "intelligence_index": 41,
+      "coding_index": null,
+      "agentic_index": null
+    },
+    {
+      "slug": "gpt-6-3-astra-persistent",
+      "intelligence_index": 63,
+      "coding_index": null,
+      "agentic_index": null
+    },
+    {
       "slug": "mistral-small-4",
       "intelligence_index": 4,
+      "coding_index": null,
+      "agentic_index": null
+    },
+    {
+      "slug": "qwen4-35b-a3b-low",
+      "intelligence_index": 23,
       "coding_index": null,
       "agentic_index": null
     },
@@ -396,6 +444,12 @@
       "agentic_index": null
     },
     {
+      "slug": "nanbeige4-3-3b",
+      "intelligence_index": 15,
+      "coding_index": null,
+      "agentic_index": null
+    },
+    {
       "slug": "gpt-6-luna-non-reasoning",
       "intelligence_index": 9,
       "coding_index": null,
@@ -416,6 +470,12 @@
     {
       "slug": "reflection-beam",
       "intelligence_index": 18,
+      "coding_index": null,
+      "agentic_index": null
+    },
+    {
+      "slug": "minimax-m4-xhigh",
+      "intelligence_index": 42,
       "coding_index": null,
       "agentic_index": null
     },
@@ -450,6 +510,12 @@
       "agentic_index": null
     },
     {
+      "slug": "gpt-6-3-astra-high",
+      "intelligence_index": 61,
+      "coding_index": null,
+      "agentic_index": null
+    },
+    {
       "slug": "ling-3-2-flash",
       "intelligence_index": 33,
       "coding_index": null,
@@ -458,6 +524,12 @@
     {
       "slug": "claude-fable-5-2-xhigh",
       "intelligence_index": 62,
+      "coding_index": null,
+      "agentic_index": null
+    },
+    {
+      "slug": "muse-ember-1-1",
+      "intelligence_index": 41,
       "coding_index": null,
       "agentic_index": null
     },
@@ -524,6 +596,12 @@
     {
       "slug": "gemini-3-8-flash",
       "intelligence_index": 31,
+      "coding_index": null,
+      "agentic_index": null
+    },
+    {
+      "slug": "gpt-6-3-astra-medium",
+      "intelligence_index": 57,
       "coding_index": null,
       "agentic_index": null
     },
@@ -684,6 +762,12 @@
       "agentic_index": null
     },
     {
+      "slug": "minimax-m4-high",
+      "intelligence_index": 40,
+      "coding_index": null,
+      "agentic_index": null
+    },
+    {
       "slug": "claude-opus-5",
       "intelligence_index": 44,
       "coding_index": null,
@@ -710,18 +794,6 @@
     {
       "slug": "gpt-5-6-terra",
       "intelligence_index": 32,
-      "coding_index": null,
-      "agentic_index": null
-    },
-    {
-      "slug": "gpt-6-luna-low",
-      "intelligence_index": 10,
-      "coding_index": null,
-      "agentic_index": null
-    },
-    {
-      "slug": "deepseek-v4-1-flash-1017-high",
-      "intelligence_index": 29,
       "coding_index": null,
       "agentic_index": null
     }
