@@ -7,9 +7,11 @@ const read = file => readFileSync(new URL(`../.github/workflows/${file}`, import
 
 // Testing the checkout before fetching let one bad data commit fail every later run
 // before it could fetch a fix (the 2026-11-19 and 2026-11-26 outages).
-for (const [file, job, fetch, commit] of [
+for (const [file, job, fetch, commit, alerts = true] of [
   ['refresh-pricing.yml', 'refresh', 'Fetch & normalize text pricing', 'Commit pricing + performance data'],
   ['refresh-performance.yml', 'perf', 'Fetch performance data', 'Commit performance data'],
+  // Weekly, but it also commits public/pricing.json (the 2026-10-19 failure).
+  ['refresh-aa.yml', 'refresh-aa', 'Fetch AA benchmarks (writes data/aa-benchmarks.json)', 'Commit benchmark caches + refreshed catalogs', false],
 ]) {
   const source = read(file);
   const body = source.split(`\n  ${job}:\n`)[1].split(/^  [\w-]+:\n/m)[0];
@@ -25,7 +27,7 @@ for (const [file, job, fetch, commit] of [
     assert.doesNotMatch(step, /continue-on-error|if:/, 'validation must block the commit');
   });
 
-  test(`${file}: an alert job tracks failed and recovered refreshes`, () => {
+  if (alerts) test(`${file}: an alert job tracks failed and recovered refreshes`, () => {
     const alert = source.split('\n  alert:\n')[1];
     assert.ok(alert, 'missing alert job');
     assert.match(alert, new RegExp(`^    needs: ${job}$`, 'm'));
