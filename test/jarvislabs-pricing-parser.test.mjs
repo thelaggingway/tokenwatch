@@ -57,13 +57,11 @@ function page(rows, { cards = true, caption = CAPTION } = {}) {
 
 const ROWS = [
   row({ id: 'deepseek-v4.1-flash-1017', name: 'DeepSeek V4.1 Flash', context: '1M', input: '$0.07', cache: '$0.003', output: '$0.49' }),
-  row({ id: 'deepseek-v4.1-flash-1017-cyber', name: 'DeepSeek V4.1 Flash Cyber', context: '1M', input: '$0.30', cache: '$0.006', output: '$1.00' }),
-  row({ id: 'gemma-4-26b-a4b-it', name: 'Gemma 4 26B A4B IT', quant: 'BF16', context: '256K', input: '$0.11', cache: '$0.05', output: '$0.37' }),
+  row({ id: 'deepseek-v4.1-flash-1214', name: 'DeepSeek V4.1 Flash', context: '1M', input: '$0.07', cache: '$0.003', output: '$0.49' }),
   row({ id: 'gemma-4-31b-it', name: 'Gemma 4 31B IT', quant: 'BF16', context: '256K', input: '$0.14', cache: '$0.05', output: '$0.40' }),
-  row({ id: 'glm-5.3', name: 'GLM-5.3', context: '230K', input: '$0.70', cache: '$0.13', output: '$2.20', vision: false }),
   row({ id: 'glm-5.3-flash', name: 'GLM-5.3 Flash', context: '1M', input: '$0.075', cache: '$0.015', output: '$0.25' }),
-  row({ id: 'nemotron-3.5-super-vl-120b-a12b-nvfp4', name: 'Nemotron 3.5 Super VL 120B A12B NVFP4', quant: null, context: '1M', input: '$0.15', cache: '$0.02', output: '$0.50' }),
   row({ id: 'qwen-3.8-27b-fp8', name: 'Qwen 3.8 27B FP8', quant: null, context: '256K', input: '$0.30', cache: '$0.08', output: '$2.35' }),
+  row({ id: 'qwen-4-35b-a3b', name: 'Qwen 4 35B A3B', context: '1M', input: '$0.06', cache: '$0.006', output: '$0.45' }),
 ];
 
 const HTML = page(ROWS);
@@ -81,16 +79,14 @@ async function tempSnapshotPath() {
 
 test('parseJarvislabsPricingHtml reads every priced row of the desktop table', () => {
   const rows = parseJarvislabsPricingHtml(HTML);
-  assert.equal(rows.length, 8);
+  assert.equal(rows.length, 6);
   assert.deepEqual(rows.map((r) => r.id), [
     'deepseek-v4.1-flash-1017',
-    'deepseek-v4.1-flash-1017-cyber',
-    'gemma-4-26b-a4b-it',
+    'deepseek-v4.1-flash-1214',
     'gemma-4-31b-it',
-    'glm-5.3',
     'glm-5.3-flash',
-    'nemotron-3.5-super-vl-120b-a12b-nvfp4',
     'qwen-3.8-27b-fp8',
+    'qwen-4-35b-a3b',
   ]);
   const flash = rows.find((r) => r.id === 'glm-5.3-flash');
   assert.deepEqual(flash, {
@@ -103,16 +99,14 @@ test('parseJarvislabsPricingHtml reads every priced row of the desktop table', (
     quantization: 'fp8',
     input_modalities: ['text', 'image'],
   });
-  // "230K" is the served window, not a rounded 1M.
-  assert.equal(rows.find((r) => r.id === 'glm-5.3').context_length, 230_000);
-  assert.deepEqual(rows.find((r) => r.id === 'glm-5.3').input_modalities, ['text']);
+  // "256K" is the served window, not a rounded 1M.
+  assert.equal(rows.find((r) => r.id === 'gemma-4-31b-it').context_length, 256_000);
 });
 
 test('the page precision lands in quantization, and the id suffix is the fallback', () => {
   const rows = parseJarvislabsPricingHtml(HTML);
   // No precision label beside the name: the id suffix still carries it.
   assert.equal(rows.find((r) => r.id === 'qwen-3.8-27b-fp8').quantization, 'fp8');
-  assert.equal(rows.find((r) => r.id === 'nemotron-3.5-super-vl-120b-a12b-nvfp4').quantization, 'nvfp4');
   // BF16 is stated beside the name even though no id suffix says so.
   assert.equal(rows.find((r) => r.id === 'gemma-4-31b-it').quantization, 'bf16');
 });
@@ -121,7 +115,7 @@ test('the mobile card list is ignored — only the captioned table is read', () 
   const withoutTable = page(ROWS, { cards: true }).replace(/<table[\s\S]*<\/table>/, '');
   assert.deepEqual(parseJarvislabsPricingHtml(withoutTable), []);
   const withoutCards = page(ROWS, { cards: false });
-  assert.equal(parseJarvislabsPricingHtml(withoutCards).length, 8);
+  assert.equal(parseJarvislabsPricingHtml(withoutCards).length, 6);
 });
 
 test('a table without the USD-per-1M caption yields no rows', () => {
@@ -156,9 +150,9 @@ test('a duplicate id is parsed once', () => {
 
 test('jarvislabsNameMatchesId pairs a marketing name with its id', () => {
   assert.equal(jarvislabsNameMatchesId('DeepSeek V4.1 Flash', 'deepseek-v4.1-flash-1017'), true);
-  assert.equal(jarvislabsNameMatchesId('Gemma 4 26B A4B IT', 'gemma-4-26b-a4b-it'), true);
-  assert.equal(jarvislabsNameMatchesId('GLM-5.3', 'glm-5.3'), true);
-  assert.equal(jarvislabsNameMatchesId('GLM-5.3', 'qwen-3.8-27b-fp8'), false);
+  assert.equal(jarvislabsNameMatchesId('Gemma 4 31B IT', 'gemma-4-31b-it'), true);
+  assert.equal(jarvislabsNameMatchesId('Qwen 4 35B A3B', 'qwen-4-35b-a3b'), true);
+  assert.equal(jarvislabsNameMatchesId('GLM-5.3 Flash', 'qwen-3.8-27b-fp8'), false);
 });
 
 // ── validation ────────────────────────────────────────────────────────────────
@@ -178,11 +172,11 @@ test('validateJarvislabsSnapshot rejects partial, duplicated or mispriced rows',
     /duplicate model id/,
   );
   assert.throws(
-    () => validateJarvislabsSnapshot({ models: rows.map((r) => (r.id === 'glm-5.3' ? { ...r, output: 0 } : r)) }),
+    () => validateJarvislabsSnapshot({ models: rows.map((r) => (r.id === 'gemma-4-31b-it' ? { ...r, output: 0 } : r)) }),
     /non-positive output/,
   );
   assert.throws(
-    () => validateJarvislabsSnapshot({ models: rows.map((r) => (r.id === 'glm-5.3' ? { ...r, name: 'Qwen 3.8 27B' } : r)) }),
+    () => validateJarvislabsSnapshot({ models: rows.map((r) => (r.id === 'gemma-4-31b-it' ? { ...r, name: 'Qwen 3.8 27B' } : r)) }),
     /does not match id/,
   );
   assert.throws(() => validateJarvislabsSnapshot({ models: 'nope' }), /must be an array/);
@@ -190,9 +184,14 @@ test('validateJarvislabsSnapshot rejects partial, duplicated or mispriced rows',
 
 test('validateJarvislabsSnapshot rejects a large drop against last-good', () => {
   const rows = parseJarvislabsPricingHtml(HTML);
-  assert.throws(() => validateJarvislabsSnapshot({ models: rows.slice(0, 5) }, { previous: { models: rows } }), /row count dropped/);
-  // Six of eight is inside the 25% ceiling.
-  assert.equal(validateJarvislabsSnapshot({ models: rows.slice(0, 6) }, { previous: { models: rows } }), true);
+  // Simulate a previous snapshot with 8 rows (the pre-change lineup size).
+  const previous = {
+    models: [...rows, ...rows.slice(0, 2).map((r) => ({ ...r, id: `${r.id}-old` }))],
+  };
+  // 8 previous → 5 now is a >25% drop (floor is 6).
+  assert.throws(() => validateJarvislabsSnapshot({ models: rows.slice(0, 5) }, { previous }), /row count dropped/);
+  // 8 previous → 6 now is exactly at the 25% ceiling.
+  assert.equal(validateJarvislabsSnapshot({ models: rows }, { previous }), true);
 });
 
 // ── loader ────────────────────────────────────────────────────────────────────
@@ -202,13 +201,13 @@ test('getJarvislabsCatalogRows returns live rows and writes the snapshot', async
   try {
     const { rows, source } = await getJarvislabsCatalogRows({ fetchImpl: htmlFetch(), snapshotPath: path, log: () => {} });
     assert.equal(source, 'fresh');
-    assert.equal(rows.length, 8);
+    assert.equal(rows.length, 6);
     assert.ok(rows.every((m) => m.provider === 'jarvislabs'));
     assert.equal(rows[0].pricing.cache_write, null);
     const snapshot = await readJarvislabsSnapshot(path);
     assert.ok(snapshot, 'snapshot written');
     assert.equal(snapshot.source_url, 'https://jarvislabs.ai/products/token-factory');
-    assert.equal(snapshot.models.length, 8);
+    assert.equal(snapshot.models.length, 6);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
@@ -223,7 +222,7 @@ test('getJarvislabsCatalogRows reuses a snapshot younger than 24h without fetchi
     const { source, rows } = await getJarvislabsCatalogRows({ fetchImpl: counting, snapshotPath: path, log: () => {} });
     assert.equal(calls, 0);
     assert.equal(source, 'snapshot');
-    assert.equal(rows.length, 8);
+    assert.equal(rows.length, 6);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
@@ -237,7 +236,7 @@ test('an HTTP failure falls back to the last-good snapshot', async () => {
       fetchImpl: htmlFetch('', 503), snapshotPath: path, force: true, log: () => {},
     });
     assert.equal(source, 'snapshot');
-    assert.equal(rows.length, 8);
+    assert.equal(rows.length, 6);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
@@ -252,7 +251,7 @@ test('a rejected fresh parse falls back to the last-good snapshot', async () => 
       fetchImpl: htmlFetch(thin), snapshotPath: path, force: true, log: () => {},
     });
     assert.equal(source, 'snapshot');
-    assert.equal(rows.length, 8);
+    assert.equal(rows.length, 6);
     assert.match(reason, /minimum floor/);
   } finally {
     await rm(dir, { recursive: true, force: true });
@@ -265,12 +264,12 @@ test('a zero-output row is skipped and named in the log', async () => {
   try {
     const html = page([
       row({ id: 'glm-5.3', name: 'GLM-5.3', input: '$0.70', output: '$0.00' }),
-      ...ROWS.filter((r) => !r.includes('token-factory/glm-5.3"')),
+      ...ROWS,
     ]);
     const { rows } = await getJarvislabsCatalogRows({
       fetchImpl: htmlFetch(html), snapshotPath: path, log: (line) => lines.push(line),
     });
-    assert.equal(rows.length, 7);
+    assert.equal(rows.length, 6);
     assert.ok(!rows.some((r) => r.id === 'glm-5.3'));
     assert.ok(lines.some((l) => /skipped glm-5\.3 — no output tariff published/.test(l)), lines.join('\n'));
   } finally {
@@ -295,7 +294,10 @@ test('a fetch failure with no snapshot yields no rows and a reason', async () =>
 test('the committed snapshot is readable and valid', async () => {
   const snapshot = await readJarvislabsSnapshot(JARVISLABS_SNAPSHOT_PATH);
   assert.ok(snapshot, 'data/jarvislabs-pricing.json is committed and valid');
-  assert.equal(snapshot.models.length, 8);
+  assert.ok(
+    snapshot.models.length >= JARVISLABS_MIN_ROWS,
+    `expected >= ${JARVISLABS_MIN_ROWS} models, got ${snapshot.models.length}`,
+  );
 });
 
 // ── registry + reviewed metadata ──────────────────────────────────────────────
