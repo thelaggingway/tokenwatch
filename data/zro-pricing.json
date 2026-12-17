@@ -1,6 +1,6 @@
 {
   "source_url": "https://zro.moonmath.ai/pricing",
-  "fetched_at": "2026-12-14T16:33:40.659Z",
+  "fetched_at": "2026-12-17T15:50:57.897Z",
   "models": [
     {
       "id": "deepseek-v4.1-flash",
@@ -78,20 +78,6 @@
       "input": 0.3,
       "output": 1.1,
       "cache_read": 0.01,
-      "cache_write": null,
-      "context_length": 1000000,
-      "original_input": null,
-      "original_output": null,
-      "original_cache_read": null,
-      "discount": 0,
-      "promotion": null
-    },
-    {
-      "id": "gemini-4-argon",
-      "name": "Gemini 4 Argon",
-      "input": 3.6,
-      "output": 18,
-      "cache_read": 0.18,
       "cache_write": null,
       "context_length": 1000000,
       "original_input": null,
