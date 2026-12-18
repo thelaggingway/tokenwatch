@@ -1,6 +1,21 @@
 {
-  "generated_at": "2026-12-18T07:32:03.494Z",
+  "generated_at": "2026-12-18T14:31:03.592Z",
   "models": [
+    {
+      "id": "meta-muse-video-2",
+      "name": "Muse Video 2 Reference to Video",
+      "org": "meta",
+      "provider": "fal",
+      "supported_durations": [],
+      "supported_resolutions": [],
+      "pricing": [
+        {
+          "resolution": null,
+          "audio": null,
+          "cost_per_second": 0.04
+        }
+      ]
+    },
     {
       "id": "alibaba-happy-wan",
       "name": "HappyWan Reference to Video",
@@ -32,21 +47,6 @@
       ]
     },
     {
-      "id": "minimax-h3-max",
-      "name": "H3 Max Image to Video",
-      "org": "minimax",
-      "provider": "fal",
-      "supported_durations": [],
-      "supported_resolutions": [],
-      "pricing": [
-        {
-          "resolution": null,
-          "audio": null,
-          "cost_per_second": 0.05
-        }
-      ]
-    },
-    {
       "id": "kling-v4.5-preview",
       "name": "Kling 4.5 Preview Image to Video",
       "org": "kuaishou",
@@ -58,6 +58,21 @@
           "resolution": null,
           "audio": null,
           "cost_per_second": 0.197
+        }
+      ]
+    },
+    {
+      "id": "minimax-h3-max",
+      "name": "H3 Max Image to Video",
+      "org": "minimax",
+      "provider": "fal",
+      "supported_durations": [],
+      "supported_resolutions": [],
+      "pricing": [
+        {
+          "resolution": null,
+          "audio": null,
+          "cost_per_second": 0.05
         }
       ]
     },
@@ -212,6 +227,21 @@
       ]
     },
     {
+      "id": "alibaba-wan-3.0",
+      "name": "Wan 3.0",
+      "org": "alibaba",
+      "provider": "fal",
+      "supported_durations": [],
+      "supported_resolutions": [],
+      "pricing": [
+        {
+          "resolution": null,
+          "audio": null,
+          "cost_per_second": 0.05
+        }
+      ]
+    },
+    {
       "id": "minimax-h3",
       "name": "MiniMax H3 Image to Video",
       "org": "minimax",
@@ -227,9 +257,9 @@
       ]
     },
     {
-      "id": "alibaba-wan-3.0",
-      "name": "Wan 3.0",
-      "org": "alibaba",
+      "id": "veo3.1-lite",
+      "name": "Veo3.1 Lite Image to Video",
+      "org": "google",
       "provider": "fal",
       "supported_durations": [],
       "supported_resolutions": [],
@@ -253,21 +283,6 @@
           "resolution": null,
           "audio": null,
           "cost_per_second": 0.115
-        }
-      ]
-    },
-    {
-      "id": "veo3.1-lite",
-      "name": "Veo3.1 Lite Image to Video",
-      "org": "google",
-      "provider": "fal",
-      "supported_durations": [],
-      "supported_resolutions": [],
-      "pricing": [
-        {
-          "resolution": null,
-          "audio": null,
-          "cost_per_second": 0.05
         }
       ]
     },
@@ -362,21 +377,6 @@
       ]
     },
     {
-      "id": "xai-grok-imagine-video-v1.5",
-      "name": "Grok Imagine Video 1.5",
-      "org": "xai",
-      "provider": "fal",
-      "supported_durations": [],
-      "supported_resolutions": [],
-      "pricing": [
-        {
-          "resolution": null,
-          "audio": null,
-          "cost_per_second": 0.01
-        }
-      ]
-    },
-    {
       "id": "xai-grok-imagine-video",
       "name": "Grok Imagine Video",
       "org": "xai",
@@ -392,9 +392,9 @@
       ]
     },
     {
-      "id": "kling-v4-flash",
-      "name": "Kling 4.0 Flash Image to Video",
-      "org": "kuaishou",
+      "id": "xai-grok-imagine-video-v1.5",
+      "name": "Grok Imagine Video 1.5",
+      "org": "xai",
       "provider": "fal",
       "supported_durations": [],
       "supported_resolutions": [],
@@ -402,7 +402,7 @@
         {
           "resolution": null,
           "audio": null,
-          "cost_per_second": 0.094
+          "cost_per_second": 0.01
         }
       ]
     },
@@ -422,6 +422,21 @@
       ]
     },
     {
+      "id": "kling-v4-flash",
+      "name": "Kling 4.0 Flash Image to Video",
+      "org": "kuaishou",
+      "provider": "fal",
+      "supported_durations": [],
+      "supported_resolutions": [],
+      "pricing": [
+        {
+          "resolution": null,
+          "audio": null,
+          "cost_per_second": 0.094
+        }
+      ]
+    },
+    {
       "id": "kling-video-o3-standard",
       "name": "Kling O3 Image to Video [Pro]",
       "org": "kuaishou",
@@ -433,21 +448,6 @@
           "resolution": null,
           "audio": null,
           "cost_per_second": 0.14
-        }
-      ]
-    },
-    {
-      "id": "pixverse-v6",
-      "name": "PixVerse V6 Image To Video",
-      "org": "pixsocial",
-      "provider": "fal",
-      "supported_durations": [],
-      "supported_resolutions": [],
-      "pricing": [
-        {
-          "resolution": null,
-          "audio": null,
-          "cost_per_second": 0.005
         }
       ]
     },
@@ -467,9 +467,9 @@
       ]
     },
     {
-      "id": "google-gemini-omni-flash-v1.1",
-      "name": "Gemini Omni Flash 1.1 Image to Video",
-      "org": "google",
+      "id": "pixverse-v6",
+      "name": "PixVerse V6 Image To Video",
+      "org": "pixsocial",
       "provider": "fal",
       "supported_durations": [],
       "supported_resolutions": [],
@@ -477,22 +477,7 @@
         {
           "resolution": null,
           "audio": null,
-          "cost_per_second": 0.03
-        }
-      ]
-    },
-    {
-      "id": "veo3.1-fast-first-last-frame-to-video",
-      "name": "Veo 3.1 Fast",
-      "org": "google",
-      "provider": "fal",
-      "supported_durations": [],
-      "supported_resolutions": [],
-      "pricing": [
-        {
-          "resolution": null,
-          "audio": null,
-          "cost_per_second": 0.15
+          "cost_per_second": 0.005
         }
       ]
     },
@@ -508,6 +493,21 @@
           "resolution": null,
           "audio": null,
           "cost_per_second": 0.02
+        }
+      ]
+    },
+    {
+      "id": "veo3.1-fast-first-last-frame-to-video",
+      "name": "Veo 3.1 Fast",
+      "org": "google",
+      "provider": "fal",
+      "supported_durations": [],
+      "supported_resolutions": [],
+      "pricing": [
+        {
+          "resolution": null,
+          "audio": null,
+          "cost_per_second": 0.15
         }
       ]
     },
@@ -538,6 +538,21 @@
           "resolution": null,
           "audio": null,
           "cost_per_second": 0.05
+        }
+      ]
+    },
+    {
+      "id": "google-gemini-omni-flash-v1.1",
+      "name": "Gemini Omni Flash 1.1 Image to Video",
+      "org": "google",
+      "provider": "fal",
+      "supported_durations": [],
+      "supported_resolutions": [],
+      "pricing": [
+        {
+          "resolution": null,
+          "audio": null,
+          "cost_per_second": 0.03
         }
       ]
     },
@@ -587,21 +602,6 @@
       ]
     },
     {
-      "id": "ltx-2.3-fast",
-      "name": "LTX 2.3 Video Fast",
-      "org": "lightricks",
-      "provider": "fal",
-      "supported_durations": [],
-      "supported_resolutions": [],
-      "pricing": [
-        {
-          "resolution": null,
-          "audio": null,
-          "cost_per_second": 0.06
-        }
-      ]
-    },
-    {
       "id": "veo3.1-lite-first-last-frame-to-video",
       "name": "Veo3.1 Lite FLF",
       "org": "google",
@@ -617,9 +617,9 @@
       ]
     },
     {
-      "id": "minimax-h3-max-camera-controls",
-      "name": "H3 Max Camera Controls",
-      "org": "minimax",
+      "id": "ltx-2.3-fast",
+      "name": "LTX 2.3 Video Fast",
+      "org": "lightricks",
       "provider": "fal",
       "supported_durations": [],
       "supported_resolutions": [],
@@ -627,22 +627,7 @@
         {
           "resolution": null,
           "audio": null,
-          "cost_per_second": 0.05
-        }
-      ]
-    },
-    {
-      "id": "kling-video-v3-turbo-pro",
-      "name": "Kling Video V3 Turbo Pro Image to Video",
-      "org": "kuaishou",
-      "provider": "fal",
-      "supported_durations": [],
-      "supported_resolutions": [],
-      "pricing": [
-        {
-          "resolution": null,
-          "audio": null,
-          "cost_per_second": 0.14
+          "cost_per_second": 0.06
         }
       ]
     },
@@ -677,9 +662,9 @@
       ]
     },
     {
-      "id": "blackforestlabs-flux-3",
-      "name": "FLUX 3 Image to Video",
-      "org": "blackforestlabs",
+      "id": "minimax-h3-max-camera-controls",
+      "name": "H3 Max Camera Controls",
+      "org": "minimax",
       "provider": "fal",
       "supported_durations": [],
       "supported_resolutions": [],
@@ -687,7 +672,22 @@
         {
           "resolution": null,
           "audio": null,
-          "cost_per_second": 0.085
+          "cost_per_second": 0.05
+        }
+      ]
+    },
+    {
+      "id": "kling-video-v3-turbo-pro",
+      "name": "Kling Video V3 Turbo Pro Image to Video",
+      "org": "kuaishou",
+      "provider": "fal",
+      "supported_durations": [],
+      "supported_resolutions": [],
+      "pricing": [
+        {
+          "resolution": null,
+          "audio": null,
+          "cost_per_second": 0.14
         }
       ]
     },
@@ -707,9 +707,9 @@
       ]
     },
     {
-      "id": "meta-muse-video-2",
-      "name": "Muse Video 2 Reference to Video",
-      "org": "meta",
+      "id": "blackforestlabs-flux-3",
+      "name": "FLUX 3 Image to Video",
+      "org": "blackforestlabs",
       "provider": "fal",
       "supported_durations": [],
       "supported_resolutions": [],
@@ -717,7 +717,7 @@
         {
           "resolution": null,
           "audio": null,
-          "cost_per_second": 0.04
+          "cost_per_second": 0.085
         }
       ]
     },
@@ -752,9 +752,9 @@
       ]
     },
     {
-      "id": "blackforestlabs-flux-3-max-keyframes-to-video",
-      "name": "FLUX 3 Max Keyframes to Video",
-      "org": "blackforestlabs",
+      "id": "wan-v2.6-flash",
+      "name": "V2.6",
+      "org": "alibaba",
       "provider": "fal",
       "supported_durations": [],
       "supported_resolutions": [],
@@ -762,22 +762,7 @@
         {
           "resolution": null,
           "audio": null,
-          "cost_per_second": 0.085
-        }
-      ]
-    },
-    {
-      "id": "kling-video-v3-4k",
-      "name": "Kling Video",
-      "org": "kuaishou",
-      "provider": "fal",
-      "supported_durations": [],
-      "supported_resolutions": [],
-      "pricing": [
-        {
-          "resolution": null,
-          "audio": null,
-          "cost_per_second": 0.42
+          "cost_per_second": 0.05
         }
       ]
     },
@@ -797,9 +782,9 @@
       ]
     },
     {
-      "id": "wan-v2.6-flash",
-      "name": "V2.6",
-      "org": "alibaba",
+      "id": "kling-video-v3-4k",
+      "name": "Kling Video",
+      "org": "kuaishou",
       "provider": "fal",
       "supported_durations": [],
       "supported_resolutions": [],
@@ -807,7 +792,7 @@
         {
           "resolution": null,
           "audio": null,
-          "cost_per_second": 0.05
+          "cost_per_second": 0.42
         }
       ]
     },
@@ -827,6 +812,21 @@
       ]
     },
     {
+      "id": "blackforestlabs-flux-3-max-keyframes-to-video",
+      "name": "FLUX 3 Max Keyframes to Video",
+      "org": "blackforestlabs",
+      "provider": "fal",
+      "supported_durations": [],
+      "supported_resolutions": [],
+      "pricing": [
+        {
+          "resolution": null,
+          "audio": null,
+          "cost_per_second": 0.085
+        }
+      ]
+    },
+    {
       "id": "sync-lipsync-v3",
       "name": "sync-3 Avatar Image to Video",
       "org": "fal",
@@ -838,21 +838,6 @@
           "resolution": null,
           "audio": null,
           "cost_per_second": 0.13333333333333333
-        }
-      ]
-    },
-    {
-      "id": "wan-v2.6",
-      "name": "Wan v2.6 Image to Video",
-      "org": "alibaba",
-      "provider": "fal",
-      "supported_durations": [],
-      "supported_resolutions": [],
-      "pricing": [
-        {
-          "resolution": null,
-          "audio": null,
-          "cost_per_second": 0.1
         }
       ]
     },
@@ -872,9 +857,9 @@
       ]
     },
     {
-      "id": "minimax-hailuo-02-fast",
-      "name": "Minimax",
-      "org": "minimax",
+      "id": "wan-v2.6",
+      "name": "Wan v2.6 Image to Video",
+      "org": "alibaba",
       "provider": "fal",
       "supported_durations": [],
       "supported_resolutions": [],
@@ -882,7 +867,7 @@
         {
           "resolution": null,
           "audio": null,
-          "cost_per_second": 0.017
+          "cost_per_second": 0.1
         }
       ]
     },
@@ -902,6 +887,21 @@
       ]
     },
     {
+      "id": "minimax-hailuo-02-fast",
+      "name": "Minimax",
+      "org": "minimax",
+      "provider": "fal",
+      "supported_durations": [],
+      "supported_resolutions": [],
+      "pricing": [
+        {
+          "resolution": null,
+          "audio": null,
+          "cost_per_second": 0.017
+        }
+      ]
+    },
+    {
       "id": "pixverse-v6-transition",
       "name": "PixVerse V6 Transition",
       "org": "pixsocial",
@@ -913,66 +913,6 @@
           "resolution": null,
           "audio": null,
           "cost_per_second": 0.005
-        }
-      ]
-    },
-    {
-      "id": "ltx-2.3",
-      "name": "LTX 2.3 Video Pro",
-      "org": "lightricks",
-      "provider": "fal",
-      "supported_durations": [],
-      "supported_resolutions": [],
-      "pricing": [
-        {
-          "resolution": null,
-          "audio": null,
-          "cost_per_second": 0.08
-        }
-      ]
-    },
-    {
-      "id": "veo3-fast",
-      "name": "Veo 3 Fast [Image to Video]",
-      "org": "google",
-      "provider": "fal",
-      "supported_durations": [],
-      "supported_resolutions": [],
-      "pricing": [
-        {
-          "resolution": null,
-          "audio": null,
-          "cost_per_second": 0.15
-        }
-      ]
-    },
-    {
-      "id": "tbc-mischief-1",
-      "name": "Mischief 1",
-      "org": "tbc",
-      "provider": "fal",
-      "supported_durations": [],
-      "supported_resolutions": [],
-      "pricing": [
-        {
-          "resolution": null,
-          "audio": null,
-          "cost_per_second": 0.005
-        }
-      ]
-    },
-    {
-      "id": "minimax-hailuo-02-pro",
-      "name": "MiniMax Hailuo 02 [Pro] (Image to Video)",
-      "org": "minimax",
-      "provider": "fal",
-      "supported_durations": [],
-      "supported_resolutions": [],
-      "pricing": [
-        {
-          "resolution": null,
-          "audio": null,
-          "cost_per_second": 0.08
         }
       ]
     },
@@ -992,9 +932,9 @@
       ]
     },
     {
-      "id": "kling-video-o1-standard",
-      "name": "Kling O1 First Frame Last Frame to Video [Standard]",
-      "org": "kuaishou",
+      "id": "veo3-fast",
+      "name": "Veo 3 Fast [Image to Video]",
+      "org": "google",
       "provider": "fal",
       "supported_durations": [],
       "supported_resolutions": [],
@@ -1002,7 +942,37 @@
         {
           "resolution": null,
           "audio": null,
-          "cost_per_second": 0.084
+          "cost_per_second": 0.15
+        }
+      ]
+    },
+    {
+      "id": "ltx-2.3",
+      "name": "LTX 2.3 Video Pro",
+      "org": "lightricks",
+      "provider": "fal",
+      "supported_durations": [],
+      "supported_resolutions": [],
+      "pricing": [
+        {
+          "resolution": null,
+          "audio": null,
+          "cost_per_second": 0.08
+        }
+      ]
+    },
+    {
+      "id": "tbc-mischief-1",
+      "name": "Mischief 1",
+      "org": "tbc",
+      "provider": "fal",
+      "supported_durations": [],
+      "supported_resolutions": [],
+      "pricing": [
+        {
+          "resolution": null,
+          "audio": null,
+          "cost_per_second": 0.005
         }
       ]
     },
@@ -1018,6 +988,36 @@
           "resolution": null,
           "audio": null,
           "cost_per_second": 0.085
+        }
+      ]
+    },
+    {
+      "id": "kling-video-o1-standard",
+      "name": "Kling O1 First Frame Last Frame to Video [Standard]",
+      "org": "kuaishou",
+      "provider": "fal",
+      "supported_durations": [],
+      "supported_resolutions": [],
+      "pricing": [
+        {
+          "resolution": null,
+          "audio": null,
+          "cost_per_second": 0.084
+        }
+      ]
+    },
+    {
+      "id": "minimax-hailuo-02-pro",
+      "name": "MiniMax Hailuo 02 [Pro] (Image to Video)",
+      "org": "minimax",
+      "provider": "fal",
+      "supported_durations": [],
+      "supported_resolutions": [],
+      "pricing": [
+        {
+          "resolution": null,
+          "audio": null,
+          "cost_per_second": 0.08
         }
       ]
     },
@@ -1082,9 +1082,9 @@
       ]
     },
     {
-      "id": "blackforestlabs-flux-3-keyframes-to-video",
-      "name": "Flux 3 Image to Video",
-      "org": "blackforestlabs",
+      "id": "longcat-video-distilled-480p",
+      "name": "LongCat Video Distilled",
+      "org": "anthropic",
       "provider": "fal",
       "supported_durations": [],
       "supported_resolutions": [],
@@ -1092,7 +1092,7 @@
         {
           "resolution": null,
           "audio": null,
-          "cost_per_second": 0.085
+          "cost_per_second": 0.005
         }
       ]
     },
@@ -1112,21 +1112,6 @@
       ]
     },
     {
-      "id": "longcat-video-distilled-480p",
-      "name": "LongCat Video Distilled",
-      "org": "anthropic",
-      "provider": "fal",
-      "supported_durations": [],
-      "supported_resolutions": [],
-      "pricing": [
-        {
-          "resolution": null,
-          "audio": null,
-          "cost_per_second": 0.005
-        }
-      ]
-    },
-    {
       "id": "alibaba-happy-horse",
       "name": "Happy Horse",
       "org": "alibaba",
@@ -1138,6 +1123,21 @@
           "resolution": null,
           "audio": null,
           "cost_per_second": 0.14
+        }
+      ]
+    },
+    {
+      "id": "blackforestlabs-flux-3-keyframes-to-video",
+      "name": "Flux 3 Image to Video",
+      "org": "blackforestlabs",
+      "provider": "fal",
+      "supported_durations": [],
+      "supported_resolutions": [],
+      "pricing": [
+        {
+          "resolution": null,
+          "audio": null,
+          "cost_per_second": 0.085
         }
       ]
     },
@@ -1172,21 +1172,6 @@
       ]
     },
     {
-      "id": "pixverse-v6-max",
-      "name": "PixVerse V6 Max Image To Video",
-      "org": "pixsocial",
-      "provider": "fal",
-      "supported_durations": [],
-      "supported_resolutions": [],
-      "pricing": [
-        {
-          "resolution": null,
-          "audio": null,
-          "cost_per_second": 0.009
-        }
-      ]
-    },
-    {
       "id": "ltxv-13b-098-distilled",
       "name": "LTX-Video 13B 0.9.8 Distilled",
       "org": "lightricks",
@@ -1198,6 +1183,21 @@
           "resolution": null,
           "audio": null,
           "cost_per_second": 0.02
+        }
+      ]
+    },
+    {
+      "id": "pixverse-v6-max",
+      "name": "PixVerse V6 Max Image To Video",
+      "org": "pixsocial",
+      "provider": "fal",
+      "supported_durations": [],
+      "supported_resolutions": [],
+      "pricing": [
+        {
+          "resolution": null,
+          "audio": null,
+          "cost_per_second": 0.009
         }
       ]
     },
@@ -1277,9 +1277,9 @@
       ]
     },
     {
-      "id": "blackforestlabs-flux-3-first-last-frame-to-video-draft",
-      "name": "Flux 3 First Last Frame to Video Draft",
-      "org": "blackforestlabs",
+      "id": "framepack",
+      "name": "Framepack",
+      "org": "fal",
       "provider": "fal",
       "supported_durations": [],
       "supported_resolutions": [],
@@ -1287,7 +1287,7 @@
         {
           "resolution": null,
           "audio": null,
-          "cost_per_second": 0.03
+          "cost_per_second": 0.0333
         }
       ]
     },
@@ -1307,9 +1307,9 @@
       ]
     },
     {
-      "id": "framepack",
-      "name": "Framepack",
-      "org": "fal",
+      "id": "blackforestlabs-flux-3-first-last-frame-to-video-draft",
+      "name": "Flux 3 First Last Frame to Video Draft",
+      "org": "blackforestlabs",
       "provider": "fal",
       "supported_durations": [],
       "supported_resolutions": [],
@@ -1317,7 +1317,7 @@
         {
           "resolution": null,
           "audio": null,
-          "cost_per_second": 0.0333
+          "cost_per_second": 0.03
         }
       ]
     },
@@ -1352,6 +1352,21 @@
       ]
     },
     {
+      "id": "veed-fabric-1.0-text",
+      "name": "Fabric 1.0",
+      "org": "veed",
+      "provider": "fal",
+      "supported_durations": [],
+      "supported_resolutions": [],
+      "pricing": [
+        {
+          "resolution": null,
+          "audio": null,
+          "cost_per_second": 0.08
+        }
+      ]
+    },
+    {
       "id": "framepack-f1",
       "name": "Framepack F1",
       "org": "fal",
@@ -1382,21 +1397,6 @@
       ]
     },
     {
-      "id": "veed-fabric-1.0-text",
-      "name": "Fabric 1.0",
-      "org": "veed",
-      "provider": "fal",
-      "supported_durations": [],
-      "supported_resolutions": [],
-      "pricing": [
-        {
-          "resolution": null,
-          "audio": null,
-          "cost_per_second": 0.08
-        }
-      ]
-    },
-    {
       "id": "framepack-flf2v",
       "name": "Framepack",
       "org": "fal",
@@ -1408,21 +1408,6 @@
           "resolution": null,
           "audio": null,
           "cost_per_second": 0.0333
-        }
-      ]
-    },
-    {
-      "id": "veed-avatars",
-      "name": "Avatars",
-      "org": "veed",
-      "provider": "fal",
-      "supported_durations": [],
-      "supported_resolutions": [],
-      "pricing": [
-        {
-          "resolution": null,
-          "audio": null,
-          "cost_per_second": 0.005833333333333333
         }
       ]
     },
