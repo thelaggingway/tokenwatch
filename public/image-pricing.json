@@ -1,24 +1,6 @@
 {
-  "generated_at": "2026-11-12T14:12:54.991Z",
+  "generated_at": "2026-12-18T07:32:03.334Z",
   "models": [
-    {
-      "id": "nano-banana-pro",
-      "name": "Nano Banana Pro",
-      "org": "google",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "image",
-          "variant": null,
-          "cost_per_unit": 0.15,
-          "cost_per_million": null
-        }
-      ]
-    },
     {
       "id": "flux-schnell",
       "name": "FLUX.1 [schnell]",
@@ -34,6 +16,24 @@
           "variant": null,
           "cost_per_unit": 0.003,
           "cost_per_million": 0.003
+        }
+      ]
+    },
+    {
+      "id": "nano-banana-pro",
+      "name": "Nano Banana Pro",
+      "org": "google",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.15,
+          "cost_per_million": null
         }
       ]
     },
@@ -164,6 +164,24 @@
       ]
     },
     {
+      "id": "meta-muse-image-text-to-image",
+      "name": "Meta Muse Image Text to Image",
+      "org": "meta",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.01,
+          "cost_per_million": null
+        }
+      ]
+    },
+    {
       "id": "bytedance-seedream-v4.5-text-to-image",
       "name": "Bytedance Seedream V4.5 Text To Image",
       "org": "bytedance",
@@ -177,24 +195,6 @@
           "unit": "image",
           "variant": null,
           "cost_per_unit": 0.04,
-          "cost_per_million": null
-        }
-      ]
-    },
-    {
-      "id": "bytedance-seedream-v4-text-to-image",
-      "name": "Bytedance Seedream V4 Text To Image",
-      "org": "bytedance",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "image",
-          "variant": null,
-          "cost_per_unit": 0.03,
           "cost_per_million": null
         }
       ]
@@ -236,6 +236,24 @@
       ]
     },
     {
+      "id": "bytedance-seedream-v4-text-to-image",
+      "name": "Bytedance Seedream V4 Text To Image",
+      "org": "bytedance",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.03,
+          "cost_per_million": null
+        }
+      ]
+    },
+    {
       "id": "flux-lora",
       "name": "FLUX.1 [dev] with LoRAs",
       "org": "black-forest-labs",
@@ -254,8 +272,26 @@
       ]
     },
     {
-      "id": "blackforestlabs-flux-3-text-to-image",
-      "name": "Flux 3 Image",
+      "id": "blackforestlabs-flux-3.1-text-to-image",
+      "name": "Flux 3.1 Image",
+      "org": "blackforestlabs",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.03,
+          "cost_per_million": null
+        }
+      ]
+    },
+    {
+      "id": "blackforestlabs-flux-3-klein-text-to-image",
+      "name": "FLUX.3 Klein",
       "org": "blackforestlabs",
       "provider": "fal",
       "output_modalities": [
@@ -266,15 +302,33 @@
         {
           "unit": "megapixel",
           "variant": null,
-          "cost_per_unit": 0.048,
-          "cost_per_million": 0.048
+          "cost_per_unit": 0.009,
+          "cost_per_million": 0.009
         }
       ]
     },
     {
-      "id": "meta-muse-image-text-to-image",
-      "name": "Meta Muse Image Text to Image",
-      "org": "meta",
+      "id": "flux-2-flash",
+      "name": "FLUX 2 Flash",
+      "org": "black-forest-labs",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.005,
+          "cost_per_million": 0.005
+        }
+      ]
+    },
+    {
+      "id": "blackforestlabs-flux-3-text-to-image",
+      "name": "Flux 3 Image",
+      "org": "blackforestlabs",
       "provider": "fal",
       "output_modalities": [
         "image"
@@ -284,7 +338,25 @@
         {
           "unit": "image",
           "variant": null,
-          "cost_per_unit": 0.01,
+          "cost_per_unit": 0.048,
+          "cost_per_million": null
+        }
+      ]
+    },
+    {
+      "id": "blackforestlabs-flux-3.1-fast-text-to-image",
+      "name": "Flux 3.1 Image Fast",
+      "org": "blackforestlabs",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.015,
           "cost_per_million": null
         }
       ]
@@ -308,24 +380,6 @@
       ]
     },
     {
-      "id": "flux-2-flash",
-      "name": "FLUX 2 Flash",
-      "org": "black-forest-labs",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "megapixel",
-          "variant": null,
-          "cost_per_unit": 0.005,
-          "cost_per_million": 0.005
-        }
-      ]
-    },
-    {
       "id": "ideogram-v3",
       "name": "Ideogram Text to Image",
       "org": "ideogram",
@@ -344,6 +398,24 @@
       ]
     },
     {
+      "id": "flux-2-klein-4b",
+      "name": "FLUX.2 [klein] 4B",
+      "org": "black-forest-labs",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.005,
+          "cost_per_million": 0.005
+        }
+      ]
+    },
+    {
       "id": "recraft-v3-text-to-image",
       "name": "Recraft V3",
       "org": "recraft",
@@ -358,24 +430,6 @@
           "variant": null,
           "cost_per_unit": 0.04,
           "cost_per_million": null
-        }
-      ]
-    },
-    {
-      "id": "blackforestlabs-flux-3-klein-text-to-image",
-      "name": "FLUX.3 Klein",
-      "org": "blackforestlabs",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "megapixel",
-          "variant": null,
-          "cost_per_unit": 0.009,
-          "cost_per_million": 0.009
         }
       ]
     },
@@ -416,60 +470,6 @@
       ]
     },
     {
-      "id": "flux-2-klein-4b",
-      "name": "FLUX.2 [klein] 4B",
-      "org": "black-forest-labs",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "megapixel",
-          "variant": null,
-          "cost_per_unit": 0.005,
-          "cost_per_million": 0.005
-        }
-      ]
-    },
-    {
-      "id": "bytedance-seedream-v5-flash-text-to-image",
-      "name": "Seedream",
-      "org": "bytedance",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "image",
-          "variant": null,
-          "cost_per_unit": 0.027,
-          "cost_per_million": null
-        }
-      ]
-    },
-    {
-      "id": "flux-1-schnell",
-      "name": "FLUX.1 [schnell]",
-      "org": "black-forest-labs",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "megapixel",
-          "variant": null,
-          "cost_per_unit": 0.003,
-          "cost_per_million": 0.003
-        }
-      ]
-    },
-    {
       "id": "recraft-v4.1-text-to-image",
       "name": "Recraft V4.1 Text to Image",
       "org": "recraft",
@@ -506,61 +506,7 @@
       ]
     },
     {
-      "id": "qwen-image",
-      "name": "Qwen Image",
-      "org": "alibaba",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "megapixel",
-          "variant": null,
-          "cost_per_unit": 0.02,
-          "cost_per_million": 0.02
-        }
-      ]
-    },
-    {
-      "id": "flux-2-max",
-      "name": "Flux 2 Max",
-      "org": "black-forest-labs",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "megapixel",
-          "variant": null,
-          "cost_per_unit": 0.07,
-          "cost_per_million": 0.07
-        }
-      ]
-    },
-    {
-      "id": "gemini-3-pro-image-preview",
-      "name": "Gemini 3 Pro Image Preview",
-      "org": "google",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "image",
-          "variant": null,
-          "cost_per_unit": 0.15,
-          "cost_per_million": null
-        }
-      ]
-    },
-    {
-      "id": "bytedance-seedream-v5-lite-text-to-image",
+      "id": "bytedance-seedream-v5-flash-text-to-image",
       "name": "Seedream",
       "org": "bytedance",
       "provider": "fal",
@@ -572,25 +518,7 @@
         {
           "unit": "image",
           "variant": null,
-          "cost_per_unit": 0.035,
-          "cost_per_million": null
-        }
-      ]
-    },
-    {
-      "id": "gemini-25-flash-image",
-      "name": "Gemini 2.5 Flash Image",
-      "org": "google",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "image",
-          "variant": null,
-          "cost_per_unit": 0.0398,
+          "cost_per_unit": 0.027,
           "cost_per_million": null
         }
       ]
@@ -614,6 +542,78 @@
       ]
     },
     {
+      "id": "flux-1-schnell",
+      "name": "FLUX.1 [schnell]",
+      "org": "black-forest-labs",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.003,
+          "cost_per_million": 0.003
+        }
+      ]
+    },
+    {
+      "id": "qwen-image",
+      "name": "Qwen Image",
+      "org": "alibaba",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.02,
+          "cost_per_million": 0.02
+        }
+      ]
+    },
+    {
+      "id": "patina-material",
+      "name": "PATINA",
+      "org": "fal",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.01,
+          "cost_per_million": 0.01
+        }
+      ]
+    },
+    {
+      "id": "krea-2-turbo-lora",
+      "name": "Krea 2 Text to Image Turbo LoRA",
+      "org": "krea",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.01,
+          "cost_per_million": 0.01
+        }
+      ]
+    },
+    {
       "id": "flux-pro-kontext-text-to-image",
       "name": "FLUX.1 Kontext [pro]",
       "org": "black-forest-labs",
@@ -627,6 +627,60 @@
           "unit": "image",
           "variant": null,
           "cost_per_unit": 0.04,
+          "cost_per_million": null
+        }
+      ]
+    },
+    {
+      "id": "flux-2-max",
+      "name": "Flux 2 Max",
+      "org": "black-forest-labs",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.07,
+          "cost_per_million": 0.07
+        }
+      ]
+    },
+    {
+      "id": "bytedance-seedream-v5-lite-text-to-image",
+      "name": "Seedream",
+      "org": "bytedance",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.035,
+          "cost_per_million": null
+        }
+      ]
+    },
+    {
+      "id": "gemini-3-pro-image-preview",
+      "name": "Gemini 3 Pro Image Preview",
+      "org": "google",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.15,
           "cost_per_million": null
         }
       ]
@@ -668,9 +722,9 @@
       ]
     },
     {
-      "id": "krea-2-turbo-lora",
-      "name": "Krea 2 Text to Image Turbo LoRA",
-      "org": "krea",
+      "id": "gemini-25-flash-image",
+      "name": "Gemini 2.5 Flash Image",
+      "org": "google",
       "provider": "fal",
       "output_modalities": [
         "image"
@@ -678,10 +732,10 @@
       "supported_parameters": null,
       "pricing": [
         {
-          "unit": "megapixel",
+          "unit": "image",
           "variant": null,
-          "cost_per_unit": 0.01,
-          "cost_per_million": 0.01
+          "cost_per_unit": 0.0398,
+          "cost_per_million": null
         }
       ]
     },
@@ -704,27 +758,9 @@
       ]
     },
     {
-      "id": "patina-material",
-      "name": "PATINA",
-      "org": "fal",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "megapixel",
-          "variant": null,
-          "cost_per_unit": 0.01,
-          "cost_per_million": 0.01
-        }
-      ]
-    },
-    {
-      "id": "gemini-3.1-flash-image-preview",
-      "name": "Gemini 3.1 Flash Image Preview",
-      "org": "google",
+      "id": "meta-muse-image-2",
+      "name": "Muse Image 2",
+      "org": "meta",
       "provider": "fal",
       "output_modalities": [
         "image"
@@ -734,44 +770,8 @@
         {
           "unit": "image",
           "variant": null,
-          "cost_per_unit": 0.08,
+          "cost_per_unit": 0.01,
           "cost_per_million": null
-        }
-      ]
-    },
-    {
-      "id": "flux-2-flex",
-      "name": "Flux 2 Flex",
-      "org": "black-forest-labs",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "megapixel",
-          "variant": null,
-          "cost_per_unit": 0.05,
-          "cost_per_million": 0.05
-        }
-      ]
-    },
-    {
-      "id": "flux-lora-inpainting",
-      "name": "FLUX.1 [dev] Inpainting with LoRAs",
-      "org": "black-forest-labs",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "megapixel",
-          "variant": null,
-          "cost_per_unit": 0.035,
-          "cost_per_million": 0.035
         }
       ]
     },
@@ -794,27 +794,9 @@
       ]
     },
     {
-      "id": "recraft-v4.1-pro-text-to-image",
-      "name": "Recraft V4.1 Text to Image Pro",
-      "org": "recraft",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "image",
-          "variant": null,
-          "cost_per_unit": 0.21,
-          "cost_per_million": null
-        }
-      ]
-    },
-    {
-      "id": "blackforestlabs-flux-3-klein-text-to-image-lora",
-      "name": "FLUX 3 Klein Text to Image LoRA",
-      "org": "blackforestlabs",
+      "id": "flux-2-flex",
+      "name": "Flux 2 Flex",
+      "org": "black-forest-labs",
       "provider": "fal",
       "output_modalities": [
         "image"
@@ -824,26 +806,8 @@
         {
           "unit": "megapixel",
           "variant": null,
-          "cost_per_unit": 0.012,
-          "cost_per_million": 0.012
-        }
-      ]
-    },
-    {
-      "id": "recraft-v4.1-flash-text-to-image",
-      "name": "Recraft V4.1 Flash Text to Image",
-      "org": "recraft",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "image",
-          "variant": null,
-          "cost_per_unit": 0.007,
-          "cost_per_million": null
+          "cost_per_unit": 0.05,
+          "cost_per_million": 0.05
         }
       ]
     },
@@ -866,26 +830,8 @@
       ]
     },
     {
-      "id": "kling-image-o3-text-to-image",
-      "name": "Kling Image",
-      "org": "kuaishou",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "image",
-          "variant": null,
-          "cost_per_unit": 0.028,
-          "cost_per_million": null
-        }
-      ]
-    },
-    {
-      "id": "recraft-v4-text-to-vector",
-      "name": "Recraft V4 (Vector)",
+      "id": "recraft-v4.1-pro-text-to-image",
+      "name": "Recraft V4.1 Text to Image Pro",
       "org": "recraft",
       "provider": "fal",
       "output_modalities": [
@@ -896,7 +842,25 @@
         {
           "unit": "image",
           "variant": null,
-          "cost_per_unit": 0.08,
+          "cost_per_unit": 0.21,
+          "cost_per_million": null
+        }
+      ]
+    },
+    {
+      "id": "recraft-v4.1-flash-text-to-image",
+      "name": "Recraft V4.1 Flash Text to Image",
+      "org": "recraft",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.007,
           "cost_per_million": null
         }
       ]
@@ -920,27 +884,9 @@
       ]
     },
     {
-      "id": "moss-image",
-      "name": "MOSS Image",
-      "org": "fal",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "megapixel",
-          "variant": null,
-          "cost_per_unit": 0.05,
-          "cost_per_million": 0.05
-        }
-      ]
-    },
-    {
-      "id": "kling-image-v3-text-to-image",
-      "name": "Kling Image",
-      "org": "kuaishou",
+      "id": "recraft-v4-text-to-vector",
+      "name": "Recraft V4 (Vector)",
+      "org": "recraft",
       "provider": "fal",
       "output_modalities": [
         "image"
@@ -950,15 +896,15 @@
         {
           "unit": "image",
           "variant": null,
-          "cost_per_unit": 0.028,
+          "cost_per_unit": 0.08,
           "cost_per_million": null
         }
       ]
     },
     {
-      "id": "minimax-image-01",
-      "name": "MiniMax (Hailuo AI) Text to Image",
-      "org": "minimax",
+      "id": "gemini-3.1-flash-image-preview",
+      "name": "Gemini 3.1 Flash Image Preview",
+      "org": "google",
       "provider": "fal",
       "output_modalities": [
         "image"
@@ -968,7 +914,25 @@
         {
           "unit": "image",
           "variant": null,
-          "cost_per_unit": 0.01,
+          "cost_per_unit": 0.08,
+          "cost_per_million": null
+        }
+      ]
+    },
+    {
+      "id": "recraft-v4.1-flash-v2-text-to-image",
+      "name": "Recraft V4.1 Flash V2 Text to Image",
+      "org": "recraft",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.007,
           "cost_per_million": null
         }
       ]
@@ -992,45 +956,9 @@
       ]
     },
     {
-      "id": "qwen-image-2512-lora",
-      "name": "Qwen Image 2512",
-      "org": "alibaba",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "megapixel",
-          "variant": null,
-          "cost_per_unit": 0.035,
-          "cost_per_million": 0.035
-        }
-      ]
-    },
-    {
-      "id": "flux-krea",
-      "name": "FLUX.1 Krea [dev]",
-      "org": "black-forest-labs",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "megapixel",
-          "variant": null,
-          "cost_per_unit": 0.025,
-          "cost_per_million": 0.025
-        }
-      ]
-    },
-    {
-      "id": "bria-fibo-2-generate",
-      "name": "Fibo 2.0 Generate",
-      "org": "bria-ai",
+      "id": "kling-image-o3-text-to-image",
+      "name": "Kling Image",
+      "org": "kuaishou",
       "provider": "fal",
       "output_modalities": [
         "image"
@@ -1040,15 +968,15 @@
         {
           "unit": "image",
           "variant": null,
-          "cost_per_unit": 0.04,
+          "cost_per_unit": 0.028,
           "cost_per_million": null
         }
       ]
     },
     {
-      "id": "recraft-v4.1-pro-text-to-vector",
-      "name": "Recraft V4.1 Text to Vector Pro",
-      "org": "recraft",
+      "id": "luma-agent-uni-1-v1-text-to-image",
+      "name": "Luma Uni-1 Text to Image",
+      "org": "luma-labs",
       "provider": "fal",
       "output_modalities": [
         "image"
@@ -1058,7 +986,7 @@
         {
           "unit": "image",
           "variant": null,
-          "cost_per_unit": 0.3,
+          "cost_per_unit": 0.003,
           "cost_per_million": null
         }
       ]
@@ -1082,6 +1010,186 @@
       ]
     },
     {
+      "id": "recraft-v4.1-pro-text-to-vector",
+      "name": "Recraft V4.1 Text to Vector Pro",
+      "org": "recraft",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.3,
+          "cost_per_million": null
+        }
+      ]
+    },
+    {
+      "id": "flux-lora-inpainting",
+      "name": "FLUX.1 [dev] Inpainting with LoRAs",
+      "org": "black-forest-labs",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.035,
+          "cost_per_million": 0.035
+        }
+      ]
+    },
+    {
+      "id": "luma-agent-uni-1-v1-max",
+      "name": "Luma Uni-1 Text to Image Max",
+      "org": "luma-labs",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.003,
+          "cost_per_million": null
+        }
+      ]
+    },
+    {
+      "id": "wan-v2.7-text-to-image",
+      "name": "Wan",
+      "org": "alibaba",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.03,
+          "cost_per_million": null
+        }
+      ]
+    },
+    {
+      "id": "kling-image-v3-text-to-image",
+      "name": "Kling Image",
+      "org": "kuaishou",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.028,
+          "cost_per_million": null
+        }
+      ]
+    },
+    {
+      "id": "moss-image",
+      "name": "MOSS Image",
+      "org": "fal",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.05,
+          "cost_per_million": 0.05
+        }
+      ]
+    },
+    {
+      "id": "flux-krea",
+      "name": "FLUX.1 Krea [dev]",
+      "org": "black-forest-labs",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.025,
+          "cost_per_million": 0.025
+        }
+      ]
+    },
+    {
+      "id": "wan-v2.7-pro-text-to-image",
+      "name": "Wan",
+      "org": "alibaba",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.075,
+          "cost_per_million": null
+        }
+      ]
+    },
+    {
+      "id": "z-image-turbo-tiling",
+      "name": "Z-Image Turbo Seamless Tiling",
+      "org": "z-ai",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.02,
+          "cost_per_million": 0.02
+        }
+      ]
+    },
+    {
+      "id": "recraft-v4-style-text-to-image",
+      "name": "Recraft V4 Styles Text to Image",
+      "org": "recraft",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.035,
+          "cost_per_million": null
+        }
+      ]
+    },
+    {
       "id": "hunyuan-image-v3-text-to-image",
       "name": "Hunyuan Image",
       "org": "fal",
@@ -1096,6 +1204,60 @@
           "variant": null,
           "cost_per_unit": 0.1,
           "cost_per_million": 0.1
+        }
+      ]
+    },
+    {
+      "id": "qwen-image-2512-lora",
+      "name": "Qwen Image 2512",
+      "org": "alibaba",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.035,
+          "cost_per_million": 0.035
+        }
+      ]
+    },
+    {
+      "id": "bria-fibo-2-generate",
+      "name": "Fibo 2.0 Generate",
+      "org": "bria-ai",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.04,
+          "cost_per_million": null
+        }
+      ]
+    },
+    {
+      "id": "blackforestlabs-flux-3-klein-text-to-image-lora",
+      "name": "FLUX 3 Klein Text to Image LoRA",
+      "org": "blackforestlabs",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.012,
+          "cost_per_million": 0.012
         }
       ]
     },
@@ -1136,9 +1298,27 @@
       ]
     },
     {
-      "id": "wan-v2.7-text-to-image",
-      "name": "Wan",
-      "org": "alibaba",
+      "id": "krea-v3-text-to-image-lora",
+      "name": "Krea 3 Text to Image LoRA",
+      "org": "krea",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.05,
+          "cost_per_million": 0.05
+        }
+      ]
+    },
+    {
+      "id": "ideogram-v3-generate-transparent",
+      "name": "Ideogram Transparent",
+      "org": "ideogram",
       "provider": "fal",
       "output_modalities": [
         "image"
@@ -1154,9 +1334,9 @@
       ]
     },
     {
-      "id": "z-image-turbo-tiling",
-      "name": "Z-Image Turbo Seamless Tiling",
-      "org": "z-ai",
+      "id": "flux-2-klein-9b-base-lora",
+      "name": "FLUX.2 [klein] 9B Base LoRA",
+      "org": "black-forest-labs",
       "provider": "fal",
       "output_modalities": [
         "image"
@@ -1168,42 +1348,6 @@
           "variant": null,
           "cost_per_unit": 0.02,
           "cost_per_million": 0.02
-        }
-      ]
-    },
-    {
-      "id": "wan-v2.7-pro-text-to-image",
-      "name": "Wan",
-      "org": "alibaba",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "image",
-          "variant": null,
-          "cost_per_unit": 0.075,
-          "cost_per_million": null
-        }
-      ]
-    },
-    {
-      "id": "luma-agent-uni-1-v1-text-to-image",
-      "name": "Luma Uni-1 Text to Image",
-      "org": "luma-labs",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "image",
-          "variant": null,
-          "cost_per_unit": 0.003,
-          "cost_per_million": null
         }
       ]
     },
@@ -1262,96 +1406,6 @@
       ]
     },
     {
-      "id": "luma-agent-uni-1-v1-max",
-      "name": "Luma Uni-1 Text to Image Max",
-      "org": "luma-labs",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "image",
-          "variant": null,
-          "cost_per_unit": 0.003,
-          "cost_per_million": null
-        }
-      ]
-    },
-    {
-      "id": "ideogram-v3-generate-transparent",
-      "name": "Ideogram Transparent",
-      "org": "ideogram",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "image",
-          "variant": null,
-          "cost_per_unit": 0.03,
-          "cost_per_million": null
-        }
-      ]
-    },
-    {
-      "id": "recraft-v4-style-text-to-image",
-      "name": "Recraft V4 Styles Text to Image",
-      "org": "recraft",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "image",
-          "variant": null,
-          "cost_per_unit": 0.035,
-          "cost_per_million": null
-        }
-      ]
-    },
-    {
-      "id": "hidream-o1-image",
-      "name": "Hidream O1 Image",
-      "org": "samsung",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "megapixel",
-          "variant": null,
-          "cost_per_unit": 0.01,
-          "cost_per_million": 0.01
-        }
-      ]
-    },
-    {
-      "id": "flux-1-dev",
-      "name": "FLUX.1 [dev]",
-      "org": "black-forest-labs",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "megapixel",
-          "variant": null,
-          "cost_per_unit": 0.025,
-          "cost_per_million": 0.025
-        }
-      ]
-    },
-    {
       "id": "hidream-i1-full",
       "name": "Hidream I1 Full",
       "org": "samsung",
@@ -1370,8 +1424,8 @@
       ]
     },
     {
-      "id": "flux-2-lora-gallery-realism",
-      "name": "FLUX 2 Lora Gallery Realism",
+      "id": "flux-2-klein-9b-base",
+      "name": "FLUX.2 [klein] 9B Base",
       "org": "black-forest-labs",
       "provider": "fal",
       "output_modalities": [
@@ -1382,15 +1436,15 @@
         {
           "unit": "megapixel",
           "variant": null,
-          "cost_per_unit": 0.021,
-          "cost_per_million": 0.021
+          "cost_per_unit": 0.011,
+          "cost_per_million": 0.011
         }
       ]
     },
     {
-      "id": "ernie-image-turbo",
-      "name": "Ernie Image Turbo",
-      "org": "fal",
+      "id": "krea-2-turbo-style",
+      "name": "Krea 2 Text to Image Turbo Style",
+      "org": "krea",
       "provider": "fal",
       "output_modalities": [
         "image"
@@ -1402,42 +1456,6 @@
           "variant": null,
           "cost_per_unit": 0.01,
           "cost_per_million": 0.01
-        }
-      ]
-    },
-    {
-      "id": "flux-1-krea",
-      "name": "FLUX.1 Krea [dev]",
-      "org": "black-forest-labs",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "megapixel",
-          "variant": null,
-          "cost_per_unit": 0.025,
-          "cost_per_million": 0.025
-        }
-      ]
-    },
-    {
-      "id": "flux-2-klein-9b-base-lora",
-      "name": "FLUX.2 [klein] 9B Base LoRA",
-      "org": "black-forest-labs",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "megapixel",
-          "variant": null,
-          "cost_per_unit": 0.02,
-          "cost_per_million": 0.02
         }
       ]
     },
@@ -1460,6 +1478,78 @@
       ]
     },
     {
+      "id": "flux-2-lora-gallery-realism",
+      "name": "FLUX 2 Lora Gallery Realism",
+      "org": "black-forest-labs",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.021,
+          "cost_per_million": 0.021
+        }
+      ]
+    },
+    {
+      "id": "wan-v2.6-text-to-image",
+      "name": "Wan v2.6 Text to Image",
+      "org": "alibaba",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.03,
+          "cost_per_million": null
+        }
+      ]
+    },
+    {
+      "id": "flux-1-dev",
+      "name": "FLUX.1 [dev]",
+      "org": "black-forest-labs",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.025,
+          "cost_per_million": 0.025
+        }
+      ]
+    },
+    {
+      "id": "ernie-image-turbo",
+      "name": "Ernie Image Turbo",
+      "org": "fal",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.01,
+          "cost_per_million": 0.01
+        }
+      ]
+    },
+    {
       "id": "recraft-20b",
       "name": "Recraft 20b",
       "org": "recraft",
@@ -1473,6 +1563,24 @@
           "unit": "image",
           "variant": null,
           "cost_per_unit": 0.0219,
+          "cost_per_million": null
+        }
+      ]
+    },
+    {
+      "id": "recraft-v4-style-text-to-vector",
+      "name": "Recraft V4 Styles Text to Vector",
+      "org": "recraft",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.05,
           "cost_per_million": null
         }
       ]
@@ -1496,26 +1604,8 @@
       ]
     },
     {
-      "id": "krea-2-turbo-style",
-      "name": "Krea 2 Text to Image Turbo Style",
-      "org": "krea",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "megapixel",
-          "variant": null,
-          "cost_per_unit": 0.01,
-          "cost_per_million": 0.01
-        }
-      ]
-    },
-    {
-      "id": "ernie-image",
-      "name": "Ernie Image",
+      "id": "sana-sprint",
+      "name": "Sana Sprint",
       "org": "fal",
       "provider": "fal",
       "output_modalities": [
@@ -1526,80 +1616,8 @@
         {
           "unit": "megapixel",
           "variant": null,
-          "cost_per_unit": 0.03,
-          "cost_per_million": 0.03
-        }
-      ]
-    },
-    {
-      "id": "stable-diffusion-v3-medium",
-      "name": "Stable Diffusion V3",
-      "org": "fal",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "image",
-          "variant": null,
-          "cost_per_unit": 0.035,
-          "cost_per_million": null
-        }
-      ]
-    },
-    {
-      "id": "wan-v2.6-text-to-image",
-      "name": "Wan v2.6 Text to Image",
-      "org": "alibaba",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "image",
-          "variant": null,
-          "cost_per_unit": 0.03,
-          "cost_per_million": null
-        }
-      ]
-    },
-    {
-      "id": "flux-2-klein-9b-base",
-      "name": "FLUX.2 [klein] 9B Base",
-      "org": "black-forest-labs",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "megapixel",
-          "variant": null,
-          "cost_per_unit": 0.011,
-          "cost_per_million": 0.011
-        }
-      ]
-    },
-    {
-      "id": "nvidia-cosmos-3-super-text-to-image",
-      "name": "Cosmos 3 Super",
-      "org": "nvidia",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "image",
-          "variant": null,
-          "cost_per_unit": 0.04,
-          "cost_per_million": null
+          "cost_per_unit": 0.0025,
+          "cost_per_million": 0.0025
         }
       ]
     },
@@ -1622,8 +1640,26 @@
       ]
     },
     {
-      "id": "flux-krea-lora",
-      "name": "FLUX.1 Krea [dev] with LoRAs",
+      "id": "recraft-v4.1-utility-pro-text-to-image",
+      "name": "Recraft V4.1 Utility Text to Image",
+      "org": "recraft",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.21,
+          "cost_per_million": null
+        }
+      ]
+    },
+    {
+      "id": "flux-1-krea",
+      "name": "FLUX.1 Krea [dev]",
       "org": "black-forest-labs",
       "provider": "fal",
       "output_modalities": [
@@ -1634,8 +1670,116 @@
         {
           "unit": "megapixel",
           "variant": null,
+          "cost_per_unit": 0.025,
+          "cost_per_million": 0.025
+        }
+      ]
+    },
+    {
+      "id": "flux-2-klein-9b-lora",
+      "name": "FLUX.2 [klein] 9B LoRA",
+      "org": "black-forest-labs",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.015,
+          "cost_per_million": 0.015
+        }
+      ]
+    },
+    {
+      "id": "ernie-image",
+      "name": "Ernie Image",
+      "org": "fal",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.03,
+          "cost_per_million": 0.03
+        }
+      ]
+    },
+    {
+      "id": "minimax-image-01",
+      "name": "MiniMax (Hailuo AI) Text to Image",
+      "org": "minimax",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.01,
+          "cost_per_million": null
+        }
+      ]
+    },
+    {
+      "id": "hidream-o1-image",
+      "name": "Hidream O1 Image",
+      "org": "samsung",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.01,
+          "cost_per_million": 0.01
+        }
+      ]
+    },
+    {
+      "id": "hidream-o1-image-dev",
+      "name": "Hidream O1 Image",
+      "org": "samsung",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.005,
+          "cost_per_million": 0.005
+        }
+      ]
+    },
+    {
+      "id": "recraft-v4.1-utility-text-to-image",
+      "name": "Recraft V4.1 Text to Image Utility",
+      "org": "recraft",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
           "cost_per_unit": 0.035,
-          "cost_per_million": 0.035
+          "cost_per_million": null
         }
       ]
     },
@@ -1676,9 +1820,9 @@
       ]
     },
     {
-      "id": "stable-diffusion-v35-medium",
-      "name": "Stable Diffusion 3.5 Medium",
-      "org": "fal",
+      "id": "recraft-v4-style-pro-text-to-vector",
+      "name": "Recraft V4 Styles Pro Text to Vector",
+      "org": "recraft",
       "provider": "fal",
       "output_modalities": [
         "image"
@@ -1686,10 +1830,10 @@
       "supported_parameters": null,
       "pricing": [
         {
-          "unit": "megapixel",
+          "unit": "image",
           "variant": null,
-          "cost_per_unit": 0.02,
-          "cost_per_million": 0.02
+          "cost_per_unit": 0.12,
+          "cost_per_million": null
         }
       ]
     },
@@ -1707,78 +1851,6 @@
           "unit": "image",
           "variant": null,
           "cost_per_unit": 0.025,
-          "cost_per_million": null
-        }
-      ]
-    },
-    {
-      "id": "recraft-v4.1-utility-text-to-image",
-      "name": "Recraft V4.1 Text to Image Utility",
-      "org": "recraft",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "image",
-          "variant": null,
-          "cost_per_unit": 0.035,
-          "cost_per_million": null
-        }
-      ]
-    },
-    {
-      "id": "boogu-image",
-      "name": "Boogu Image",
-      "org": "fal",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "megapixel",
-          "variant": null,
-          "cost_per_unit": 0.04,
-          "cost_per_million": 0.04
-        }
-      ]
-    },
-    {
-      "id": "sana-sprint",
-      "name": "Sana Sprint",
-      "org": "fal",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "megapixel",
-          "variant": null,
-          "cost_per_unit": 0.0025,
-          "cost_per_million": 0.0025
-        }
-      ]
-    },
-    {
-      "id": "recraft-v4-style-text-to-vector",
-      "name": "Recraft V4 Styles Text to Vector",
-      "org": "recraft",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "image",
-          "variant": null,
-          "cost_per_unit": 0.05,
           "cost_per_million": null
         }
       ]
@@ -1802,8 +1874,8 @@
       ]
     },
     {
-      "id": "flux-2-klein-9b-lora",
-      "name": "FLUX.2 [klein] 9B LoRA",
+      "id": "flux-krea-lora",
+      "name": "FLUX.1 Krea [dev] with LoRAs",
       "org": "black-forest-labs",
       "provider": "fal",
       "output_modalities": [
@@ -1814,15 +1886,15 @@
         {
           "unit": "megapixel",
           "variant": null,
-          "cost_per_unit": 0.015,
-          "cost_per_million": 0.015
+          "cost_per_unit": 0.035,
+          "cost_per_million": 0.035
         }
       ]
     },
     {
-      "id": "hidream-o1-image-dev",
-      "name": "Hidream O1 Image",
-      "org": "samsung",
+      "id": "speridlabs-iris-z-small-text-to-image",
+      "name": "Iris-Z Small Text to Image",
+      "org": "speridlabs",
       "provider": "fal",
       "output_modalities": [
         "image"
@@ -1832,80 +1904,8 @@
         {
           "unit": "megapixel",
           "variant": null,
-          "cost_per_unit": 0.005,
-          "cost_per_million": 0.005
-        }
-      ]
-    },
-    {
-      "id": "rundiffusion-fal-juggernaut-flux-lightning",
-      "name": "Juggernaut Flux Lightning",
-      "org": "rundiffusion-fal",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "megapixel",
-          "variant": null,
-          "cost_per_unit": 0.006,
-          "cost_per_million": 0.006
-        }
-      ]
-    },
-    {
-      "id": "flux-2-klein-4b-lora",
-      "name": "FLUX.2 [klein] 4B LoRA",
-      "org": "black-forest-labs",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "megapixel",
-          "variant": null,
-          "cost_per_unit": 0.01,
-          "cost_per_million": 0.01
-        }
-      ]
-    },
-    {
-      "id": "flux-srpo",
-      "name": "FLUX.1 SRPO [dev]",
-      "org": "black-forest-labs",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "megapixel",
-          "variant": null,
-          "cost_per_unit": 0.025,
-          "cost_per_million": 0.025
-        }
-      ]
-    },
-    {
-      "id": "lumina-image-v2",
-      "name": "Lumina Image 2",
-      "org": "fal",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "megapixel",
-          "variant": null,
-          "cost_per_unit": 0.075,
-          "cost_per_million": 0.075
+          "cost_per_unit": 0.03,
+          "cost_per_million": 0.03
         }
       ]
     },
@@ -1964,6 +1964,78 @@
       ]
     },
     {
+      "id": "flux-2-klein-4b-lora",
+      "name": "FLUX.2 [klein] 4B LoRA",
+      "org": "black-forest-labs",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.01,
+          "cost_per_million": 0.01
+        }
+      ]
+    },
+    {
+      "id": "boogu-image",
+      "name": "Boogu Image",
+      "org": "fal",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.04,
+          "cost_per_million": 0.04
+        }
+      ]
+    },
+    {
+      "id": "rundiffusion-fal-juggernaut-flux-lightning",
+      "name": "Juggernaut Flux Lightning",
+      "org": "rundiffusion-fal",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.006,
+          "cost_per_million": 0.006
+        }
+      ]
+    },
+    {
+      "id": "flux-1-srpo",
+      "name": "FLUX.1 SRPO [dev]",
+      "org": "black-forest-labs",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.025,
+          "cost_per_million": 0.025
+        }
+      ]
+    },
+    {
       "id": "bria-fibo-gen-1.5-text-to-image",
       "name": "Fibo Gen 1.5 Text to Image",
       "org": "bria-ai",
@@ -1982,27 +2054,9 @@
       ]
     },
     {
-      "id": "recraft-v4.1-utility-pro-text-to-image",
-      "name": "Recraft V4.1 Utility Text to Image",
-      "org": "recraft",
-      "provider": "fal",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": null,
-      "pricing": [
-        {
-          "unit": "image",
-          "variant": null,
-          "cost_per_unit": 0.21,
-          "cost_per_million": null
-        }
-      ]
-    },
-    {
-      "id": "longcat-image",
-      "name": "Longcat Image",
-      "org": "anthropic",
+      "id": "hunyuan-image-v2.1-text-to-image",
+      "name": "Hunyuan Image",
+      "org": "fal",
       "provider": "fal",
       "output_modalities": [
         "image"
@@ -2012,8 +2066,949 @@
         {
           "unit": "megapixel",
           "variant": null,
-          "cost_per_unit": 0.13,
-          "cost_per_million": 0.13
+          "cost_per_unit": 0.1,
+          "cost_per_million": 0.1
+        }
+      ]
+    },
+    {
+      "id": "sana-v1.5-1.6b",
+      "name": "Sana v1.5 1.6B",
+      "org": "fal",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.0075,
+          "cost_per_million": 0.0075
+        }
+      ]
+    },
+    {
+      "id": "ideogram-v2a",
+      "name": "Ideogram V2A",
+      "org": "ideogram",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.04,
+          "cost_per_million": null
+        }
+      ]
+    },
+    {
+      "id": "ernie-image-lora-turbo",
+      "name": "Ernie Image Lora Turbo",
+      "org": "fal",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.015,
+          "cost_per_million": 0.015
+        }
+      ]
+    },
+    {
+      "id": "sana-v1.5-4.8b",
+      "name": "Sana v1.5 4.8B",
+      "org": "fal",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.01,
+          "cost_per_million": 0.01
+        }
+      ]
+    },
+    {
+      "id": "flux-2-lora-gallery-hdr-style",
+      "name": "FLUX 2 Lora Gallery Hdr Style",
+      "org": "black-forest-labs",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.021,
+          "cost_per_million": 0.021
+        }
+      ]
+    },
+    {
+      "id": "flux-2-lora-gallery-ballpoint-pen-sketch",
+      "name": "Flux 2 Lora Gallery",
+      "org": "black-forest-labs",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.021,
+          "cost_per_million": 0.021
+        }
+      ]
+    },
+    {
+      "id": "flux-lora-stream",
+      "name": "Flux Lora",
+      "org": "black-forest-labs",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.035,
+          "cost_per_million": 0.035
+        }
+      ]
+    },
+    {
+      "id": "flux-2-klein-4b-base-lora",
+      "name": "FLUX.2 [klein] 4B Base LoRA",
+      "org": "black-forest-labs",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.016,
+          "cost_per_million": 0.016
+        }
+      ]
+    },
+    {
+      "id": "flux-2-lora-gallery-digital-comic-art",
+      "name": "Flux 2 Lora Gallery",
+      "org": "black-forest-labs",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.021,
+          "cost_per_million": 0.021
+        }
+      ]
+    },
+    {
+      "id": "flux-2-lora-gallery-satellite-view-style",
+      "name": "Flux 2 Lora Gallery",
+      "org": "black-forest-labs",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.021,
+          "cost_per_million": 0.021
+        }
+      ]
+    },
+    {
+      "id": "flux-2-lora-gallery-sepia-vintage",
+      "name": "Flux 2 Lora Gallery",
+      "org": "black-forest-labs",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.021,
+          "cost_per_million": 0.021
+        }
+      ]
+    },
+    {
+      "id": "flux-srpo",
+      "name": "FLUX.1 SRPO [dev]",
+      "org": "black-forest-labs",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.025,
+          "cost_per_million": 0.025
+        }
+      ]
+    },
+    {
+      "id": "bria-fibo-lite-generate",
+      "name": "Fibo Lite",
+      "org": "bria-ai",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.036,
+          "cost_per_million": null
+        }
+      ]
+    },
+    {
+      "id": "speridlabs-iris-z-small-text-to-rgbd",
+      "name": "Iris-Z Small Text to RGB-D",
+      "org": "speridlabs",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.05,
+          "cost_per_million": 0.05
+        }
+      ]
+    },
+    {
+      "id": "speridlabs-iris-z-text-to-image",
+      "name": "Iris-Z Text to Image",
+      "org": "speridlabs",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.1,
+          "cost_per_million": 0.1
+        }
+      ]
+    },
+    {
+      "id": "z-image-base-lora",
+      "name": "Z Image Base Lora",
+      "org": "z-ai",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.012,
+          "cost_per_million": 0.012
+        }
+      ]
+    },
+    {
+      "id": "ernie-image-lora",
+      "name": "Ernie Image Lora",
+      "org": "fal",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.035,
+          "cost_per_million": 0.035
+        }
+      ]
+    },
+    {
+      "id": "flux-kontext-lora-text-to-image",
+      "name": "Flux Kontext Lora",
+      "org": "black-forest-labs",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.035,
+          "cost_per_million": 0.035
+        }
+      ]
+    },
+    {
+      "id": "vidu-q2-text-to-image",
+      "name": "Vidu",
+      "org": "shengshu",
+      "provider": "fal",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": null,
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.05,
+          "cost_per_million": null
+        }
+      ]
+    },
+    {
+      "id": "meta/muse-image-2",
+      "name": "Meta: Muse Image 2",
+      "org": "meta",
+      "provider": "meta",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "1:2",
+            "1:3",
+            "1:4",
+            "1:8",
+            "2:1",
+            "2:3",
+            "3:1",
+            "2.35:1",
+            "3:2",
+            "3:4",
+            "4:1",
+            "4:3",
+            "4:5",
+            "5:2",
+            "5:4",
+            "5:7",
+            "7:5",
+            "8:1",
+            "9:16",
+            "16:9",
+            "9:19.5",
+            "19.5:9",
+            "9:20",
+            "20:9",
+            "9:21",
+            "21:9"
+          ]
+        },
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "png",
+            "jpeg",
+            "webp"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 10
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 10
+        }
+      },
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.01,
+          "cost_per_million": null
+        }
+      ]
+    },
+    {
+      "id": "google/gemini-nano-banana-3",
+      "name": "Google: Nano Banana 3",
+      "org": "google",
+      "provider": "google",
+      "output_modalities": [
+        "image",
+        "text"
+      ],
+      "supported_parameters": {
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1K",
+            "2K",
+            "4K",
+            "8K"
+          ]
+        },
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "1:4",
+            "1:8",
+            "2:3",
+            "3:2",
+            "3:4",
+            "4:1",
+            "4:3",
+            "4:5",
+            "5:4",
+            "8:1",
+            "9:16",
+            "16:9",
+            "21:9"
+          ]
+        },
+        "background": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "transparent",
+            "opaque"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 1
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 14
+        }
+      },
+      "pricing": [
+        {
+          "unit": "token",
+          "variant": null,
+          "cost_per_unit": 0.00003,
+          "cost_per_million": 30
+        }
+      ]
+    },
+    {
+      "id": "recraft/remove-background",
+      "name": "Recraft: Remove Background",
+      "org": "recraft",
+      "provider": "recraft",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": {
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 1
+        },
+        "input_references": {
+          "type": "range",
+          "min": 1,
+          "max": 1,
+          "min_edge": 256
+        }
+      },
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.01,
+          "cost_per_million": null
+        }
+      ]
+    },
+    {
+      "id": "recraft/recraft-v2",
+      "name": "Recraft: Recraft V2",
+      "org": "recraft",
+      "provider": "recraft",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
+            "4:3",
+            "3:4",
+            "5:4",
+            "4:5",
+            "16:9",
+            "9:16",
+            "auto"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 6
+        }
+      },
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.022,
+          "cost_per_million": null
+        }
+      ]
+    },
+    {
+      "id": "black-forest-labs/flux-3-1-image",
+      "name": "Black Forest Labs: FLUX 3.1 Image",
+      "org": "black-forest-labs",
+      "provider": "black-forest-labs",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": {
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1K",
+            "1.5K",
+            "2K",
+            "2.5K",
+            "3.5K",
+            "4K"
+          ]
+        },
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "21:9",
+            "2:1",
+            "16:9",
+            "3:2",
+            "7:5",
+            "4:3",
+            "5:4",
+            "1:1",
+            "4:5",
+            "3:4",
+            "5:7",
+            "2:3",
+            "9:16",
+            "1:2",
+            "9:21",
+            "auto"
+          ]
+        },
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "jpeg",
+            "png"
+          ]
+        },
+        "quality": {
+          "type": "enum",
+          "values": [
+            "low",
+            "high"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 1
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 10,
+          "min_edge": 256,
+          "max_pixels": 16777216
+        }
+      },
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": "low_1k",
+          "cost_per_unit": 0.01125,
+          "cost_per_million": null
+        },
+        {
+          "unit": "image",
+          "variant": "low_1.5k",
+          "cost_per_unit": 0.018,
+          "cost_per_million": null
+        },
+        {
+          "unit": "image",
+          "variant": "high_1k",
+          "cost_per_unit": 0.0225,
+          "cost_per_million": null
+        },
+        {
+          "unit": "image",
+          "variant": "low_2k",
+          "cost_per_unit": 0.03,
+          "cost_per_million": null
+        },
+        {
+          "unit": "image",
+          "variant": "high_1.5k",
+          "cost_per_unit": 0.0315,
+          "cost_per_million": null
+        },
+        {
+          "unit": "image",
+          "variant": "high_2k",
+          "cost_per_unit": 0.045,
+          "cost_per_million": null
+        },
+        {
+          "unit": "image",
+          "variant": "low_2.5k",
+          "cost_per_unit": 0.0495,
+          "cost_per_million": null
+        },
+        {
+          "unit": "image",
+          "variant": "low_3.5k",
+          "cost_per_unit": 0.06675,
+          "cost_per_million": null
+        },
+        {
+          "unit": "image",
+          "variant": "low_4k",
+          "cost_per_unit": 0.0825,
+          "cost_per_million": null
+        },
+        {
+          "unit": "image",
+          "variant": "high_2.5k",
+          "cost_per_unit": 0.0975,
+          "cost_per_million": null
+        },
+        {
+          "unit": "image",
+          "variant": "high_3.5k",
+          "cost_per_unit": 0.15225,
+          "cost_per_million": null
+        },
+        {
+          "unit": "image",
+          "variant": "high_4k",
+          "cost_per_unit": 0.21,
+          "cost_per_million": null
+        }
+      ]
+    },
+    {
+      "id": "microsoft/mai-image-2.7-flash",
+      "name": "Microsoft AI: MAI-Image-2.7 Flash",
+      "org": "microsoft",
+      "provider": "microsoft",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16",
+            "3:2",
+            "2:3",
+            "auto"
+          ]
+        },
+        "background": {
+          "type": "enum",
+          "values": [
+            "opaque",
+            "transparent"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 1
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 5
+        }
+      },
+      "pricing": [
+        {
+          "unit": "token",
+          "variant": null,
+          "cost_per_unit": 0.00001,
+          "cost_per_million": 10
+        }
+      ]
+    },
+    {
+      "id": "microsoft/mai-image-2.7",
+      "name": "Microsoft AI: MAI-Image-2.7",
+      "org": "microsoft",
+      "provider": "microsoft",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16",
+            "3:2",
+            "2:3",
+            "auto"
+          ]
+        },
+        "background": {
+          "type": "enum",
+          "values": [
+            "opaque",
+            "transparent"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 1
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 5
+        }
+      },
+      "pricing": [
+        {
+          "unit": "token",
+          "variant": null,
+          "cost_per_unit": 0.000034,
+          "cost_per_million": 34
+        }
+      ]
+    },
+    {
+      "id": "recraft/recraft-v4.1-flash-v2",
+      "name": "Recraft: Recraft V4.1 Flash V2",
+      "org": "recraft",
+      "provider": "recraft",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
+            "4:3",
+            "3:4",
+            "5:4",
+            "4:5",
+            "16:9",
+            "9:16",
+            "auto"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 6
+        }
+      },
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.007,
+          "cost_per_million": null
+        }
+      ]
+    },
+    {
+      "id": "tencent/hy-world-2.1-panorama",
+      "name": "Tencent: HY-World 2.1 Panorama",
+      "org": "tencent",
+      "provider": "tencent",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": {
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 1
+        }
+      },
+      "pricing": [
+        {
+          "unit": "token",
+          "variant": null,
+          "cost_per_unit": 0.0000016,
+          "cost_per_million": 1.5999999999999999
+        }
+      ]
+    },
+    {
+      "id": "bytedance-seed/seedream-5-5",
+      "name": "ByteDance Seed: Seedream 5.5",
+      "org": "bytedance",
+      "provider": "bytedance",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": {
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1K",
+            "1.5K",
+            "2K"
+          ]
+        },
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "1:2",
+            "2:1",
+            "2:3",
+            "3:2",
+            "3:4",
+            "4:3",
+            "4:5",
+            "5:4",
+            "9:16",
+            "16:9",
+            "9:19.5",
+            "19.5:9",
+            "9:20",
+            "20:9",
+            "9:21",
+            "21:9",
+            "auto"
+          ]
+        },
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "png",
+            "jpeg"
+          ]
+        },
+        "background": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "transparent",
+            "opaque"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 1
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 10
+        }
+      },
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.02,
+          "cost_per_million": null
+        },
+        {
+          "unit": "image",
+          "variant": "high_resolution",
+          "cost_per_unit": 0.035,
+          "cost_per_million": null
+        },
+        {
+          "unit": "image",
+          "variant": "ultra_high_resolution",
+          "cost_per_unit": 0.079,
+          "cost_per_million": null
         }
       ]
     },
@@ -2191,7 +3186,13 @@
             "16:9",
             "9:16",
             "21:9",
-            "auto"
+            "auto",
+            "4:5",
+            "5:4",
+            "2:1",
+            "1:2",
+            "3:1",
+            "1:3"
           ]
         },
         "output_format": {
@@ -2267,7 +3268,13 @@
             "16:9",
             "9:16",
             "21:9",
-            "auto"
+            "auto",
+            "4:5",
+            "5:4",
+            "2:1",
+            "1:2",
+            "3:1",
+            "1:3"
           ]
         },
         "output_format": {
@@ -2438,7 +3445,9 @@
             "4:5",
             "5:4",
             "9:16",
-            "16:9"
+            "16:9",
+            "21:9",
+            "9:21"
           ]
         },
         "n": {
@@ -2449,7 +3458,7 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 4
+          "max": 10
         },
         "seed": {
           "type": "boolean"
@@ -2501,7 +3510,9 @@
             "4:5",
             "5:4",
             "9:16",
-            "16:9"
+            "16:9",
+            "21:9",
+            "9:21"
           ]
         },
         "n": {
@@ -2512,7 +3523,7 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 4
+          "max": 10
         },
         "seed": {
           "type": "boolean"
@@ -2646,7 +3657,9 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 10
+          "max": 10,
+          "min_edge": 256,
+          "max_pixels": 16777216
         },
         "seed": {
           "type": "boolean"
@@ -2788,9 +3801,6 @@
           "min": 0,
           "max": 20
         },
-        "seed": {
-          "type": "boolean"
-        },
         "size": {
           "type": "boolean"
         }
@@ -2817,6 +3827,7 @@
           "type": "enum",
           "values": [
             "1K",
+            "1.5K",
             "2K"
           ]
         },
@@ -2843,6 +3854,21 @@
             "auto"
           ]
         },
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "png",
+            "jpeg"
+          ]
+        },
+        "background": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "transparent",
+            "opaque"
+          ]
+        },
         "n": {
           "type": "range",
           "min": 1,
@@ -2852,9 +3878,6 @@
           "type": "range",
           "min": 0,
           "max": 14
-        },
-        "seed": {
-          "type": "boolean"
         }
       },
       "pricing": [
@@ -2914,7 +3937,9 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 10
+          "max": 10,
+          "min_edge": 256,
+          "max_pixels": 16777216
         }
       },
       "pricing": [
@@ -2963,8 +3988,14 @@
           "type": "enum",
           "values": [
             "1:1",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
             "4:3",
             "3:4",
+            "5:4",
+            "4:5",
             "16:9",
             "9:16",
             "auto"
@@ -3005,7 +4036,13 @@
             "16:9",
             "9:16",
             "21:9",
-            "auto"
+            "auto",
+            "4:5",
+            "5:4",
+            "2:1",
+            "1:2",
+            "3:1",
+            "1:3"
           ]
         },
         "output_format": {
@@ -3080,7 +4117,13 @@
             "16:9",
             "9:16",
             "21:9",
-            "auto"
+            "auto",
+            "4:5",
+            "5:4",
+            "2:1",
+            "1:2",
+            "3:1",
+            "1:3"
           ]
         },
         "output_format": {
@@ -3220,6 +4263,75 @@
       ]
     },
     {
+      "id": "meta/muse-image",
+      "name": "Meta: Muse Image",
+      "org": "meta",
+      "provider": "meta",
+      "output_modalities": [
+        "image"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "1:2",
+            "1:3",
+            "1:4",
+            "1:8",
+            "2:1",
+            "2:3",
+            "3:1",
+            "2.35:1",
+            "3:2",
+            "3:4",
+            "4:1",
+            "4:3",
+            "4:5",
+            "5:2",
+            "5:4",
+            "5:7",
+            "7:5",
+            "8:1",
+            "9:16",
+            "16:9",
+            "9:19.5",
+            "19.5:9",
+            "9:20",
+            "20:9",
+            "9:21",
+            "21:9"
+          ]
+        },
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "png",
+            "jpeg",
+            "webp"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 10
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 10
+        }
+      },
+      "pricing": [
+        {
+          "unit": "image",
+          "variant": null,
+          "cost_per_unit": 0.01,
+          "cost_per_million": null
+        }
+      ]
+    },
+    {
       "id": "recraft/recraft-v4-styles-pro",
       "name": "Recraft: Recraft V4 Styles Pro",
       "org": "recraft",
@@ -3253,7 +4365,8 @@
         "input_references": {
           "type": "range",
           "min": 1,
-          "max": 10
+          "max": 10,
+          "min_edge": 256
         }
       },
       "pricing": [
@@ -3305,7 +4418,8 @@
         "input_references": {
           "type": "range",
           "min": 1,
-          "max": 10
+          "max": 10,
+          "min_edge": 256
         }
       },
       "pricing": [
@@ -3357,7 +4471,8 @@
         "input_references": {
           "type": "range",
           "min": 1,
-          "max": 10
+          "max": 10,
+          "min_edge": 256
         }
       },
       "pricing": [
@@ -3403,7 +4518,8 @@
         "input_references": {
           "type": "range",
           "min": 1,
-          "max": 10
+          "max": 10,
+          "min_edge": 256
         }
       },
       "pricing": [
@@ -3454,6 +4570,13 @@
             "auto"
           ]
         },
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "png",
+            "jpeg"
+          ]
+        },
         "n": {
           "type": "range",
           "min": 1,
@@ -3490,6 +4613,7 @@
           "type": "enum",
           "values": [
             "1K",
+            "1.5K",
             "2K"
           ]
         },
@@ -3514,6 +4638,21 @@
             "9:21",
             "21:9",
             "auto"
+          ]
+        },
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "png",
+            "jpeg"
+          ]
+        },
+        "background": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "transparent",
+            "opaque"
           ]
         },
         "n": {
@@ -3577,25 +4716,28 @@
             "20:9",
             "1:2",
             "2:1",
-            "auto"
+            "auto",
+            "21:9",
+            "5:2"
           ]
         },
         "quality": {
           "type": "enum",
           "values": [
             "low",
-            "medium"
+            "medium",
+            "auto"
           ]
         },
         "n": {
           "type": "range",
           "min": 1,
-          "max": 1
+          "max": 10
         },
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 3
+          "max": 5
         }
       },
       "pricing": [
@@ -3752,48 +4894,6 @@
       ]
     },
     {
-      "id": "microsoft/mai-image-2.5-pro",
-      "name": "Microsoft AI: MAI-Image-2.5 Pro",
-      "org": "microsoft",
-      "provider": "microsoft",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": {
-        "aspect_ratio": {
-          "type": "enum",
-          "values": [
-            "1:1",
-            "4:3",
-            "3:4",
-            "16:9",
-            "9:16",
-            "3:2",
-            "2:3",
-            "auto"
-          ]
-        },
-        "n": {
-          "type": "range",
-          "min": 1,
-          "max": 1
-        },
-        "input_references": {
-          "type": "range",
-          "min": 0,
-          "max": 1
-        }
-      },
-      "pricing": [
-        {
-          "unit": "token",
-          "variant": null,
-          "cost_per_unit": 0.000108,
-          "cost_per_million": 108
-        }
-      ]
-    },
-    {
       "id": "krea/krea-2-large",
       "name": "Krea: Krea 2 Large",
       "org": "krea",
@@ -3815,7 +4915,9 @@
             "4:3",
             "3:2",
             "16:9",
+            "2.35:1",
             "4:5",
+            "3:4",
             "2:3",
             "9:16"
           ]
@@ -3872,7 +4974,9 @@
             "4:3",
             "3:2",
             "16:9",
+            "2.35:1",
             "4:5",
+            "3:4",
             "2:3",
             "9:16"
           ]
@@ -3929,7 +5033,9 @@
             "4:3",
             "3:2",
             "16:9",
+            "2.35:1",
             "4:5",
+            "3:4",
             "2:3",
             "9:16"
           ]
@@ -4039,7 +5145,13 @@
             "16:9",
             "9:16",
             "21:9",
-            "auto"
+            "auto",
+            "4:5",
+            "5:4",
+            "2:1",
+            "1:2",
+            "3:1",
+            "1:3"
           ]
         },
         "output_format": {
@@ -4088,134 +5200,6 @@
           "variant": null,
           "cost_per_unit": 0.00003,
           "cost_per_million": 30
-        }
-      ]
-    },
-    {
-      "id": "openai/gpt-image-1-mini",
-      "name": "OpenAI: GPT Image 1 Mini",
-      "org": "openai",
-      "provider": "openai",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": {
-        "aspect_ratio": {
-          "type": "enum",
-          "values": [
-            "1:1",
-            "3:2",
-            "2:3",
-            "auto"
-          ]
-        },
-        "output_format": {
-          "type": "enum",
-          "values": [
-            "png",
-            "jpeg",
-            "webp"
-          ]
-        },
-        "quality": {
-          "type": "enum",
-          "values": [
-            "auto",
-            "low",
-            "medium",
-            "high"
-          ]
-        },
-        "background": {
-          "type": "enum",
-          "values": [
-            "auto",
-            "transparent",
-            "opaque"
-          ]
-        },
-        "n": {
-          "type": "range",
-          "min": 1,
-          "max": 10
-        },
-        "input_references": {
-          "type": "range",
-          "min": 0,
-          "max": 16
-        },
-        "output_compression": {
-          "type": "range",
-          "min": 0,
-          "max": 100
-        }
-      },
-      "pricing": [
-        {
-          "unit": "token",
-          "variant": null,
-          "cost_per_unit": 0.000008,
-          "cost_per_million": 8
-        }
-      ]
-    },
-    {
-      "id": "openai/gpt-image-1",
-      "name": "OpenAI: GPT Image 1",
-      "org": "openai",
-      "provider": "openai",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": {
-        "aspect_ratio": {
-          "type": "enum",
-          "values": [
-            "1:1",
-            "3:2",
-            "2:3",
-            "auto"
-          ]
-        },
-        "quality": {
-          "type": "enum",
-          "values": [
-            "auto",
-            "low",
-            "medium",
-            "high"
-          ]
-        },
-        "background": {
-          "type": "enum",
-          "values": [
-            "auto",
-            "transparent",
-            "opaque"
-          ]
-        },
-        "n": {
-          "type": "range",
-          "min": 1,
-          "max": 10
-        },
-        "input_references": {
-          "type": "range",
-          "min": 0,
-          "max": 16
-        },
-        "output_compression": {
-          "type": "range",
-          "min": 0,
-          "max": 100
-        }
-      },
-      "pricing": [
-        {
-          "unit": "token",
-          "variant": null,
-          "cost_per_unit": 0.00004,
-          "cost_per_million": 40
         }
       ]
     },
@@ -4272,8 +5256,8 @@
         {
           "unit": "token",
           "variant": null,
-          "cost_per_unit": 0.000066,
-          "cost_per_million": 66
+          "cost_per_unit": 0.00006,
+          "cost_per_million": 60
         }
       ]
     },
@@ -4480,48 +5464,6 @@
       ]
     },
     {
-      "id": "microsoft/mai-image-2.5",
-      "name": "Microsoft AI: MAI-Image-2.5",
-      "org": "microsoft",
-      "provider": "microsoft",
-      "output_modalities": [
-        "image"
-      ],
-      "supported_parameters": {
-        "aspect_ratio": {
-          "type": "enum",
-          "values": [
-            "1:1",
-            "4:3",
-            "3:4",
-            "16:9",
-            "9:16",
-            "3:2",
-            "2:3",
-            "auto"
-          ]
-        },
-        "n": {
-          "type": "range",
-          "min": 1,
-          "max": 1
-        },
-        "input_references": {
-          "type": "range",
-          "min": 0,
-          "max": 1
-        }
-      },
-      "pricing": [
-        {
-          "unit": "token",
-          "variant": null,
-          "cost_per_unit": 0.000047,
-          "cost_per_million": 47
-        }
-      ]
-    },
-    {
       "id": "recraft/recraft-v4.1-pro-vector",
       "name": "Recraft: Recraft V4.1 Pro Vector",
       "org": "recraft",
@@ -4534,8 +5476,14 @@
           "type": "enum",
           "values": [
             "1:1",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
             "4:3",
             "3:4",
+            "5:4",
+            "4:5",
             "16:9",
             "9:16",
             "auto"
@@ -4555,7 +5503,8 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 1
+          "max": 1,
+          "min_edge": 256
         }
       },
       "pricing": [
@@ -4580,8 +5529,14 @@
           "type": "enum",
           "values": [
             "1:1",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
             "4:3",
             "3:4",
+            "5:4",
+            "4:5",
             "16:9",
             "9:16",
             "auto"
@@ -4601,7 +5556,8 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 1
+          "max": 1,
+          "min_edge": 256
         }
       },
       "pricing": [
@@ -4626,8 +5582,14 @@
           "type": "enum",
           "values": [
             "1:1",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
             "4:3",
             "3:4",
+            "5:4",
+            "4:5",
             "16:9",
             "9:16",
             "auto"
@@ -4641,7 +5603,8 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 1
+          "max": 1,
+          "min_edge": 256
         }
       },
       "pricing": [
@@ -4666,8 +5629,14 @@
           "type": "enum",
           "values": [
             "1:1",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
             "4:3",
             "3:4",
+            "5:4",
+            "4:5",
             "16:9",
             "9:16",
             "auto"
@@ -4681,7 +5650,8 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 1
+          "max": 1,
+          "min_edge": 256
         }
       },
       "pricing": [
@@ -4706,8 +5676,14 @@
           "type": "enum",
           "values": [
             "1:1",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
             "4:3",
             "3:4",
+            "5:4",
+            "4:5",
             "16:9",
             "9:16",
             "auto"
@@ -4721,7 +5697,8 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 1
+          "max": 1,
+          "min_edge": 256
         }
       },
       "pricing": [
@@ -4746,8 +5723,14 @@
           "type": "enum",
           "values": [
             "1:1",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
             "4:3",
             "3:4",
+            "5:4",
+            "4:5",
             "16:9",
             "9:16",
             "auto"
@@ -4761,7 +5744,8 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 1
+          "max": 1,
+          "min_edge": 256
         }
       },
       "pricing": [
@@ -4786,8 +5770,14 @@
           "type": "enum",
           "values": [
             "1:1",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
             "4:3",
             "3:4",
+            "5:4",
+            "4:5",
             "16:9",
             "9:16",
             "auto"
@@ -4807,7 +5797,8 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 1
+          "max": 1,
+          "min_edge": 256
         }
       },
       "pricing": [
@@ -4832,8 +5823,14 @@
           "type": "enum",
           "values": [
             "1:1",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
             "4:3",
             "3:4",
+            "5:4",
+            "4:5",
             "16:9",
             "9:16",
             "auto"
@@ -4853,7 +5850,8 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 1
+          "max": 1,
+          "min_edge": 256
         }
       },
       "pricing": [
@@ -4878,8 +5876,14 @@
           "type": "enum",
           "values": [
             "1:1",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
             "4:3",
             "3:4",
+            "5:4",
+            "4:5",
             "16:9",
             "9:16",
             "auto"
@@ -4893,7 +5897,8 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 1
+          "max": 1,
+          "min_edge": 256
         }
       },
       "pricing": [
@@ -4918,8 +5923,14 @@
           "type": "enum",
           "values": [
             "1:1",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
             "4:3",
             "3:4",
+            "5:4",
+            "4:5",
             "16:9",
             "9:16",
             "auto"
@@ -4933,7 +5944,8 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 1
+          "max": 1,
+          "min_edge": 256
         }
       },
       "pricing": [
@@ -4962,6 +5974,12 @@
             "3:4",
             "16:9",
             "9:16",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
+            "5:4",
+            "4:5",
             "auto"
           ]
         },
@@ -4973,7 +5991,8 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 1
+          "max": 1,
+          "min_edge": 256
         }
       },
       "pricing": [
@@ -5006,7 +6025,9 @@
             "16:9",
             "9:16",
             "21:9",
-            "auto"
+            "auto",
+            "4:5",
+            "5:4"
           ]
         },
         "output_format": {
@@ -5205,18 +6226,24 @@
           "type": "enum",
           "values": [
             "png",
-            "jpeg"
+            "jpeg",
+            "webp"
           ]
         },
         "n": {
           "type": "range",
           "min": 1,
-          "max": 1
+          "max": 10
         },
         "input_references": {
           "type": "range",
           "min": 0,
           "max": 4
+        },
+        "output_compression": {
+          "type": "range",
+          "min": 0,
+          "max": 100
         },
         "seed": {
           "type": "boolean"
@@ -5224,9 +6251,15 @@
       },
       "pricing": [
         {
-          "unit": "megapixel",
+          "unit": "image",
           "variant": null,
           "cost_per_unit": 0.014,
+          "cost_per_million": null
+        },
+        {
+          "unit": "megapixel",
+          "variant": null,
+          "cost_per_unit": 0.001,
           "cost_per_million": null
         }
       ]
@@ -5415,6 +6448,7 @@
             "1:1",
             "4:3",
             "3:4",
+            "4:5",
             "3:2",
             "2:3",
             "16:9",
@@ -5450,136 +6484,6 @@
           "variant": null,
           "cost_per_unit": 0.03,
           "cost_per_million": null
-        }
-      ]
-    },
-    {
-      "id": "openai/gpt-5-image-mini",
-      "name": "OpenAI: GPT-5 Image Mini",
-      "org": "openai",
-      "provider": "openai",
-      "output_modalities": [
-        "image",
-        "text"
-      ],
-      "supported_parameters": {
-        "aspect_ratio": {
-          "type": "enum",
-          "values": [
-            "1:1",
-            "3:2",
-            "2:3",
-            "auto"
-          ]
-        },
-        "output_format": {
-          "type": "enum",
-          "values": [
-            "png",
-            "jpeg",
-            "webp"
-          ]
-        },
-        "quality": {
-          "type": "enum",
-          "values": [
-            "auto",
-            "low",
-            "medium",
-            "high"
-          ]
-        },
-        "background": {
-          "type": "enum",
-          "values": [
-            "auto",
-            "transparent",
-            "opaque"
-          ]
-        },
-        "n": {
-          "type": "range",
-          "min": 1,
-          "max": 10
-        },
-        "input_references": {
-          "type": "range",
-          "min": 0,
-          "max": 16
-        },
-        "output_compression": {
-          "type": "range",
-          "min": 0,
-          "max": 100
-        }
-      },
-      "pricing": [
-        {
-          "unit": "token",
-          "variant": null,
-          "cost_per_unit": 0.000008,
-          "cost_per_million": 8
-        }
-      ]
-    },
-    {
-      "id": "openai/gpt-5-image",
-      "name": "OpenAI: GPT-5 Image",
-      "org": "openai",
-      "provider": "openai",
-      "output_modalities": [
-        "image",
-        "text"
-      ],
-      "supported_parameters": {
-        "aspect_ratio": {
-          "type": "enum",
-          "values": [
-            "1:1",
-            "3:2",
-            "2:3",
-            "auto"
-          ]
-        },
-        "quality": {
-          "type": "enum",
-          "values": [
-            "auto",
-            "low",
-            "medium",
-            "high"
-          ]
-        },
-        "background": {
-          "type": "enum",
-          "values": [
-            "auto",
-            "transparent",
-            "opaque"
-          ]
-        },
-        "n": {
-          "type": "range",
-          "min": 1,
-          "max": 10
-        },
-        "input_references": {
-          "type": "range",
-          "min": 0,
-          "max": 16
-        },
-        "output_compression": {
-          "type": "range",
-          "min": 0,
-          "max": 100
-        }
-      },
-      "pricing": [
-        {
-          "unit": "token",
-          "variant": null,
-          "cost_per_unit": 0.00004,
-          "cost_per_million": 40
         }
       ]
     },
