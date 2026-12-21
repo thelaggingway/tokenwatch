@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T11:21:02.218Z",
+  "generated_at": "2026-12-21T20:34:01.956Z",
   "models": [
     {
       "id": "meta-muse-video-2",
@@ -87,7 +87,7 @@
         {
           "resolution": null,
           "audio": null,
-          "cost_per_second": 0.197
+          "cost_per_second": 0.246
         }
       ]
     },
@@ -1408,6 +1408,27 @@
           "resolution": null,
           "audio": null,
           "cost_per_second": 0.08
+        }
+      ]
+    },
+    {
+      "id": "tbc/mischief-2",
+      "name": "TBC: mischief 2",
+      "org": "tbc",
+      "provider": "tbc",
+      "supported_durations": [
+        5,
+        10,
+        15
+      ],
+      "supported_resolutions": [
+        "768p"
+      ],
+      "pricing": [
+        {
+          "resolution": "768p",
+          "audio": null,
+          "cost_per_second": 0.02
         }
       ]
     },
