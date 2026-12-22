@@ -203,13 +203,28 @@ test('homepage metadata uses current offering counts in search, social, and visi
     assert.ok(refreshed.includes(`<meta ${field} content="Compare 1,181 LLM API prices across 83 providers, updated every 2 hours. Find the cheapest provider for your workload`));
   }
   for (const field of ['property="og:title"', 'name="twitter:title"']) {
-    assert.ok(refreshed.includes(`<meta ${field} content="LLM API Pricing Comparison &amp; Open Model Finder | TokenWatch"`));
+    assert.ok(refreshed.includes(`<meta ${field} content="Compare LLM API prices for your workload"`));
   }
   assert.match(refreshed, /<p class="subtitle">Compare pay-as-you-go LLM API pricing across 83 providers and 1181 text-model offerings\./);
   assert.doesNotMatch(refreshed, /1180|82 providers|1181 models|Stale title/);
   assert.match(refreshed, /<link rel="canonical" href="https:\/\/tokenwatch\.wyrdwerk\.com\/" \/>/);
   assert.match(refreshed, /<h2 class="tagline">Know what your AI actually costs before the bill arrives<\/h2>/);
   assert.equal(renderHomepageMeta(refreshed, 1181, 83), refreshed);
+});
+
+test('homepage social title uses the rounded 120+ claim only when the provider count supports it', () => {
+  const template = '<meta property="og:title" content="x" /><meta name="twitter:title" content="x" />';
+  for (const [providerCount, expected] of [
+    [120, 'Compare LLM API prices across 120+ providers'],
+    [126, 'Compare LLM API prices across 120+ providers'],
+    [119, 'Compare LLM API prices for your workload'],
+    [83, 'Compare LLM API prices for your workload'],
+  ]) {
+    const html = renderHomepageMeta(template, 1846, providerCount);
+    for (const field of ['property="og:title"', 'name="twitter:title"']) {
+      assert.ok(html.includes(`<meta ${field} content="${expected}"`), `${providerCount} providers => ${field}`);
+    }
+  }
 });
 
 test('renderHomepageMeta overwrites placeholder homepage fields after token substitution', () => {

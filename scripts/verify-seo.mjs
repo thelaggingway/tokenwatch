@@ -18,6 +18,56 @@ function count(value, pattern) {
   return (value.match(pattern) || []).length;
 }
 
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** Content of a meta tag matched by attribute name/value, independent of attribute order. */
+function metaContent(html, attribute, name) {
+  const tag = new RegExp(`<meta\\b[^>]*\\b${escapeRegExp(attribute)}="${escapeRegExp(name)}"[^>]*>`, 'gi');
+  for (const match of html.matchAll(tag)) {
+    const content = match[0].match(/\bcontent="([^"]*)"/i);
+    if (content) return content[1];
+  }
+  return null;
+}
+
+/** Every server-rendered page must carry complete, absolute social-card metadata. */
+export function assertSocialMeta(html, label) {
+  requireMatch(html, /<title>[^<]+<\/title>/, `${label} title`);
+  for (const [attribute, name] of [
+    ['name', 'description'],
+    ['property', 'og:title'],
+    ['property', 'og:description'],
+    ['property', 'og:image'],
+    ['name', 'twitter:card'],
+    ['name', 'twitter:title'],
+    ['name', 'twitter:description'],
+    ['name', 'twitter:image'],
+  ]) {
+    if (!metaContent(html, attribute, name)) throw new Error(`verify-seo: ${label} missing ${attribute}="${name}"`);
+  }
+  if (metaContent(html, 'name', 'twitter:card') !== 'summary_large_image') {
+    throw new Error(`verify-seo: ${label} twitter:card must be summary_large_image`);
+  }
+  for (const name of ['og:image', 'twitter:image']) {
+    const value = metaContent(html, name.startsWith('og:') ? 'property' : 'name', name);
+    if (!/^https:\/\//.test(value || '')) throw new Error(`verify-seo: ${label} ${name} must be an absolute URL`);
+  }
+}
+
+export function assertScenarioPage(html) {
+  requireMatch(html, /<link rel="canonical" href="https:\/\/tokenwatch\.wyrdwerk\.com\/scenarios\/coding-agent\/" \/>/, 'scenario page canonical URL');
+  requireMatch(html, /<meta property="og:image" content="https:\/\/tokenwatch\.wyrdwerk\.com\/og\/og-coding-agent\.png" \/>/, 'scenario page OG image');
+  requireMatch(html, /id="scenarioModel"/, 'scenario page model selector');
+  requireMatch(html, /id="scenarioTokens"/, 'scenario page token-volume input');
+  requireMatch(html, /id="scenarioCached"/, 'scenario page cached-share control');
+  requireMatch(html, /data-scenario-cached="97"/, 'scenario page 97% cached preset button');
+  requireMatch(html, /data-scenario-cached="0"/, 'scenario page 0% cached preset button');
+  requireMatch(html, /id="scenarioTable"[\s\S]*?<tbody>[\s\S]*?<tr/, 'scenario page provider rows');
+  requireMatch(html, /id="scenario-structured-data"|id="seo-structured-data"/, 'scenario page JSON-LD');
+}
+
 function parseStructuredData(html, label) {
   const match = html.match(/<script id="seo-structured-data" type="application\/ld\+json">([\s\S]*?)<\/script>/);
   if (!match) throw new Error(`verify-seo: ${label} has no generated JSON-LD`);
@@ -135,17 +185,19 @@ function localFileForUrl(url) {
 }
 
 export async function main() {
-  const [index, image, video, choosePage, faqPage, sitemap, providerEntries, modelEntries] = await Promise.all([
+  const [index, image, video, choosePage, scenarioPage, faqPage, sitemap, providerEntries, modelEntries] = await Promise.all([
     readFile(join(PUBLIC, 'index.html'), 'utf8'),
     readFile(join(PUBLIC, 'image.html'), 'utf8'),
     readFile(join(PUBLIC, 'video.html'), 'utf8'),
     readFile(join(PUBLIC, 'choose', 'index.html'), 'utf8'),
+    readFile(join(PUBLIC, 'scenarios', 'coding-agent', 'index.html'), 'utf8'),
     readFile(join(PUBLIC, 'faq', 'index.html'), 'utf8'),
     readFile(join(PUBLIC, 'sitemap.xml'), 'utf8'),
     readdir(join(PUBLIC, 'providers'), { withFileTypes: true }),
     readdir(join(PUBLIC, 'models'), { withFileTypes: true }),
   ]);
   assertFaqPage(faqPage);
+  assertScenarioPage(scenarioPage);
 
   // /benchmarks interactive table is client-rendered — the generated crawlable
   // snapshot must be present or the page is an empty shell to crawlers.
@@ -169,6 +221,7 @@ export async function main() {
     assertFile(join(PUBLIC, 'models', 'index.html'), 'model directory'),
     assertFile(join(PUBLIC, 'docs', 'methodology', 'index.html'), 'methodology page'),
     assertFile(join(PUBLIC, 'docs', 'api', 'index.html'), 'API documentation page'),
+    assertFile(join(PUBLIC, 'scenarios', 'coding-agent', 'index.html'), 'coding-agent caching scenario page'),
     ...providerDirs.map((entry) => assertFile(join(PUBLIC, 'providers', entry.name, 'index.html'), `provider page ${entry.name}`)),
     ...modelDirs.map((entry) => assertFile(join(PUBLIC, 'models', entry.name, 'index.html'), `model page ${entry.name}`)),
   ]);
@@ -206,7 +259,7 @@ export async function main() {
 
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
   if (urls.length !== new Set(urls).size) throw new Error('verify-seo: sitemap contains duplicate URLs');
-  const expectedUrls = providerDirs.length + modelDirs.length + 10;
+  const expectedUrls = providerDirs.length + modelDirs.length + 11;
   if (urls.length !== expectedUrls) throw new Error(`verify-seo: sitemap has ${urls.length} URLs; expected ${expectedUrls}`);
   await Promise.all(urls.map((url) => assertFile(localFileForUrl(url), `sitemap target ${url}`)));
 
@@ -249,6 +302,7 @@ export async function main() {
     const html = await readFile(path, 'utf8');
     if (html.includes('{{')) throw new Error(`verify-seo: unresolved template placeholder in ${path}`);
     if (count(html, /<title>/g) !== 1) throw new Error(`verify-seo: ${path} must contain one title`);
+    assertSocialMeta(html, relative(PUBLIC, path));
     const skipCanonical = path.endsWith(join('widget', 'demo.html')) || path.endsWith('404.html');
     if (!skipCanonical && count(html, /<link rel="canonical"/g) !== 1) {
       throw new Error(`verify-seo: ${path} must contain one canonical link`);

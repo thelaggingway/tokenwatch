@@ -373,14 +373,22 @@ export function renderModalityMeta(markup, modality, modelCount) {
 
 export function renderHomepageMeta(markup, modelCount, providerCount) {
   const title = 'LLM API Pricing Comparison & Open Model Finder | TokenWatch';
+  // The approved card rounds its catalog counts ("1,800+ prices", "120+ providers"),
+  // so use the same rounded provider floor only while the catalog supports it.
+  const socialTitle = providerCount >= 120
+    ? 'Compare LLM API prices across 120+ providers'
+    : 'Compare LLM API prices for your workload';
   const description = `Compare ${modelCount.toLocaleString('en-US')} LLM API prices across ${providerCount} providers, updated every 2 hours. Find the cheapest provider for your workload with cache pricing, ZDR filters, and a cost calculator.`;
+  const imageAlt = 'TokenWatch — compare LLM API prices across inference providers, updated every 2 hours';
   const subtitle = `Compare pay-as-you-go LLM API pricing across ${providerCount} providers and ${modelCount} text-model offerings. Enter your token mix or set a budget to estimate your agents' costs.`;
   let out = markup.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`);
   out = replaceMetaContent(out, 'name', 'description', description);
-  out = replaceMetaContent(out, 'property', 'og:title', title);
+  out = replaceMetaContent(out, 'property', 'og:title', socialTitle);
   out = replaceMetaContent(out, 'property', 'og:description', description);
-  out = replaceMetaContent(out, 'name', 'twitter:title', title);
+  out = replaceMetaContent(out, 'property', 'og:image:alt', imageAlt);
+  out = replaceMetaContent(out, 'name', 'twitter:title', socialTitle);
   out = replaceMetaContent(out, 'name', 'twitter:description', description);
+  out = replaceMetaContent(out, 'name', 'twitter:image:alt', imageAlt);
   out = replaceSubtitle(out, subtitle);
   return out;
 }
@@ -493,7 +501,8 @@ function visibleBreadcrumbs(items) {
   return `<nav class="breadcrumbs" aria-label="Breadcrumb">${items.map((item, index) => `${index ? '<span aria-hidden="true">/</span>' : ''}<a href="${esc(item.path)}">${esc(item.name)}</a>`).join('')}</nav>`;
 }
 
-export function renderStaticPage({ title, description, canonicalPath, heading, subtitle, breadcrumbs, body, structuredData, scripts }) {
+export function renderStaticPage({ title, description, canonicalPath, heading, subtitle, breadcrumbs, body, structuredData, scripts, image = '/og/og-image.png', imageAlt = 'TokenWatch — compare text, image, and video API pricing for your workload' }) {
+  const imageUrl = /^https?:\/\//.test(image) ? image : `${SITE}${image}`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -509,16 +518,16 @@ export function renderStaticPage({ title, description, canonicalPath, heading, s
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:url" content="${SITE}${esc(canonicalPath)}" />
-  <meta property="og:image" content="${SITE}/og/og-image.png" />
+  <meta property="og:image" content="${imageUrl}" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="TokenWatch — compare text, image, and video API pricing for your workload" />
+  <meta property="og:image:alt" content="${esc(imageAlt)}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${esc(title)}" />
   <meta name="twitter:description" content="${esc(description)}" />
-  <meta name="twitter:image" content="${SITE}/og/og-image.png" />
-  <meta name="twitter:image:alt" content="TokenWatch — compare text, image, and video API pricing for your workload" />
+  <meta name="twitter:image" content="${imageUrl}" />
+  <meta name="twitter:image:alt" content="${esc(imageAlt)}" />
   <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/space-grotesk-600.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/styles.css?v=dev" />
@@ -1429,7 +1438,7 @@ export function buildOpenApiDocument() {
 }
 
 export function renderExploreLinks() {
-  return `    <section class="seo-links" aria-label="Explore TokenWatch"><h2>Explore TokenWatch data</h2><p><a href="/choose/">Find an open model for your use case</a> · <a href="/benchmarks">Compare benchmarks by use case</a> · <a href="/models/">Compare models across providers</a> · <a href="/providers/">Browse inference providers</a> · <a href="/docs/methodology/">Read the pricing methodology</a> · <a href="/docs/api/">Use the pricing API</a> · <a href="/faq/">Read the FAQ</a></p></section>`;
+  return `    <section class="seo-links" aria-label="Explore TokenWatch"><h2>Explore TokenWatch data</h2><p><a href="/choose/">Find an open model for your use case</a> · <a href="/benchmarks">Compare benchmarks by use case</a> · <a href="/scenarios/coding-agent/">See what caching saves for a coding agent</a> · <a href="/models/">Compare models across providers</a> · <a href="/providers/">Browse inference providers</a> · <a href="/docs/methodology/">Read the pricing methodology</a> · <a href="/docs/api/">Use the pricing API</a> · <a href="/faq/">Read the FAQ</a></p></section>`;
 }
 
 // Crawlable top-models table for /benchmarks — the page's interactive table is

@@ -8,6 +8,7 @@
  */
 
 import { renderHero, renderUseCaseFinder } from './hero.mjs';
+import { renderScenarioPage } from './scenario-page.mjs';
 import { readFile, writeFile, rename, mkdir, rm, copyFile } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -50,7 +51,7 @@ import {
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PUBLIC = join(__dirname, '..', 'public');
-const BROWSER_SHARED_MODULES = ['recommend.mjs', 'use-cases.mjs', 'cost.mjs', 'normalize.mjs', 'choose-page.mjs'];
+const BROWSER_SHARED_MODULES = ['recommend.mjs', 'use-cases.mjs', 'cost.mjs', 'normalize.mjs', 'choose-page.mjs', 'scenario.mjs'];
 
 async function readJson(path, label) {
   let parsed;
@@ -251,6 +252,7 @@ export async function main() {
     arenaSource: benchmarkData.sources?.arena,
   });
   const apiDocs = renderApiDocsPage();
+  const scenarioPage = renderScenarioPage(pricing);
   const openApi = `${JSON.stringify(buildOpenApiDocument(), null, 2)}\n`;
   const faqPage = renderFaqPage({ modelCount, providerCount });
 
@@ -280,6 +282,7 @@ export async function main() {
     ...modelPages.map((page) => ({ path: `/models/${page.slug}/`, changefreq: 'daily', priority: '0.6' })),
     { path: '/benchmarks', changefreq: 'daily', priority: '0.8' },
     { path: '/choose/', changefreq: 'daily', priority: '0.8' },
+    { path: '/scenarios/coding-agent/', changefreq: 'daily', priority: '0.8' },
     { path: '/docs/methodology/', changefreq: 'monthly', priority: '0.6' },
     { path: '/docs/api/', changefreq: 'monthly', priority: '0.6' },
     { path: '/faq/', changefreq: 'weekly', priority: '0.6' },
@@ -296,6 +299,7 @@ export async function main() {
     writeAtomic(join(PUBLIC, 'video.html'), rendered.video),
     writeAtomic(join(PUBLIC, 'docs', 'methodology', 'index.html'), methodology),
     writeAtomic(join(PUBLIC, 'docs', 'api', 'index.html'), apiDocs),
+    writeAtomic(join(PUBLIC, 'scenarios', 'coding-agent', 'index.html'), scenarioPage),
     writeAtomic(join(PUBLIC, 'openapi.json'), openApi),
     writeAtomic(join(PUBLIC, 'faq', 'index.html'), faqPage),
     writeAtomic(join(PUBLIC, 'benchmarks.html'), benchmarksOut),
