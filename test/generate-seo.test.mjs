@@ -213,17 +213,18 @@ test('homepage metadata uses current offering counts in search, social, and visi
 });
 
 test('homepage social title uses the rounded 120+ claim only when the provider count supports it', () => {
-  const template = '<meta property="og:title" content="x" /><meta name="twitter:title" content="x" />';
-  for (const [providerCount, expected] of [
-    [120, 'Compare LLM API prices across 120+ providers'],
-    [126, 'Compare LLM API prices across 120+ providers'],
-    [119, 'Compare LLM API prices for your workload'],
-    [83, 'Compare LLM API prices for your workload'],
+  const template = '<title>x</title><meta property="og:title" content="x" /><meta name="twitter:title" content="x" />';
+  for (const [providerCount, expected, pageTitle] of [
+    [120, 'Compare LLM API prices across 120+ providers', 'Compare LLM API prices across 120+ providers | TokenWatch'],
+    [126, 'Compare LLM API prices across 120+ providers', 'Compare LLM API prices across 120+ providers | TokenWatch'],
+    [119, 'Compare LLM API prices for your workload', 'LLM API Pricing Comparison &amp; Open Model Finder | TokenWatch'],
+    [83, 'Compare LLM API prices for your workload', 'LLM API Pricing Comparison &amp; Open Model Finder | TokenWatch'],
   ]) {
     const html = renderHomepageMeta(template, 1846, providerCount);
     for (const field of ['property="og:title"', 'name="twitter:title"']) {
       assert.ok(html.includes(`<meta ${field} content="${expected}"`), `${providerCount} providers => ${field}`);
     }
+    assert.ok(html.includes(`<title>${pageTitle}</title>`), `${providerCount} providers => title`);
   }
 });
 

@@ -209,7 +209,7 @@ test('every public HTML page carries description, absolute images, and a Twitter
 });
 
 test('approved card artwork files are 1200x630 PNGs under /og/', async () => {
-  for (const name of ['og-image.png', 'og-coding-agent.png']) {
+  for (const name of ['og-image.png', 'og-card-a.png', 'og-coding-agent.png']) {
     const png = await readFile(join(ROOT, 'public', 'og', name));
     assert.equal(png.subarray(1, 4).toString(), 'PNG', name);
     assert.equal(png.readUInt32BE(16), 1200, name);

@@ -78,7 +78,7 @@ test('all calculator entry points expose model discovery and PNG social metadata
     assert.match(html, /<nav class="tab-nav"[\s\S]*?href="\/models\/">Models<\/a>/, `${page} model discovery`);
     assert.match(html, /href="\/choose\/">Choose<\/a>[\s\S]*?href="\/models\/">Models<\/a>/, `${page} Choose nav order`);
     for (const field of ['property="og:image"', 'name="twitter:image"']) {
-      assert.ok(html.includes(`${field} content="https://tokenwatch.wyrdwerk.com/og/og-image.png"`), `${page} ${field}`);
+      assert.ok(html.includes(`${field} content="https://tokenwatch.wyrdwerk.com/og/og-card-a.png"`), `${page} ${field}`);
     }
     assert.match(html, /property="og:image:alt"/);
     const description = html.match(/name="description" content="([^"]+)"/)[1];
@@ -103,7 +103,7 @@ test('all calculator entry points expose model discovery and PNG social metadata
   }
   const sitemap = await readFile(join(ROOT, 'public', 'sitemap.xml'), 'utf8');
   assert.ok(sitemap.includes('<loc>https://tokenwatch.wyrdwerk.com/choose/</loc>'));
-  const png = await readFile(join(ROOT, 'public', 'og', 'og-image.png'));
+  const png = await readFile(join(ROOT, 'public', 'og', 'og-card-a.png'));
   assert.equal(png.subarray(1, 4).toString(), 'PNG');
   assert.equal(png.readUInt32BE(16), 1200);
   assert.equal(png.readUInt32BE(20), 630);
