@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T20:34:01.956Z",
+  "generated_at": "2026-12-22T02:57:02.196Z",
   "models": [
     {
       "id": "meta-muse-video-2",
@@ -183,7 +183,7 @@
     },
     {
       "id": "veo3.1-fast",
-      "name": "Veo 3.1 Fast",
+      "name": "Veo 3.1 Fast Image to Video",
       "org": "google",
       "provider": "fal",
       "supported_durations": [],
@@ -273,7 +273,7 @@
     },
     {
       "id": "veo3.1-lite",
-      "name": "Veo3.1 Lite Image to Video",
+      "name": "Veo 3.1 Lite Image to Video",
       "org": "google",
       "provider": "fal",
       "supported_durations": [],
@@ -333,7 +333,7 @@
     },
     {
       "id": "veo3.1",
-      "name": "Veo 3.1",
+      "name": "Veo 3.1 Image to Video",
       "org": "google",
       "provider": "fal",
       "supported_durations": [],
@@ -513,7 +513,7 @@
     },
     {
       "id": "veo3.1-fast-first-last-frame-to-video",
-      "name": "Veo 3.1 Fast",
+      "name": "Veo 3.1 Fast First/Last Frame to Video",
       "org": "google",
       "provider": "fal",
       "supported_durations": [],
@@ -603,7 +603,7 @@
     },
     {
       "id": "veo3.1-lite-first-last-frame-to-video",
-      "name": "Veo3.1 Lite FLF",
+      "name": "Veo 3.1 Lite First/Last Frame to Video",
       "org": "google",
       "provider": "fal",
       "supported_durations": [],
@@ -618,7 +618,7 @@
     },
     {
       "id": "veo3.1-first-last-frame-to-video",
-      "name": "Veo 3.1",
+      "name": "Veo 3.1 First/Last Frame to Video",
       "org": "google",
       "provider": "fal",
       "supported_durations": [],
