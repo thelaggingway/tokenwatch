@@ -90,7 +90,8 @@ function renderTextRows(priced, { linkedModelPages = new Map(), linkedProviderSl
     const model = modelSlug ? `<a href="/models/${esc(modelSlug)}/">${esc(displayName(m))}</a>` : esc(displayName(m));
     const slug = providerSlug(m.provider);
     const provider = linkedProviderSlugs.has(slug) ? `<a href="/providers/${esc(slug)}/">${esc(m.provider)}</a>` : esc(m.provider);
-    return `      <tr><td>${esc(m.org || m.provider)}</td><td>${provider}</td><td>${model}</td><td class="num">${fmtPrice(pricing.input)}</td><td class="num">${fmtPrice(pricing.output)}</td><td class="num">${fmtPrice(pricing.cache_read)}</td><td class="num">${fmtPrice(eff)}</td></tr>`;
+    const access = m.approval_required ? ' (approval required)' : '';
+    return `      <tr><td>${esc(m.org || m.provider)}</td><td>${provider}</td><td>${model}${access}</td><td class="num">${fmtPrice(pricing.input)}</td><td class="num">${fmtPrice(pricing.output)}</td><td class="num">${fmtPrice(pricing.cache_read)}</td><td class="num">${fmtPrice(eff)}</td></tr>`;
   }).join('\n');
 }
 

@@ -2119,6 +2119,13 @@
             ],
             "description": "True when the offering is sold through a subscription plan."
           },
+          "approval_required": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "True when a key can call the offering only after the provider approves an application. Never recommended."
+          },
           "open_weights": {
             "type": [
               "boolean",
@@ -2235,6 +2242,10 @@
           },
           "subscription": {
             "type": "boolean"
+          },
+          "approval_required": {
+            "type": "boolean",
+            "description": "True when a key works only after the provider approves an application."
           },
           "context_length": {
             "type": [

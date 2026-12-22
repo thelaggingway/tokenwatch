@@ -1008,6 +1008,7 @@ async function handleGet(context) {
           discount: m.discount,
           zdr: m.zdr || false,
           subscription: m.subscription || false,
+          approval_required: m.approval_required === true,
           context_length: m.context_length,
           max_completion_tokens: m.max_completion_tokens,
           uptime_30m: m.uptime_30m,

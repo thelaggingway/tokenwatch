@@ -1122,6 +1122,10 @@ function showDetailModal(idx) {
       (r.lifecycle_status === 'deprecated' ? ' — may be retired; check the provider\'s docs before relying on it.' : ' — pre-release.') + '</div>');
   }
 
+  if (r.approval_required === true) {
+    parts.push(`<div class="detail-provenance detail-lifecycle">Access:${approvalBadgeHtml(r)} — apply to the provider before your key can call this model.</div>`);
+  }
+
   // Section: Connect (provider-specific enrichment and/or provider setup hints)
   const pmeta = state.data.providers_meta?.[r.provider];
   const envNames = Array.isArray(pmeta?.setup_env) ? pmeta.setup_env.filter((n) => typeof n === 'string' && n) : [];
@@ -1565,7 +1569,7 @@ function showCompareModal() {
   // → quality and speed → component prices / technical details. The workload
   // basis (snapshot below) and sharing behaviour are unchanged.
   const rows = [
-    { label: 'Model', getValue: m => esc(m.name && m.name !== m.id ? m.name : m.id) },
+    { label: 'Model', getValue: m => esc(m.name && m.name !== m.id ? m.name : m.id) + approvalBadgeHtml(m) },
     { label: 'Provider', getValue: m => esc(providerName(m.provider, m.provider_display)) },
     { label: 'Org', getValue: m => esc(orgDisplay(m.org)) },
     { label: els.costColumnHeader?.textContent || 'Total Cost', getValue: m => headlineFmt(headlineGet(m)), getRaw: headlineGet, isCost: true, isBudget: budgetMode },
@@ -2259,6 +2263,13 @@ function lifecycleBadgeHtml(model) {
   return ` <span class="lifecycle-badge lifecycle-${status}" tabindex="0" data-tip="${esc(tip)}">${status}</span>`;
 }
 
+/** Offerings a key can call only after the provider approves an application. */
+function approvalBadgeHtml(model) {
+  if (model.approval_required !== true) return '';
+  const tip = `${providerName(model.provider, model.provider_display)} serves this model only to approved applicants. Requests are refused until your application is approved.`;
+  return ` <span class="lifecycle-badge approval-badge" tabindex="0" data-tip="${esc(tip)}">Approval required</span>`;
+}
+
 /** Reasoning-control chip labels from models.dev `reasoning_options` + `interleaved_reasoning`. Unknown option types are skipped; null/[] yield nothing. */
 function reasoningChipLabels(meta) {
   const labels = [];
@@ -2431,18 +2442,19 @@ function globalBestValue(rows) {
   // Highlight the row that's currently "winning" on the cost/affordability column
   // given the sort order: asc + forward → cheapest ($) = min; desc + budget →
   // most-affordable (tokens) = max (Infinity ranks above any finite).
+  // Approval-required offerings never win: most visitors cannot call them.
   if (state.sortBy !== 'cost') return null;
   if (state.computeBy === 'budget') {
     if (state.sortDir !== 'desc') return null;
     let best = null;
     for (const r of rows) {
-      if (r.cost == null) continue;
+      if (r.cost == null || r.model.approval_required) continue;
       if (best === null || r.cost > best) best = r.cost;
     }
     return best;
   }
   if (state.sortDir !== 'asc') return null;
-  const hit = rows.find((r) => r.cost > 0);
+  const hit = rows.find((r) => r.cost > 0 && !r.model.approval_required);
   return hit ? hit.cost : null;
 }
 
@@ -2459,10 +2471,10 @@ function renderModelRow(r, rank, groupKey, cheapest) {
     : rank - 1;
   const checkbox = `<input type="checkbox" class="compare-check" data-idx="${rowIdx}" aria-label="Add to compare" ${isSelected ? 'checked' : ''}${state.compareSelection.length >= 6 && !isSelected ? ' disabled' : ''}>`;
   return `<tr data-idx="${rowIdx}" data-key="${esc(r.model.provider + '|' + r.model.id)}" data-rank="${rank}"${groupAttr} tabindex="0" aria-label="Open details">
-    <td class="rank" data-label="#">${checkbox} ${rank}${cheapest ? ' 🏆' : ''}</td>
+    <td class="rank" data-label="#">${checkbox} ${rank}${cheapest && !r.model.approval_required ? ' 🏆' : ''}</td>
     <td data-label="Org"><span class="org-badge">${esc(orgDisplay(r.model.org))}</span></td>
     <td data-label="Provider">${renderProviderCell(r)}</td>
-    <td data-label="Model">${esc(modelDisplay)}${promo}${lifecycleBadgeHtml(r.model)}${tierBadgeHtml(r.model)}${deliveryHintHtml(r)}</td>
+    <td data-label="Model">${esc(modelDisplay)}${promo}${approvalBadgeHtml(r.model)}${lifecycleBadgeHtml(r.model)}${tierBadgeHtml(r.model)}${deliveryHintHtml(r)}</td>
     <td data-label="Quantization">${r.model.quantization ? esc(String(r.model.quantization)) : '<span class="missing">Unknown</span>'}</td>
     <td class="num" data-label="Input $/M">${fmtPrice(p.input)}</td>
     <td class="num" data-label="Output $/M">${fmtPrice(p.output)}</td>
@@ -2861,7 +2873,7 @@ function renderModelSummary(rows, tokens) {
       const promo = r.model.discount > 0
         ? ` <span class="promo-badge" title="${(r.model.discount * 100).toFixed(0)}% off">promo</span>`
         : '';
-      const badges = promo + lifecycleBadgeHtml(r.model) + tierBadgeHtml(r.model);
+      const badges = promo + approvalBadgeHtml(r.model) + lifecycleBadgeHtml(r.model) + tierBadgeHtml(r.model);
       const tip = `${provider}: ${fmtPlain(fmtV(r.cost))} — #${i + 1} of ${sorted.length}`;
       return `<div class="model-summary-bar-row${r === best ? ' is-best' : ''}" data-tip="${esc(tip)}"><span class="model-summary-bar-label"><span class="model-summary-bar-name">${esc(provider)}</span>${badges}</span>` +
         `<span class="model-summary-bar-track"><span class="dist-stem" style="width:${pct.toFixed(2)}%"></span><span class="dist-dot" style="left:${pct.toFixed(2)}%"></span></span>` +
@@ -3280,6 +3292,7 @@ function exportCsv() {
     'IQ', 'Coding', 'Agentic',
     'Blended $/M', state.computeBy === 'budget' ? 'Affordable (M tokens)' : 'Total Cost',
     'ZDR', 'Subscription', 'Discount', 'Speed statistic', 'Speed window', 'TTFT window',
+    'Approval required',
   ];
 
   const escapeCsv = (v) => {
@@ -3333,6 +3346,7 @@ function exportCsv() {
       tps == null ? '' : perfData.throughput.reported != null ? 'provider-reported' : 'p50',
       perfData?.throughput?.window ?? '',
       perfData?.latency?.window ?? '',
+      m.approval_required ? 'yes' : 'no',
     ].map(escapeCsv).join(','));
   });
 
@@ -3386,6 +3400,7 @@ function snapshotRow(r, rank) {
     cost: roundMoney(r.cost),
     blended: roundMoney(r.blended),
     zdr: !!m.zdr,
+    approvalRequired: m.approval_required === true,
     speedP50: getPerfData(r)?.throughput?.p50 ?? null,
     speedReported: getPerfData(r)?.throughput?.reported ?? null,
     speedWindow: getPerfData(r)?.throughput?.window ?? null,
@@ -3473,6 +3488,7 @@ function getModel(input) {
     max_completion_tokens: m.max_completion_tokens ?? null,
     quantization: m.quantization ?? null,
     zdr: !!m.zdr,
+    approvalRequired: m.approval_required === true,
     subscription: !!m.subscription,
     discount: m.discount || 0,
     benchmarks: m.benchmarks || null,

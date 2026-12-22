@@ -736,3 +736,10 @@ test('rankProviders never ranks deprecated offerings and warns about long-contex
     'a model offered only through deprecated endpoints is never picked',
   );
 });
+
+test('offerings that need provider approval are never ranked or picked', () => {
+  const gated = mixOffering('open/model-a', 'gated-cheap', 90, 0.1, { approval_required: true });
+  const ranked = rankProviders('agentic-coding', 'model-a', [gated, mixOffering('open/model-a', 'open-door', 90, 5)], {});
+  assert.deepEqual(ranked.ranked.map((row) => row.provider), ['open-door']);
+  assert.equal(shortlistModels('agentic-coding', [gated]).bestQuality ?? null, null);
+});

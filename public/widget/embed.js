@@ -137,7 +137,7 @@
           '<span class="tw-providers">' + providers.length + ' provider' + (providers.length === 1 ? '' : 's') + '</span>' +
         '</div>' +
         '<div class="tw-cheapest">' +
-          '<span class="tw-provider-name">' + esc(cheapest.provider_display || cheapest.provider) + '</span>' + promo +
+          '<span class="tw-provider-name">' + esc(cheapest.provider_display || cheapest.provider) + (cheapest.approval_required ? ' (approval required)' : '') + '</span>' + promo +
         '</div>' +
         '<div class="tw-prices">' +
           '<div class="tw-price-row"><span>Input</span><span>' + fmtPrice(cheapest.pricing.input) + '/M</span></div>' +

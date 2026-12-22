@@ -36,6 +36,7 @@ export const PROVIDER_MAP = {
   anthropic: 'anthropic',
   azure: 'azure',
   baseten: 'baseten',
+  boundless: 'boundless',
   cerebras: 'cerebras',
   chutes: 'chutes',
   clarifai: 'clarifai',

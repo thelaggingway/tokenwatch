@@ -37,6 +37,8 @@ Direct-provider offerings use `null` for these endpoint-specific fields unless t
 
 ## models.dev offering facts
 
+`approval_required: true` marks an offering whose provider refuses requests until it approves an application (Boundless `access: "apply"`). It is absent otherwise. The recommender never ranks these offerings.
+
 Every offering also carries two top-level fields, matched by provider and model (never borrowed from another host):
 
 | Field | Type | Rule |

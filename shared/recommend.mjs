@@ -934,6 +934,8 @@ function gateProvider(model, useCase, constraints, canonical) {
   if (issues.some((issue) => BLOCKING_ISSUES.has(String(issue.verdict || '').toLowerCase()))) return null;
   // models.dev marks this exact provider offering as deprecated: never rank it.
   if (model.lifecycle_status === 'deprecated') return null;
+  // A visitor's key is refused until the provider approves an application.
+  if (model.approval_required === true) return null;
 
   return {
     headquarters,

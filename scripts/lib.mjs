@@ -182,6 +182,56 @@ export function parseAvian(data) {
       };
     });
 }
+
+/** `boundless/` and `harness-hub/` prefixes name who modified the model, not its creator. */
+function boundlessOrg(id) {
+  const [prefix, bareId = ''] = id.toLowerCase().split('/');
+  if (prefix !== 'boundless' && prefix !== 'harness-hub') return orgFromId(id);
+  if (bareId.startsWith('inkling')) return 'thinkingmachines';
+  if (bareId.startsWith('ergo')) return 'amazon';
+  return orgFromBareModelId(bareId);
+}
+
+/**
+ * Boundless https://inference.boundless.network/api/catalog → model records.
+ * Public, no key; prices already $/M (`null` where no rate is published).
+ * `access: "apply"` models answer 403 until Boundless approves the team, so
+ * they carry `approval_required` (labelled in the UI, never recommended). Retention is per model:
+ * only `dataRetention: "zdr"` rows are tagged, never the relayed closed models.
+ */
+export function parseBoundless(data) {
+  if (!Array.isArray(data?.data)) throw new Error('Boundless catalog must contain a data array');
+  if (data.currency !== 'USD' || data.unit !== 'per_million_tokens') {
+    throw new Error(`Boundless catalog unit changed: ${data.currency} ${data.unit}`);
+  }
+  return data.data.flatMap((m) => {
+    if (typeof m?.id !== 'string' || m.serving !== true) return [];
+    const input = num(m.inputPerMillionTokens);
+    const output = num(m.outputPerMillionTokens);
+    if (!(input > 0) || !(output > 0)) return [];
+    const supports = Array.isArray(m.supports) ? m.supports : [];
+    return [{
+      id: m.id,
+      name: m.name || m.id,
+      org: boundlessOrg(m.id),
+      provider: 'boundless',
+      quantization: null,
+      discount: 0,
+      context_length: num(m.contextTokens),
+      input_modalities: ['text', ...['image', 'audio', 'video'].filter((kind) => supports.includes(`${kind} input`))],
+      supports_tool_choice: supports.includes('tool-use'),
+      supports_implicit_caching: supports.includes('prompt caching'),
+      ...(m.dataRetention === 'zdr' ? { zdr: true } : {}),
+      ...(m.access ? { approval_required: true } : {}),
+      pricing: {
+        input,
+        output,
+        cache_read: num(m.cachedInputPerMillionTokens),
+        cache_write: null,
+      },
+    }];
+  });
+}
 /**
  * Batchrate https://batchrate.ai/pricing.json → model records. Public, no key.
  * Batch-only (24h window), so ids carry `:batch`. Prices are micro-USD per 1M

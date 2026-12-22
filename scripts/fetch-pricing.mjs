@@ -57,7 +57,7 @@
 
 import { appendFile, readFile } from 'node:fs/promises';
 import {
-  perTokToPerM, passthrough, parseWafer, parseArilo, parseSference, parseAvian, parseBatchrate, openRouterEndpointSlug, selectOpenRouterEndpoints, parseNeuralwatt, parseMerius, parseAster,
+  perTokToPerM, passthrough, parseWafer, parseArilo, parseSference, parseAvian, parseBoundless, parseBatchrate, openRouterEndpointSlug, selectOpenRouterEndpoints, parseNeuralwatt, parseMerius, parseAster,
   parseCoralbricks, parseSingularity, parseRuninfra, parsePrimalabs, dropIndirectPrimalabsRows, parseLlmgateway, dropCoveredLlmgatewayRows,
   parseRunanywhere, parseEngy, parseOpenscale,
   parseAlchemy, ALCHEMY_MODELS_DOC_URL, ALCHEMY_MODELS_API_URL,
@@ -176,6 +176,12 @@ const DIRECT_PROVIDERS = [
     name: 'Avian',
     url: 'https://api.avian.io/v1/models',
     parse: parseAvian,
+  },
+  {
+    key: 'boundless',
+    name: 'Boundless',
+    url: 'https://inference.boundless.network/api/catalog', // public; /v1/models needs a key and omits cache prices
+    parse: parseBoundless,
   },
   {
     key: 'batchrate',
@@ -447,6 +453,21 @@ const MANUAL_PROVIDER_META = {
     retains_prompts: false,  // Privacy §2.3/§4: prompts/completions not logged, stored, or retained — processed in memory, not persisted after delivery
     may_train: false,         // Privacy §4: explicit — prompts/completions/API inputs/outputs never used to train, fine-tune, or improve models
     retention_days: 0,       // Privacy §6: prompt/completion content never retained; only request metadata (timestamps, model, token counts) for billing, periodically purged
+  },
+  boundless: {
+    // Boundless Networks, Inc. Policies reviewed 2026-12-22.
+    privacy_policy_url: 'https://boundless.network/privacy-policy',
+    terms_of_service_url: 'https://inference.boundless.network/terms',
+    status_page_url: 'https://status.boundless.network',
+    headquarters: 'US',      // Privacy §1/§7: Delaware corporation established in the United States
+    datacenters: ['US', 'GB', 'EU'], // Terms §3.3: third-party hardware in the US, the UK and/or the EU
+    // Mixed: Boundless stores no content (Terms §3.2), but upstreams of its
+    // closed models may. ZDR is tagged per row by parseBoundless(); false here
+    // would badge every row.
+    retains_prompts: null,
+    may_train: false,        // docs/zdr-privacy: inputs and outputs are never used to train or tune any model
+    retention_days: null,
+    retention_note: 'Boundless itself stores no prompts or outputs. Claude models, GPT-6.2 Sol and GPT-6.2 Astra run on upstream providers that may retain them under their own policies. Request metadata is kept 90 days.',
   },
   batchrate: {
     // Lounge Fleet, LLC d/b/a Batchrate. Policies reviewed 2026-10-16 (privacy last updated 2026-10-11).
