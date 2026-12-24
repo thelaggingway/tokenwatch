@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T15:36:02.756Z",
+  "generated_at": "2026-12-24T02:02:02.739Z",
   "models": [
     {
       "id": "meta-muse-video-2",
@@ -948,7 +948,7 @@
     },
     {
       "id": "veo3-fast",
-      "name": "Veo 3 Fast [Image to Video]",
+      "name": "Veo 3 Fast Image to Video",
       "org": "google",
       "provider": "fal",
       "supported_durations": [],
@@ -1068,7 +1068,7 @@
     },
     {
       "id": "veo3",
-      "name": "Veo3",
+      "name": "Veo 3 Image to Video",
       "org": "google",
       "provider": "fal",
       "supported_durations": [],
