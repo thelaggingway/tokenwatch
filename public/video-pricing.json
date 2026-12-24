@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T18:02:22.892Z",
+  "generated_at": "2026-12-24T23:51:01.359Z",
   "models": [
     {
       "id": "meta-muse-video-2",
@@ -1242,7 +1242,7 @@
         {
           "resolution": null,
           "audio": null,
-          "cost_per_second": 0.08
+          "cost_per_second": 0.04
         }
       ]
     },
