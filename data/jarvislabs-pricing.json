@@ -1,6 +1,6 @@
 {
   "source_url": "https://jarvislabs.ai/products/token-factory",
-  "fetched_at": "2026-12-23T07:59:45.500Z",
+  "fetched_at": "2026-12-24T11:03:11.482Z",
   "models": [
     {
       "id": "deepseek-v4.1-flash-1017",
@@ -49,6 +49,19 @@
       "cache_read": 0.015,
       "context_length": 1000000,
       "quantization": "fp8",
+      "input_modalities": [
+        "text",
+        "image"
+      ]
+    },
+    {
+      "id": "glm-5.4",
+      "name": "GLM-5.4",
+      "input": 1.2,
+      "output": 4,
+      "cache_read": 0.22,
+      "context_length": 1000000,
+      "quantization": null,
       "input_modalities": [
         "text",
         "image"
