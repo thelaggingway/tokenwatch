@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T20:27:20.233Z",
+  "generated_at": "2026-12-29T04:04:06.683Z",
   "models": [
     {
       "id": "meta-muse-video-2",
@@ -868,21 +868,6 @@
           "resolution": null,
           "audio": null,
           "cost_per_second": 0.01
-        }
-      ]
-    },
-    {
-      "id": "luma-agent-ray-v3.2",
-      "name": "Luma Ray 3.2 Image to Video",
-      "org": "luma-labs",
-      "provider": "fal",
-      "supported_durations": [],
-      "supported_resolutions": [],
-      "pricing": [
-        {
-          "resolution": null,
-          "audio": null,
-          "cost_per_second": 0.03
         }
       ]
     },
