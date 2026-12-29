@@ -80,6 +80,7 @@ import {
   applyArenaEnrichment,
   buildBenchmarkIndex,
   maybeWriteJson,
+  parseCerebras,
 } from './lib.mjs';
 import { fetchModelsDevIndexes, formatPriceDriftReport } from './fetch-modelsdev.mjs';
 import { fetchAABenchmarks } from './fetch-aa.mjs';
@@ -88,6 +89,12 @@ import { fetchNeuralwattEnergy } from './fetch-neuralwatt-energy.mjs';
 import { getZroCatalogRows } from './fetch-zro.mjs';
 import { getIncoCatalogRows } from './fetch-inco.mjs';
 import { getJarvislabsCatalogRows } from './fetch-jarvislabs.mjs';
+import {
+  getFireworksCatalogRows,
+  getTogetherCatalogRows,
+  getHyperbolicCatalogRows,
+  loadBloodrunnerSnapshots,
+} from './fetch-markdown-snapshots.mjs';
 import { getInrUsdRate, inrPricingNote } from './fetch-fx.mjs';
 import { resolveOpenWeightsForOfferings } from '../shared/open-weights.mjs';
 import { normalizeOpenRouterEndpointCapabilities } from '../shared/openrouter-endpoint.mjs';
@@ -101,6 +108,12 @@ const DIRECT_PROVIDERS = [
     url: 'https://api.primalabs.ai/v1/models',
     apiKeyEnv: 'PRIMALABS_API_KEY',
     parse: parsePrimalabs,
+  },
+  {
+    key: 'cerebras',
+    name: 'Cerebras',
+    url: 'https://api.cerebras.ai/public/v1/models',
+    parse: parseCerebras,
   },
   {
     key: 'deepinfra',
@@ -660,6 +673,79 @@ const MANUAL_PROVIDER_META = {
     datacenters: null,
     // Aggregator — we emit its *upstream hosts* as provider slugs, never
     // 'concentrate' itself (its own models are skipped).
+  },
+  fireworks: {
+    // Reviewed via PrivacyWatch dossier (re-verified 2026-12-10): Jul 2026
+    // Terms make inference ZDR and no-training contractual for standard
+    // serverless inference; Responses API (store=true default, 30d) and
+    // training/agent features are excluded.
+    privacy_policy_url: 'https://fireworks.ai/privacy-policy',
+    terms_of_service_url: 'https://fireworks.ai/terms-of-service',
+    status_page_url: null,
+    headquarters: 'US',
+    datacenters: ['US', 'CA', 'EU'],
+    retains_prompts: false,
+    may_train: false,
+    retention_days: null,
+    retention_note: 'Standard serverless inference is ZDR by default (Jul 2026 Terms) with contractual no-training; Responses API (store=true default, up to 30 days) and training/agent features are excluded.',
+  },
+  together: {
+    // Reviewed via PrivacyWatch dossier (re-verified 2026-12-10): new orgs
+    // default to ZDR with prompt storage off (product docs); training data
+    // sharing is opt-in only. Passthrough models require prompt storage on.
+    privacy_policy_url: 'https://www.together.ai/privacy',
+    terms_of_service_url: 'https://www.together.ai/terms-of-service',
+    status_page_url: null,
+    headquarters: 'US',
+    datacenters: ['US', 'EU'],
+    retains_prompts: false,
+    may_train: false,
+    retention_days: null,
+    retention_note: 'New organizations default to ZDR with prompt storage off (product docs) and opt-in training; passthrough models require prompt storage on and forward to third parties; batch files kept 7 days.',
+  },
+  hyperbolic: {
+    // Reviewed live 2026-12-28 via https://hyperbolic.ai/terms and /privacy:
+    // ToS explicitly forbids using User Content (Inputs/Outputs) to train any
+    // generative AI models. Privacy Policy states general retention "as long as
+    // necessary" without an explicit inference ZDR commitment, so
+    // Explicit null prevents OpenRouter policy enrichment from filling it.
+    privacy_policy_url: 'https://hyperbolic.ai/privacy',
+    terms_of_service_url: 'https://hyperbolic.ai/terms',
+    status_page_url: null,
+    headquarters: 'US',
+    datacenters: null,
+    retains_prompts: null,
+    may_train: false,
+    retention_days: null,
+    retention_note: 'Terms explicitly forbid training on Inputs or Outputs; Privacy Policy does not state an inference ZDR commitment.',
+  },
+  cerebras: {
+    // Reviewed via PrivacyWatch dossier (re-verified 2026-12-10): ZDR by
+    // design for inference prompts/outputs; Terms forbid training on Service
+    // Content. Ephemeral prompt cache TTL 5 min-1h; Batch preview keeps 7d.
+    privacy_policy_url: 'https://www.cerebras.ai/privacy-policy',
+    terms_of_service_url: 'https://www.cerebras.ai/terms-of-service',
+    status_page_url: null,
+    headquarters: 'US',
+    datacenters: ['US'],
+    retains_prompts: false,
+    may_train: false,
+    retention_days: null,
+    retention_note: 'Inference prompts and outputs are not stored by default and Terms forbid training; prompt cache prefixes stay in ephemeral memory (5 min–1h) and Batch preview retains results 7 days.',
+  },
+  baseten: {
+    // Reviewed via PrivacyWatch dossier (re-verified 2026-12-10): Model APIs
+    // and synchronous Dedicated Inference run ZDR by default; Terms §6.3
+    // contractually prohibit training on Customer Content/Outputs/logs.
+    privacy_policy_url: 'https://www.baseten.co/privacy-policy',
+    terms_of_service_url: 'https://www.baseten.co/terms-and-conditions',
+    status_page_url: 'https://status.baseten.co/',
+    headquarters: 'US',
+    datacenters: null,
+    retains_prompts: false,
+    may_train: false,
+    retention_days: null,
+    retention_note: 'Model APIs and sync Dedicated Inference run ZDR by default with contractual no-training (Terms §6.3); async Dedicated inputs queue up to 72h before deletion.',
   },
 };
 
@@ -1466,6 +1552,38 @@ async function main() {
     console.error(`✗ Zro: ${err.message}`);
   }
 
+  // ── Fireworks, Together AI, Hyperbolic (official Markdown docs, 24h TTL snapshots) ──
+  for (const mdSpec of [
+    { key: 'fireworks', name: 'Fireworks', loader: getFireworksCatalogRows },
+    { key: 'together', name: 'Together AI', loader: getTogetherCatalogRows },
+    { key: 'hyperbolic', name: 'Hyperbolic', loader: getHyperbolicCatalogRows },
+  ]) {
+    try {
+      const res = await mdSpec.loader({ dryRun });
+      if (res.warning) console.warn(`⚠ ${res.warning}`);
+      out.providers.push({ key: mdSpec.key, name: mdSpec.name, model_count: res.rows.length, status: `ok (${res.source})` });
+      stampSource(res.rows, 'direct');
+      tieredModels.push(...res.rows);
+      console.log(`✓ ${mdSpec.name}: ${res.rows.length} models (${res.source})`);
+    } catch (err) {
+      out.providers.push({ key: mdSpec.key, name: mdSpec.name, model_count: 0, status: `error: ${err.message}` });
+      console.error(`✗ ${mdSpec.name}: ${err.message}`);
+    }
+  }
+
+  // ── Bloodrunner human/PR-owned snapshots (data/bloodrunner/*.json, e.g. Baseten) ──
+  for (const br of await loadBloodrunnerSnapshots()) {
+    if (br.error) {
+      out.providers.push({ key: br.provider, name: br.name, model_count: 0, status: `error: ${br.error}` });
+      console.error(`✗ Bloodrunner ${br.name}: ${br.error}`);
+      continue;
+    }
+    out.providers.push({ key: br.provider, name: br.name, model_count: br.rows.length, status: 'ok (bloodrunner)' });
+    stampSource(br.rows, 'direct');
+    tieredModels.push(...br.rows);
+    console.log(`✓ ${br.name}: ${br.rows.length} models (bloodrunner snapshot)`);
+  }
+
   // ── Tier 2: OpenRouter de-aggregated ──
   let orRawModels = []; // hoisted for benchmark enrichment (sidecar pass below)
   try {
@@ -1600,9 +1718,12 @@ async function main() {
   }
   if (variantIds > 0) console.log(`  Normalized ${variantIds} provider-spelled delivery-variant ids to colon form`);
 
-  // ── Dedup with 3-tier precedence ──
+  // ── Dedup with 3-tier precedence + safe OpenRouter operational metadata backfill ──
   tieredModels = dropIndirectPrimalabsRows(tieredModels, (m) => pricingSource.get(m));
-  out.models = dedupModels(tieredModels);
+  out.models = dedupModels(tieredModels, {
+    getSource: (m) => pricingSource.get(m),
+    onAliasConflict: (message) => console.warn(`⚠ Possible duplicate: ${message}`),
+  });
   const deduped = tieredModels.length - out.models.length;
   if (deduped > 0) console.log(`  Deduped ${deduped} overlapping rows (direct > OpenRouter > CSV)`);
 
@@ -1660,11 +1781,15 @@ async function main() {
   if (unresolved) console.warn(`⚠ ${unresolved} models could not resolve org — using provider name as fallback`);
 
   // ── ZDR (Zero Data Retention) tagging ──
-  // Per-endpoint ZDR from documented /api/v1/endpoints/zdr.
-  // Falls back to provider-level dataPolicy from providers_meta (retains_prompts=false).
+  // Per-endpoint ZDR from documented /api/v1/endpoints/zdr applies ONLY to
+  // OpenRouter-sourced rows (it reflects OpenRouter's negotiated route, not
+  // necessarily a provider's direct self-serve API).
+  // Provider-level fallback applies to direct rows ONLY when providers_meta
+  // comes from a reviewed MANUAL_PROVIDER_META entry (source === 'manual').
   const zdrEndpoints = await fetchZdrEndpoints();
   let zdrCount = 0;
   for (const m of out.models) {
+    if (pricingSource.get(m) !== 'openrouter') continue;
     const key = dedupKey(m);
     if (zdrEndpoints.has(key)) {
       m.zdr = true;
@@ -1675,13 +1800,14 @@ async function main() {
   // ── Provider metadata ──
   out.providers_meta = await fetchProviderMeta();
   if (sarvamFx && out.providers_meta?.sarvam) out.providers_meta.sarvam.pricing_note = inrPricingNote(sarvamFx);
-  // Provider-level ZDR fallback: if endpoint-level didn't tag a model,
-  // check if its provider's dataPolicy says retains_prompts=false.
+  // Keep direct policies separate from OpenRouter's negotiated route terms.
+  // For manual providers, routed rows need explicit endpoint evidence above.
   let provZdrCount = 0;
   for (const m of out.models) {
     if (m.zdr) continue;
-    const pm = out.providers_meta?.[m.provider];
-    if (pm?.retains_prompts === false) {
+    const isOpenRouterRow = pricingSource.get(m) === 'openrouter';
+    const pm = isOpenRouterRow ? out.providers_meta?.[m.provider] : MANUAL_PROVIDER_META[m.provider];
+    if (pm?.retains_prompts === false && (!isOpenRouterRow || pm.source === 'openrouter')) {
       m.zdr = true;
       provZdrCount++;
     }

@@ -49,7 +49,7 @@ export function canonicalId(id) {
 
 /** OpenRouter service tiers (endpoint tag tokens such as `openai/flex`).
  *  A tier endpoint becomes its own offering with a `:<tier>` id suffix. */
-export const SERVICE_TIERS = ['flex', 'priority', 'fast', 'ultrafast', 'turbo', 'highspeed'];
+export const SERVICE_TIERS = ['flex', 'priority', 'fast', 'ultrafast', 'turbo', 'highspeed', 'spot'];
 
 /** Non-standard delivery variants: `:batch`, `:off-peak` (time-of-day
  *  discount) plus the `:<tier>` service tiers. These are alternative ways to
@@ -62,7 +62,7 @@ export const DELIVERY_VARIANT_RE = new RegExp(`:(${DELIVERY_VARIANTS.join('|')})
 // Provider-spelled variants that never denote a distinct model: Neuralwatt
 // `glm-5.3-flex`, Aster `zai-org/glm-5.2-batch`, OpenCode `x-(off-peak)`.
 // `-fast`/`-turbo` are deliberately absent (distinct models at many providers).
-const SPELLED_VARIANT_RE = /[-\s]\(?(batch|flex|off-?peak)\)?$/i;
+const SPELLED_VARIANT_RE = /[-\s]\(?(batch|flex|spot|off-?peak)\)?$/i;
 
 /** Rewrite a provider-spelled delivery variant into the canonical colon form
  *  ('glm-5.3-flex' → 'glm-5.3:flex', 'x-(off-peak)' → 'x:off-peak') so every
@@ -118,7 +118,7 @@ export function quantFromId(id) {
  *  model a visitor is looking for. Stripped only for SEARCH grouping
  *  (modelFamilyId) — never for dedup, org lookup or the API's canonical ids.
  *  `-turbo` is deliberately absent: gpt-4-turbo / glm-5-turbo are distinct models. */
-export const FAMILY_SUFFIX_RE = /-(fast|flex|speed|highspeed|off-peak|peak|batch|nvfp4|mxfp4|fp8|fp6|fp4|int4-mixed-ar|int4|int8|bf16|fp16)$/;
+export const FAMILY_SUFFIX_RE = /-(fast|flex|spot|speed|highspeed|off-peak|peak|batch|nvfp4|mxfp4|fp8|fp6|fp4|int4-mixed-ar|int4|int8|bf16|fp16)$/;
 
 /**
  * Spelling-normalized model key: canonicalId plus separator/version spelling

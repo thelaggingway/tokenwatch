@@ -572,7 +572,7 @@ function canonicalModelId(id) {
 /** Mirror of modelSpellingKey() in shared/normalize.mjs (parity-tested):
  *  canonical id with separator/version spelling unified, SKU suffixes kept. */
 function modelSpellingKey(id) {
-  const tidy = (v) => canonicalModelId(String(v).replace(/:(batch|off-peak|flex|priority|fast|ultrafast|turbo|highspeed)$/i, '').replace(/:(nitro|floor|exacto|online)$/i, ''))
+  const tidy = (v) => canonicalModelId(String(v).replace(/:(batch|off-peak|flex|priority|fast|ultrafast|turbo|highspeed|spot)$/i, '').replace(/:(nitro|floor|exacto|online)$/i, ''))
     .replace(/[()[\]]/g, '')
     .replace(/[\s_]+/g, '-')
     .replace(/-+/g, '-')
@@ -588,7 +588,7 @@ function modelSpellingKey(id) {
 /** Mirror of modelFamilyId() in shared/normalize.mjs: one search option per
  *  model; SKU/tier/quant variants stay distinct rows in the results. */
 function modelFamilyId(id) {
-  const suffix = /-(fast|flex|speed|highspeed|off-peak|peak|batch|nvfp4|mxfp4|fp8|fp6|fp4|int4-mixed-ar|int4|int8|bf16|fp16)$/;
+  const suffix = /-(fast|flex|spot|speed|highspeed|off-peak|peak|batch|nvfp4|mxfp4|fp8|fp6|fp4|int4-mixed-ar|int4|int8|bf16|fp16)$/;
   let k = modelSpellingKey(id);
   let prev;
   do { prev = k; k = k.replace(suffix, ''); } while (k !== prev);
@@ -2291,7 +2291,7 @@ function reasoningChipLabels(meta) {
 // Same model + provider sold through another delivery variant (batch or a
 // service tier). Indexed once per catalog from the full model list, because
 // these rows are hidden from the default results.
-const DELIVERY_SUFFIX_RE = /:(batch|off-peak|flex|priority|fast|ultrafast|turbo|highspeed)$/i;
+const DELIVERY_SUFFIX_RE = /:(batch|off-peak|flex|priority|fast|ultrafast|turbo|highspeed|spot)$/i;
 let deliveryIndexData = null;
 let deliveryIndex = new Map();
 function deliveryVariantsFor(model) {
@@ -2385,7 +2385,7 @@ function speedFor(r) {
 function isBatchOrFreeId(id) {
   const s = String(id || '').toLowerCase();
   return s.includes(':batch') || s.includes(':free') || s.endsWith('-batch')
-    || /:(off-peak|flex|priority|fast|ultrafast|turbo|highspeed)$/.test(s);
+    || /:(off-peak|flex|priority|fast|ultrafast|turbo|highspeed|spot)$/.test(s);
 }
 
 function providerHq(providerKey) {

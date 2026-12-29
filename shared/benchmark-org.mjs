@@ -23,7 +23,7 @@
 // creator resolved for kimi-k3 (moonshot), glm-5.2-fast -> glm-5.2 (z-ai)...
 // Reseller prefixes (umans-) are stripped too, and the key is dash-insensitive
 // so alternate spellings (glm5.2 vs glm-5.2) share a family.
-export const VARIANT_SUFFIX_RE = /(?:[-:](?:fast|turbo|flex|short|batch|preview|low|high|mini|thinking|instant|nvfp4|fp8|int4|int8|awq))+$/;
+export const VARIANT_SUFFIX_RE = /(?:[-:](?:fast|turbo|flex|spot|short|batch|preview|low|high|mini|thinking|instant|nvfp4|fp8|int4|int8|awq))+$/;
 
 export function familyKey(cid) {
   return cid.replace(/^umans-/, '').replace(VARIANT_SUFFIX_RE, '').replace(/[^a-z0-9.]/g, '');

@@ -153,7 +153,7 @@ export function selectOpenRouterEndpoints(endpoints, modelId) {
   for (const provider of providers) {
     if (best.has(`${provider}|`)) continue;
     const promote = [...best.entries()]
-      .filter(([k, v]) => k.startsWith(`${provider}|`) && v.tier !== 'flex')
+      .filter(([k, v]) => k.startsWith(`${provider}|`) && v.tier !== 'flex' && v.tier !== 'spot')
       .sort(([, a], [, b]) => price(a.endpoint?.pricing?.prompt) - price(b.endpoint?.pricing?.prompt))[0];
     if (promote) best.set(promote[0], { ...promote[1], id: modelId, promoted: true });
   }
@@ -1771,6 +1771,11 @@ export const PROVIDER_NAME_MAP = {
   'xiaomimimo': 'xiaomi',
   'fireworks': 'fireworks',
   'together': 'together',
+  'together ai': 'together',
+  'together-ai': 'together',
+  'hyperbolic': 'hyperbolic',
+  'cerebras': 'cerebras',
+  'baseten': 'baseten',
   'novita': 'novita',
   'siliconflow': 'siliconflow',
   'gmicloud': 'gmicloud',
@@ -1885,7 +1890,7 @@ export function dedupKey(m) {
  * below their own same-provider batch/flex/off-peak variant (a mislabelled
  * discount). Never edits rows.
  */
-const DISCOUNT_VARIANTS = new Set(['batch', 'flex', 'off-peak']);
+const DISCOUNT_VARIANTS = new Set(['batch', 'flex', 'spot', 'off-peak']);
 export function deliveryVariantIssues(models) {
   const issues = [];
   const standard = new Map();
@@ -1895,7 +1900,7 @@ export function deliveryVariantIssues(models) {
   for (const m of models) {
     const variant = deliveryVariant(m.id);
     if (variant === null) {
-      if (/\b(batch|flex|off-?peak)\b/i.test(String(m.name || ''))) {
+      if (/\b(batch|flex|spot|off-?peak)\b/i.test(String(m.name || ''))) {
         issues.push(`${m.provider} ${m.id}: name "${m.name}" looks like a delivery variant but the id is standard`);
       }
       continue;
@@ -1912,14 +1917,67 @@ export function deliveryVariantIssues(models) {
   return issues;
 }
 
-/** Apply precedence: first occurrence of a key wins (insertion order = authority). */
-export function dedupModels(tieredModels) {
-  const seen = new Set();
+// Safe operational metadata that may be backfilled from a shadowed OpenRouter
+// row onto a higher-tier direct row when the direct row omits it. Never copy
+// pricing, discount, zdr (endpoint ZDR is OpenRouter-route-specific), or
+// uptime_30m/uptime_1d (OpenRouter route telemetry, not direct API uptime).
+const SAFE_OPENROUTER_BACKFILL_FIELDS = [
+  'context_length',
+  'max_completion_tokens',
+  'max_prompt_tokens',
+  'supported_parameters',
+  'supports_tool_choice',
+  'supports_implicit_caching',
+  'quantization',
+];
+
+/** Apply precedence: first occurrence of a key wins (insertion order = authority).
+ *  When `getSource` is provided and a shadowed OpenRouter row collides with a
+ *  non-OpenRouter winner, fill only missing safe operational fields. */
+export function dedupModels(tieredModels, { getSource, onAliasConflict } = {}) {
+  const seen = new Map();
+  const directNames = new Map();
   const result = [];
   for (const m of tieredModels) {
+    const source = getSource?.(m);
+    // https://fireworks.ai/models/fireworks/qwen3p8-max identifies Qwen3.8-2.4T-A95B.
+    // Resolve cached rows too, before global open-weight and benchmark lookups.
+    if (source === 'direct' && m.provider === 'fireworks' && stripDeliveryVariant(m.id) === 'qwen3.8-max') {
+      m.provider_model_id = m.id;
+      m.id = m.id.replace('qwen3.8-max', 'qwen3.8-2.4t-a95b');
+    }
     const key = dedupKey(m);
-    if (seen.has(key)) continue;
-    seen.add(key);
+    let winner = seen.get(key);
+    // https://app.fireworks.ai/models/fireworks/nemotron-3-ultra-nvfp4 is 550B-A55B.
+    // Only shadow a matching OpenRouter tier when the direct SKU actually exists.
+    if (!winner && source === 'openrouter' && normalizeProvider(m.provider) === 'fireworks'
+        && stripDeliveryVariant(canonicalId(m.id)) === 'nemotron-3-ultra-550b-a55b') {
+      const alias = seen.get(key.replace('nemotron-3-ultra-550b-a55b', 'nemotron-3-ultra-nvfp4'));
+      if (alias && getSource(alias) === 'direct') {
+        if (!m.quantization || /^(unknown|nvfp4)$/i.test(m.quantization)) winner = alias;
+        else onAliasConflict?.(`Fireworks ${m.id} (${m.quantization}) differs from ${alias.id}; keeping both`);
+      }
+    }
+    if (winner) {
+      if (source === 'openrouter' && getSource(winner) !== 'openrouter') {
+        for (const field of SAFE_OPENROUTER_BACKFILL_FIELDS) {
+          if (winner[field] == null && m[field] != null) {
+            winner[field] = Array.isArray(m[field]) ? [...m[field]] : m[field];
+          }
+        }
+      }
+      continue;
+    }
+    // Display names are evidence for review only, never a reason to discard a row.
+    if (onAliasConflict && m.name && (source === 'direct' || source === 'openrouter')) {
+      const name = m.name.replace(/^[^:]+:\s+/, '').trim().toLowerCase();
+      const label = `${normalizeProvider(m.provider)}|${deliveryVariant(m.id) ?? 'standard'}|${name}`;
+      if (source === 'direct') directNames.set(label, m.id);
+      else if (directNames.has(label)) {
+        onAliasConflict(`${m.provider} ${m.id} shares a name with ${directNames.get(label)}; keeping both`);
+      }
+    }
+    seen.set(key, m);
     result.push(m);
   }
   return result;
@@ -3058,4 +3116,457 @@ export function concentrateJoin(shared) {
     return String(a.id).localeCompare(String(b.id));
   });
   return { filled, drift };
+}
+
+// ── Markdown pipe-table & fail-closed snapshot helpers (Fireworks, Together, Hyperbolic, Bloodrunner) ──
+
+function parseMdSection(md, headingRe) {
+  const lines = String(md || '').split(/\r?\n/);
+  const start = lines.findIndex((l) => headingRe.test(l.trim()));
+  if (start === -1) return null;
+  const headingMatch = lines[start].trim().match(/^(#+)\s+/);
+  const level = headingMatch ? headingMatch[1].length : 2;
+  const body = [];
+  for (let i = start + 1; i < lines.length; i++) {
+    const m = lines[i].trim().match(/^(#+)\s+/);
+    if (m && m[1].length <= level) break;
+    body.push(lines[i]);
+  }
+  return body.join('\n');
+}
+
+function parseMdPipeTable(text) {
+  if (!text) return [];
+  const lines = String(text).split(/\r?\n/);
+  const rows = [];
+  let headers = null;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (!line.startsWith('|')) {
+      if (headers) break;
+      continue;
+    }
+    const cells = line
+      .replace(/^\|/, '')
+      .replace(/\|$/, '')
+      .split('|')
+      .map((c) => c.trim().replace(/\\\$/g, '$'));
+    if (!headers) {
+      const next = (lines[i + 1] || '').trim();
+      if (/^\|[\s:-]+(?:\|[\s:-]+)*\|?$/.test(next)) {
+        headers = cells.map((h) => h.toLowerCase());
+        i++; // skip separator
+      }
+      continue;
+    }
+    if (cells.length >= headers.length) {
+      const obj = {};
+      headers.forEach((h, idx) => { obj[h] = cells[idx] ?? ''; });
+      rows.push(obj);
+    }
+  }
+  return rows;
+}
+
+function parseDollarRate(cell) {
+  const s = String(cell || '').trim();
+  if (!s || /^[-—–]+$/.test(s) || /^free$/i.test(s) || /^contact/i.test(s)) return null;
+  const m = s.match(/^\$?\s*([0-9]+(?:\.[0-9]+)?)$/);
+  if (!m) return null;
+  const v = Number(m[1]);
+  return Number.isFinite(v) && v >= 0 ? Math.round(v * 1e6) / 1e6 : null;
+}
+
+function parseIntTokens(cell) {
+  const s = String(cell || '').trim().replace(/,/g, '');
+  if (!s || /^[-—–]+$/.test(s)) return null;
+  const m = s.match(/^([0-9]+)$/);
+  if (!m) return null;
+  const v = Number(m[1]);
+  return Number.isFinite(v) && v > 0 ? v : null;
+}
+
+function validateSnapshotCommon(snapshot, previous, { name, minRows, maxRowDrop }) {
+  if (!snapshot || typeof snapshot !== 'object') return `${name}: snapshot is not an object`;
+  if (!Array.isArray(snapshot.models)) return `${name}: snapshot.models is not an array`;
+  if (snapshot.models.length < minRows) {
+    return `${name}: expected at least ${minRows} rows, got ${snapshot.models.length}`;
+  }
+  const seenIds = new Set();
+  for (const row of snapshot.models) {
+    if (!row || typeof row.id !== 'string' || !row.id.trim()) return `${name}: row with empty id`;
+    if (seenIds.has(row.id)) return `${name}: duplicate id ${row.id}`;
+    seenIds.add(row.id);
+    const input = row.pricing ? row.pricing.input : row.input;
+    const output = row.pricing ? row.pricing.output : row.output;
+    if (!(typeof input === 'number' && Number.isFinite(input) && input > 0)) {
+      return `${name}: non-positive input for ${row.id}`;
+    }
+    if (!(typeof output === 'number' && Number.isFinite(output) && output > 0)) {
+      return `${name}: non-positive output for ${row.id}`;
+    }
+    const cacheRead = row.pricing ? row.pricing.cache_read : row.cache_read;
+    if (cacheRead !== null && cacheRead !== undefined && !(typeof cacheRead === 'number' && Number.isFinite(cacheRead) && cacheRead >= 0)) {
+      return `${name}: invalid cache_read for ${row.id}`;
+    }
+    const cacheWrite = row.pricing ? row.pricing.cache_write : row.cache_write;
+    if (cacheWrite !== null && cacheWrite !== undefined && !(typeof cacheWrite === 'number' && Number.isFinite(cacheWrite) && cacheWrite >= 0)) {
+      return `${name}: invalid cache_write for ${row.id}`;
+    }
+  }
+  if (previous && Array.isArray(previous.models) && previous.models.length >= minRows) {
+    const drop = (previous.models.length - snapshot.models.length) / previous.models.length;
+    if (drop > maxRowDrop) {
+      return `${name}: row count dropped ${Math.round(drop * 100)}% (${previous.models.length} -> ${snapshot.models.length})`;
+    }
+  }
+  return null;
+}
+
+function isSnapshotFresh(snapshot, ttlMs, nowMs = Date.now()) {
+  if (!snapshot?.fetched_at) return false;
+  const ts = Date.parse(snapshot.fetched_at);
+  return Number.isFinite(ts) && nowMs - ts >= 0 && nowMs - ts < ttlMs;
+}
+
+// ── Cerebras (public keyless JSON: https://api.cerebras.ai/public/v1/models) ──
+
+export function parseCerebras(data) {
+  if (!Array.isArray(data?.data)) throw new Error('Cerebras public catalog must contain a data array');
+  return data.data.flatMap((m) => {
+    if (!m || typeof m.id !== 'string' || !m.id.trim() || m.deprecated === true) return [];
+    const rawInput = perTokToPerM(m.pricing?.prompt);
+    const rawOutput = perTokToPerM(m.pricing?.completion);
+    const input = rawInput !== null ? Math.round(rawInput * 1e6) / 1e6 : null;
+    const output = rawOutput !== null ? Math.round(rawOutput * 1e6) / 1e6 : null;
+    if (!(input > 0) || !(output > 0)) return [];
+    const caps = m.capabilities && typeof m.capabilities === 'object' ? m.capabilities : {};
+    const paramFlags = m.supported_parameters && typeof m.supported_parameters === 'object' ? m.supported_parameters : {};
+    const params = Object.entries(paramFlags).filter(([, v]) => v === true).map(([k]) => k);
+    if (caps.tools || caps.function_calling) params.push('tools');
+    if (caps.tool_choice) params.push('tool_choice');
+    if (caps.structured_outputs) params.push('structured_outputs');
+    if (caps.response_format || caps.json_mode) params.push('response_format');
+    if (caps.reasoning) params.push('reasoning');
+    const uniqueParams = [...new Set(params)];
+    // Normalize `qwen-3.8-27b` -> `qwen/qwen3.8-27b` via hugging_face_id when it
+    // preserves the exact model family so dedup aligns with OpenRouter's Cerebras rows.
+    const hfId = typeof m.hugging_face_id === 'string' && m.hugging_face_id.includes('/') ? m.hugging_face_id : null;
+    const org = (hfId ? orgFromId(hfId) : null) || orgFromBareModelId(m.id);
+    const id = hfId ? hfId.toLowerCase() : m.id;
+    return [{
+      id,
+      name: m.name || m.id,
+      provider: 'cerebras',
+      org: org || undefined,
+      quantization: typeof m.quantization === 'string' && m.quantization.trim() ? m.quantization.trim() : null,
+      discount: 0,
+      context_length: m.limits?.max_context_length ?? m.context_length ?? null,
+      max_completion_tokens: m.limits?.max_completion_tokens ?? m.max_output_length ?? null,
+      supported_parameters: uniqueParams.length > 0 ? uniqueParams : null,
+      supports_tool_choice: typeof caps.tool_choice === 'boolean' ? caps.tool_choice : null,
+      pricing: {
+        input,
+        output,
+        cache_read: null,
+        cache_write: null,
+      },
+    }];
+  });
+}
+
+// ── Fireworks (official Markdown docs: https://docs.fireworks.ai/serverless/pricing.md) ──
+
+export const FIREWORKS_PRICING_URL = 'https://docs.fireworks.ai/serverless/pricing.md';
+export const FIREWORKS_SNAPSHOT_TTL_MS = 24 * 60 * 60 * 1000;
+const FIREWORKS_MIN_ROWS = 20;
+const FIREWORKS_MAX_ROW_DROP = 0.25;
+
+function parseFireworksTriple(cell) {
+  const s = String(cell || '').trim();
+  if (!s || /^[-—–]+$/.test(s)) return null;
+  const parts = s.split('/').map((p) => p.trim());
+  if (parts.length !== 3) return null;
+  const input = parseDollarRate(parts[0]);
+  const cacheRead = parseDollarRate(parts[1]);
+  const output = parseDollarRate(parts[2]);
+  if (!(input > 0) || !(output > 0)) return null;
+  return { input, cache_read: cacheRead, output };
+}
+
+// Fireworks doc slugs that spell the same checkpoint differently from OpenRouter.
+const FIREWORKS_SLUG_ALIASES = {
+  'nemotron-lightning-3.5-30b-a3b': 'nemotron-3.5-lightning',
+};
+
+function normalizeFireworksSlug(slug) {
+  // Fireworks slugs encode decimals with `p`: deepseek-v4p1-flash -> deepseek-v4.1-flash,
+  // kimi-k3p1-pro -> kimi-k3.1-pro, glm-5p3 -> glm-5.3, qwen3p8-max -> qwen3.8-max.
+  const norm = String(slug || '').trim().toLowerCase().replace(/(\d)p(\d)/g, '$1.$2');
+  return FIREWORKS_SLUG_ALIASES[norm] || norm;
+}
+
+function fireworksInlineVariant(label) {
+  const s = String(label || '');
+  if (/\bultra-?fast\b/i.test(s)) return 'ultrafast';
+  if (/\bfast\b/i.test(s)) return 'fast';
+  if (/\bflex\b/i.test(s)) return 'flex';
+  if (/\bspot\b/i.test(s)) return 'spot';
+  return null;
+}
+
+export function parseFireworksMarkdown(md) {
+  const section = parseMdSection(md, /^##\s+Text and vision models\b/i);
+  if (!section) throw new Error('Fireworks pricing markdown missing "Text and vision models" section');
+  const tableRows = parseMdPipeTable(section);
+  const out = [];
+  const seen = new Set();
+  const pushRow = (id, name, triple) => {
+    if (!triple || seen.has(id)) return;
+    seen.add(id);
+    const bareBase = stripDeliveryVariant(id);
+    const org = orgFromBareModelId(bareBase) || (/^ember-/i.test(bareBase) ? 'fireworks' : null);
+    out.push({
+      id,
+      name,
+      provider: 'fireworks',
+      org: org || undefined,
+      quantization: quantFromId(bareBase),
+      discount: 0,
+      context_length: null,
+      max_completion_tokens: null,
+      pricing: {
+        input: triple.input,
+        output: triple.output,
+        cache_read: triple.cache_read,
+        cache_write: null,
+      },
+    });
+  };
+
+  for (const row of tableRows) {
+    const modelCell = row.model || '';
+    const linkMatch = modelCell.match(/^\[([^\]]+)\]\(([^)]+)\)/);
+    if (!linkMatch) continue;
+    const label = linkMatch[1].trim();
+    const url = linkMatch[2].trim();
+    // Skip US-only regional premium rows.
+    if (/\(US(?:-only)?\)/i.test(label)) continue;
+    const slugMatch = url.match(/\/models\/fireworks\/([^/?#]+)/i);
+    if (!slugMatch) continue;
+    const baseSlug = normalizeFireworksSlug(slugMatch[1]);
+    const inlineTier = fireworksInlineVariant(label);
+    const std = parseFireworksTriple(row.standard);
+    const prio = parseFireworksTriple(row.priority);
+    const spot = parseFireworksTriple(row.spot);
+
+    if (inlineTier) {
+      if (std) pushRow(`${baseSlug}:${inlineTier}`, label, std);
+    } else {
+      if (std) pushRow(baseSlug, label, std);
+      if (prio) pushRow(`${baseSlug}:priority`, `${label} (Priority)`, prio);
+      if (spot) pushRow(`${baseSlug}:spot`, `${label} (Spot)`, spot);
+    }
+  }
+  return out;
+}
+
+export function validateFireworksSnapshot(snapshot, previous = null) {
+  return validateSnapshotCommon(snapshot, previous, {
+    name: 'Fireworks',
+    minRows: FIREWORKS_MIN_ROWS,
+    maxRowDrop: FIREWORKS_MAX_ROW_DROP,
+  });
+}
+
+export function fireworksSnapshotFresh(snapshot, nowMs = Date.now()) {
+  return isSnapshotFresh(snapshot, FIREWORKS_SNAPSHOT_TTL_MS, nowMs);
+}
+
+// ── Together AI (official Markdown docs: https://docs.together.ai/docs/serverless/models.md) ──
+
+export const TOGETHER_MODELS_URL = 'https://docs.together.ai/docs/serverless/models.md';
+export const TOGETHER_SNAPSHOT_TTL_MS = 24 * 60 * 60 * 1000;
+const TOGETHER_MIN_ROWS = 15;
+const TOGETHER_MAX_ROW_DROP = 0.25;
+
+// Together API strings that spell the same model differently from OpenRouter.
+const TOGETHER_ID_ALIASES = {
+  'meta-models/muse-spark-open-816b-a42b': 'meta/muse-spark-open',
+  'elorian-labs/glimpse-1.0': 'elorian/glimpse',
+  'nvidia/nvidia-nemotron-3.5-super-vl': 'nvidia/nemotron-3.5-super-vl',
+  'ricursive-ai/ripple-65b-preview': 'ricursiveai/ripple-65b-preview',
+};
+
+export function parseTogetherMarkdown(md) {
+  const chatSec = parseMdSection(md, /^##\s+Chat models\b/i);
+  if (!chatSec) throw new Error('Together models markdown missing "Chat models" section');
+  const visionSec = parseMdSection(md, /^##\s+Vision models\b/i);
+  const rawRows = [
+    ...parseMdPipeTable(chatSec),
+    ...(visionSec ? parseMdPipeTable(visionSec) : []),
+  ];
+  const out = [];
+  const seen = new Set();
+  for (const row of rawRows) {
+    const rawId = String(row['api model string'] || '').trim();
+    if (!rawId) continue;
+    const input = parseDollarRate(row['input pricing (per 1m tokens)']);
+    const output = parseDollarRate(row['output pricing (per 1m tokens)']);
+    if (!(input > 0) || !(output > 0)) continue;
+    const cacheRead = parseDollarRate(row['cached input pricing (per 1m tokens)']);
+    // Normalize Together's `-fast` / `-spot` delivery suffixes into canonical `:fast` / `:spot`,
+    // and align known spelling variants with OpenRouter so dedup produces zero duplicates.
+    const aliased = TOGETHER_ID_ALIASES[rawId.toLowerCase()] || rawId;
+    const id = aliased
+      .replace(/-fast$/i, ':fast')
+      .replace(/-spot$/i, ':spot');
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const quantRaw = String(row.quantization || '').trim();
+    const quantization = quantRaw && !/^[-—–]+$/.test(quantRaw) ? quantRaw.toLowerCase() : quantFromId(stripDeliveryVariant(id));
+    const params = [];
+    if (/^yes$/i.test(String(row['function calling'] || '').trim())) params.push('tools');
+    if (/^yes$/i.test(String(row['structured outputs'] || '').trim())) params.push('structured_outputs');
+    const org = orgFromId(id) || orgFromBareModelId(stripDeliveryVariant(id));
+    out.push({
+      id,
+      name: String(row['model name'] || rawId).trim(),
+      provider: 'together',
+      org: org || undefined,
+      quantization: quantization || null,
+      discount: 0,
+      context_length: parseIntTokens(row['context length']),
+      max_completion_tokens: null,
+      supported_parameters: params.length > 0 ? params : null,
+      pricing: {
+        input,
+        output,
+        cache_read: cacheRead,
+        cache_write: null,
+      },
+    });
+  }
+  return out;
+}
+
+export function validateTogetherSnapshot(snapshot, previous = null) {
+  return validateSnapshotCommon(snapshot, previous, {
+    name: 'Together',
+    minRows: TOGETHER_MIN_ROWS,
+    maxRowDrop: TOGETHER_MAX_ROW_DROP,
+  });
+}
+
+export function togetherSnapshotFresh(snapshot, nowMs = Date.now()) {
+  return isSnapshotFresh(snapshot, TOGETHER_SNAPSHOT_TTL_MS, nowMs);
+}
+
+// ── Hyperbolic (official Markdown docs: https://www.hyperbolic.ai/docs/inference/overview.md) ──
+
+export const HYPERBOLIC_OVERVIEW_URL = 'https://www.hyperbolic.ai/docs/inference/overview.md';
+export const HYPERBOLIC_SNAPSHOT_TTL_MS = 24 * 60 * 60 * 1000;
+const HYPERBOLIC_MIN_ROWS = 5;
+const HYPERBOLIC_MAX_ROW_DROP = 0.30;
+
+export function parseHyperbolicMarkdown(md) {
+  const availSec = parseMdSection(md, /^##\s+Available models\b/i);
+  if (!availSec) throw new Error('Hyperbolic overview markdown missing "Available models" section');
+  const priceRows = parseMdPipeTable(availSec);
+  const limitsSec = parseMdSection(md, /^###\s+Context and output limits\b/i);
+  const limitsMap = new Map();
+  if (limitsSec) {
+    for (const r of parseMdPipeTable(limitsSec)) {
+      const mid = String(r['model id'] || '').replace(/`/g, '').trim();
+      if (!mid) continue;
+      limitsMap.set(mid, {
+        context_length: parseIntTokens(r['context window']),
+        max_completion_tokens: parseIntTokens(r['max output']),
+      });
+    }
+  }
+  const out = [];
+  const seen = new Set();
+  for (const row of priceRows) {
+    const id = String(row['model id'] || '').replace(/`/g, '').trim();
+    if (!id || seen.has(id)) continue;
+    const input = parseDollarRate(row.input);
+    const output = parseDollarRate(row.output);
+    if (!(input > 0) || !(output > 0)) continue;
+    seen.add(id);
+    const lim = limitsMap.get(id) || {};
+    const org = orgFromBareModelId(id);
+    out.push({
+      id,
+      name: id,
+      provider: 'hyperbolic',
+      org: org || undefined,
+      quantization: quantFromId(id),
+      discount: 0,
+      context_length: lim.context_length ?? null,
+      max_completion_tokens: lim.max_completion_tokens ?? null,
+      pricing: {
+        input,
+        output,
+        cache_read: parseDollarRate(row['cached input']),
+        cache_write: null,
+      },
+    });
+  }
+  return out;
+}
+
+export function validateHyperbolicSnapshot(snapshot, previous = null) {
+  return validateSnapshotCommon(snapshot, previous, {
+    name: 'Hyperbolic',
+    minRows: HYPERBOLIC_MIN_ROWS,
+    maxRowDrop: HYPERBOLIC_MAX_ROW_DROP,
+  });
+}
+
+export function hyperbolicSnapshotFresh(snapshot, nowMs = Date.now()) {
+  return isSnapshotFresh(snapshot, HYPERBOLIC_SNAPSHOT_TTL_MS, nowMs);
+}
+
+// ── Bloodrunner human/PR-owned snapshots (data/bloodrunner/*.json, e.g. Baseten) ──
+
+export function validateBloodrunnerSnapshot(snapshot) {
+  if (!snapshot || typeof snapshot !== 'object') return 'Bloodrunner snapshot is not an object';
+  if (typeof snapshot.provider !== 'string' || !snapshot.provider.trim()) {
+    return 'Bloodrunner snapshot missing provider';
+  }
+  if (typeof snapshot.source_url !== 'string' || !/^https?:\/\//.test(snapshot.source_url)) {
+    return `Bloodrunner (${snapshot.provider}): missing valid source_url`;
+  }
+  return validateSnapshotCommon(snapshot, null, {
+    name: `Bloodrunner (${snapshot.provider})`,
+    minRows: 1,
+    maxRowDrop: 1,
+  });
+}
+
+export function parseBloodrunnerSnapshot(snapshot) {
+  const err = validateBloodrunnerSnapshot(snapshot);
+  if (err) throw new Error(err);
+  const provider = normalizeProvider(snapshot.provider);
+  return snapshot.models.map((m) => {
+    const bare = stripDeliveryVariant(m.id);
+    const org = m.org || orgFromId(m.id) || orgFromBareModelId(bare);
+    return {
+      id: m.id,
+      name: m.name || m.id,
+      provider,
+      org: org || undefined,
+      quantization: m.quantization ?? quantFromId(bare),
+      discount: 0,
+      context_length: m.context_length ?? null,
+      max_completion_tokens: m.max_completion_tokens ?? null,
+      pricing: {
+        input: m.input,
+        output: m.output,
+        cache_read: m.cache_read ?? null,
+        cache_write: m.cache_write ?? null,
+      },
+    };
+  });
 }

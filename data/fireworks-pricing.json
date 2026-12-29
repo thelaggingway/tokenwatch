@@ -1,0 +1,1112 @@
+{
+  "provider": "fireworks",
+  "source_url": "https://docs.fireworks.ai/serverless/pricing.md",
+  "fetched_at": "2026-12-29T03:28:19.621Z",
+  "models": [
+    {
+      "id": "ember-1",
+      "name": "Ember-1",
+      "provider": "fireworks",
+      "org": "fireworks",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 3,
+        "output": 15,
+        "cache_read": 0.3,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "ember-1:priority",
+      "name": "Ember-1 (Priority)",
+      "provider": "fireworks",
+      "org": "fireworks",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 3.75,
+        "output": 18.75,
+        "cache_read": 0.375,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "ember-1:spot",
+      "name": "Ember-1 (Spot)",
+      "provider": "fireworks",
+      "org": "fireworks",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 1.5,
+        "output": 7.5,
+        "cache_read": 0.15,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "muse-spark-open",
+      "name": "Muse Spark Open",
+      "provider": "fireworks",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 1.25,
+        "output": 4.25,
+        "cache_read": 0.15,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "muse-spark-open:priority",
+      "name": "Muse Spark Open (Priority)",
+      "provider": "fireworks",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 1.875,
+        "output": 6.375,
+        "cache_read": 0.225,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "muse-spark-open:spot",
+      "name": "Muse Spark Open (Spot)",
+      "provider": "fireworks",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.625,
+        "output": 2.125,
+        "cache_read": 0.075,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "inkling-2-small",
+      "name": "Inkling 2 Small",
+      "provider": "fireworks",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.3,
+        "output": 1,
+        "cache_read": 0.03,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "inkling-2-small:priority",
+      "name": "Inkling 2 Small (Priority)",
+      "provider": "fireworks",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.375,
+        "output": 1.25,
+        "cache_read": 0.0375,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "ultramarine-1.5-flash",
+      "name": "Ultramarine 1.5 Flash",
+      "provider": "fireworks",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.3,
+        "output": 1,
+        "cache_read": 0.03,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "ultramarine-1.5-flash:priority",
+      "name": "Ultramarine 1.5 Flash (Priority)",
+      "provider": "fireworks",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.375,
+        "output": 1.25,
+        "cache_read": 0.0375,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "inkling-2-mini",
+      "name": "Inkling 2 Mini",
+      "provider": "fireworks",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.15,
+        "output": 0.5,
+        "cache_read": 0.015,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "inkling-2-mini:priority",
+      "name": "Inkling 2 Mini (Priority)",
+      "provider": "fireworks",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.1875,
+        "output": 0.625,
+        "cache_read": 0.01875,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "inkling-2-mini:spot",
+      "name": "Inkling 2 Mini (Spot)",
+      "provider": "fireworks",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.075,
+        "output": 0.25,
+        "cache_read": 0.0075,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "provider": "fireworks",
+      "org": "moonshot",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 2,
+        "output": 10,
+        "cache_read": 0.2,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "kimi-k3.1-pro:priority",
+      "name": "Kimi K3.1 Pro (Priority)",
+      "provider": "fireworks",
+      "org": "moonshot",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 3,
+        "output": 15,
+        "cache_read": 0.3,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "kimi-k3.1-pro:spot",
+      "name": "Kimi K3.1 Pro (Spot)",
+      "provider": "fireworks",
+      "org": "moonshot",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 1,
+        "output": 5,
+        "cache_read": 0.1,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "kimi-k3.1-pro:ultrafast",
+      "name": "Kimi K3.1 Pro Ultra-fast (Preview)",
+      "provider": "fireworks",
+      "org": "moonshot",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 5,
+        "output": 25,
+        "cache_read": 0.5,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "kimi-k3",
+      "name": "Kimi K3",
+      "provider": "fireworks",
+      "org": "moonshot",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 3,
+        "output": 15,
+        "cache_read": 0.3,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "kimi-k3:priority",
+      "name": "Kimi K3 (Priority)",
+      "provider": "fireworks",
+      "org": "moonshot",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 3.75,
+        "output": 18.75,
+        "cache_read": 0.375,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "kimi-k3:spot",
+      "name": "Kimi K3 (Spot)",
+      "provider": "fireworks",
+      "org": "moonshot",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 1.5,
+        "output": 7.5,
+        "cache_read": 0.15,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "kimi-k3:fast",
+      "name": "Kimi K3 Fast",
+      "provider": "fireworks",
+      "org": "moonshot",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 4.5,
+        "output": 22.5,
+        "cache_read": 0.45,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "deepseek-v4.1-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "provider": "fireworks",
+      "org": "deepseek",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.3,
+        "output": 1.2,
+        "cache_read": 0.006,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "deepseek-v4.1-flash:priority",
+      "name": "DeepSeek V4.1 Flash (Priority)",
+      "provider": "fireworks",
+      "org": "deepseek",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.375,
+        "output": 1.5,
+        "cache_read": 0.0075,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "deepseek-v4.1-flash:spot",
+      "name": "DeepSeek V4.1 Flash (Spot)",
+      "provider": "fireworks",
+      "org": "deepseek",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.15,
+        "output": 0.6,
+        "cache_read": 0.003,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "deepseek-v4.1-flash-1017",
+      "name": "DeepSeek V4.1 Flash 1017",
+      "provider": "fireworks",
+      "org": "deepseek",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.3,
+        "output": 1.2,
+        "cache_read": 0.006,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "deepseek-v4.1-flash-1017:priority",
+      "name": "DeepSeek V4.1 Flash 1017 (Priority)",
+      "provider": "fireworks",
+      "org": "deepseek",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.375,
+        "output": 1.5,
+        "cache_read": 0.0075,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "deepseek-v4.1-flash-1017:spot",
+      "name": "DeepSeek V4.1 Flash 1017 (Spot)",
+      "provider": "fireworks",
+      "org": "deepseek",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.15,
+        "output": 0.6,
+        "cache_read": 0.003,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "deepseek-v4.1-flash-1017:flex",
+      "name": "DeepSeek V4.1 Flash 1017 Flex",
+      "provider": "fireworks",
+      "org": "deepseek",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.15,
+        "output": 0.6,
+        "cache_read": 0.003,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "deepseek-v4.1-flash-1017:ultrafast",
+      "name": "DeepSeek V4.1 Flash 1017 Ultra-fast",
+      "provider": "fireworks",
+      "org": "deepseek",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 1.2,
+        "output": 4.8,
+        "cache_read": 0.024,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "deepseek-v4.1-flash-1214",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "provider": "fireworks",
+      "org": "deepseek",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.15,
+        "output": 0.6,
+        "cache_read": 0.003,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "deepseek-v4.1-flash-1214:priority",
+      "name": "DeepSeek V4.1 Flash 1214 (Priority)",
+      "provider": "fireworks",
+      "org": "deepseek",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.1875,
+        "output": 0.75,
+        "cache_read": 0.00375,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "deepseek-v4.1-flash-1214:spot",
+      "name": "DeepSeek V4.1 Flash 1214 (Spot)",
+      "provider": "fireworks",
+      "org": "deepseek",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.075,
+        "output": 0.3,
+        "cache_read": 0.0015,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "deepseek-v4.1-flash-1214:flex",
+      "name": "DeepSeek V4.1 Flash 1214 Flex",
+      "provider": "fireworks",
+      "org": "deepseek",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.075,
+        "output": 0.6,
+        "cache_read": 0,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "deepseek-v4.1-flash-1214:ultrafast",
+      "name": "DeepSeek V4.1 Flash 1214 Ultra-fast (Preview)",
+      "provider": "fireworks",
+      "org": "deepseek",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.375,
+        "output": 1.5,
+        "cache_read": 0.0075,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "glm-5.3-flash",
+      "name": "GLM 5.3 Flash",
+      "provider": "fireworks",
+      "org": "z-ai",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.15,
+        "output": 0.5,
+        "cache_read": 0.03,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "glm-5.3-flash:priority",
+      "name": "GLM 5.3 Flash (Priority)",
+      "provider": "fireworks",
+      "org": "z-ai",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.1875,
+        "output": 0.625,
+        "cache_read": 0.0375,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "glm-5.3-flash:spot",
+      "name": "GLM 5.3 Flash (Spot)",
+      "provider": "fireworks",
+      "org": "z-ai",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.075,
+        "output": 0.25,
+        "cache_read": 0.015,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "glm-5.3-flash:flex",
+      "name": "GLM 5.3 Flash Flex",
+      "provider": "fireworks",
+      "org": "z-ai",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.075,
+        "output": 0.25,
+        "cache_read": 0.015,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "glm-5.3-flash:ultrafast",
+      "name": "GLM 5.3 Flash Ultra-fast (Preview)",
+      "provider": "fireworks",
+      "org": "z-ai",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.375,
+        "output": 1.25,
+        "cache_read": 0.075,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "ultramarine-1-flash",
+      "name": "Ultramarine 1 Flash",
+      "provider": "fireworks",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.15,
+        "output": 0.5,
+        "cache_read": 0.03,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "ultramarine-1-flash:priority",
+      "name": "Ultramarine 1 Flash (Priority)",
+      "provider": "fireworks",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.1875,
+        "output": 0.625,
+        "cache_read": 0.0375,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "glm-5.4",
+      "name": "GLM 5.4",
+      "provider": "fireworks",
+      "org": "z-ai",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 1.4,
+        "output": 4.4,
+        "cache_read": 0.26,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "glm-5.4:priority",
+      "name": "GLM 5.4 (Priority)",
+      "provider": "fireworks",
+      "org": "z-ai",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 1.75,
+        "output": 5.5,
+        "cache_read": 0.325,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "glm-5.4:spot",
+      "name": "GLM 5.4 (Spot)",
+      "provider": "fireworks",
+      "org": "z-ai",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.7,
+        "output": 2.2,
+        "cache_read": 0.13,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "glm-5.3",
+      "name": "GLM 5.3",
+      "provider": "fireworks",
+      "org": "z-ai",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 1.4,
+        "output": 4.4,
+        "cache_read": 0.26,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "glm-5.3:priority",
+      "name": "GLM 5.3 (Priority)",
+      "provider": "fireworks",
+      "org": "z-ai",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 1.75,
+        "output": 5.5,
+        "cache_read": 0.325,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "glm-5.3:spot",
+      "name": "GLM 5.3 (Spot)",
+      "provider": "fireworks",
+      "org": "z-ai",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.7,
+        "output": 2.2,
+        "cache_read": 0.13,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "glm-5.3:flex",
+      "name": "GLM 5.3 Flex",
+      "provider": "fireworks",
+      "org": "z-ai",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.7,
+        "output": 2.2,
+        "cache_read": 0.13,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "glm-5.3:fast",
+      "name": "GLM 5.3 Fast",
+      "provider": "fireworks",
+      "org": "z-ai",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 2.1,
+        "output": 6.6,
+        "cache_read": 0.39,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "hy4-flash",
+      "name": "HY4 Flash",
+      "provider": "fireworks",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.07,
+        "output": 0.281,
+        "cache_read": 0.003,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "hy4-flash:priority",
+      "name": "HY4 Flash (Priority)",
+      "provider": "fireworks",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.0875,
+        "output": 0.35125,
+        "cache_read": 0.00375,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "hy4-flash:spot",
+      "name": "HY4 Flash (Spot)",
+      "provider": "fireworks",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.035,
+        "output": 0.1405,
+        "cache_read": 0.0015,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "qwen4-max",
+      "name": "Qwen 4 Max",
+      "provider": "fireworks",
+      "org": "qwen",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 1.5,
+        "output": 4.5,
+        "cache_read": 0.075,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "qwen4-max:priority",
+      "name": "Qwen 4 Max (Priority)",
+      "provider": "fireworks",
+      "org": "qwen",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 1.875,
+        "output": 5.625,
+        "cache_read": 0.09375,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "qwen4-max:spot",
+      "name": "Qwen 4 Max (Spot)",
+      "provider": "fireworks",
+      "org": "qwen",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.75,
+        "output": 2.25,
+        "cache_read": 0.0375,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "qwen3.8-max",
+      "name": "Qwen 3.8 Max",
+      "provider": "fireworks",
+      "org": "qwen",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 2,
+        "output": 6,
+        "cache_read": 0.25,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "qwen3.8-max:priority",
+      "name": "Qwen 3.8 Max (Priority)",
+      "provider": "fireworks",
+      "org": "qwen",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 3,
+        "output": 9,
+        "cache_read": 0.375,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "minimax-m4",
+      "name": "MiniMax M4",
+      "provider": "fireworks",
+      "org": "minimax",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.8,
+        "output": 3.1,
+        "cache_read": 0.05,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "minimax-m4:priority",
+      "name": "MiniMax M4 (Priority)",
+      "provider": "fireworks",
+      "org": "minimax",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 1.2,
+        "output": 4.65,
+        "cache_read": 0.075,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "minimax-m3",
+      "name": "MiniMax M3",
+      "provider": "fireworks",
+      "org": "minimax",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.3,
+        "output": 1.2,
+        "cache_read": 0.06,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "minimax-m3:priority",
+      "name": "MiniMax M3 (Priority)",
+      "provider": "fireworks",
+      "org": "minimax",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.45,
+        "output": 1.8,
+        "cache_read": 0.09,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "minimax-m3.1-flash",
+      "name": "MiniMax M3.1 Flash",
+      "provider": "fireworks",
+      "org": "minimax",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.15,
+        "output": 0.6,
+        "cache_read": 0.015,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "minimax-m3.1-flash:priority",
+      "name": "MiniMax M3.1 Flash (Priority)",
+      "provider": "fireworks",
+      "org": "minimax",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.225,
+        "output": 0.9,
+        "cache_read": 0.0225,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "minimax-m3.1-flash:spot",
+      "name": "MiniMax M3.1 Flash (Spot)",
+      "provider": "fireworks",
+      "org": "minimax",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.075,
+        "output": 0.3,
+        "cache_read": 0.0075,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "nemotron-3.5-lightning",
+      "name": "NVIDIA Nemotron 3.5 Lightning 30B A3B",
+      "provider": "fireworks",
+      "org": "nvidia",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.05,
+        "output": 0.2,
+        "cache_read": 0.01,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "nemotron-3.5-lightning:priority",
+      "name": "NVIDIA Nemotron 3.5 Lightning 30B A3B (Priority)",
+      "provider": "fireworks",
+      "org": "nvidia",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.0625,
+        "output": 0.25,
+        "cache_read": 0.0125,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "nemotron-3.5-lightning:spot",
+      "name": "NVIDIA Nemotron 3.5 Lightning 30B A3B (Spot)",
+      "provider": "fireworks",
+      "org": "nvidia",
+      "quantization": null,
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.025,
+        "output": 0.1,
+        "cache_read": 0.005,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "nemotron-3-ultra-nvfp4",
+      "name": "NVIDIA Nemotron 3 Ultra (Preview)",
+      "provider": "fireworks",
+      "org": "nvidia",
+      "quantization": "nvfp4",
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.6,
+        "output": 2.4,
+        "cache_read": 0.12,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "nemotron-3-ultra-nvfp4:priority",
+      "name": "NVIDIA Nemotron 3 Ultra (Preview) (Priority)",
+      "provider": "fireworks",
+      "org": "nvidia",
+      "quantization": "nvfp4",
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.75,
+        "output": 3,
+        "cache_read": 0.15,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "nemotron-3-ultra-nvfp4:spot",
+      "name": "NVIDIA Nemotron 3 Ultra (Preview) (Spot)",
+      "provider": "fireworks",
+      "org": "nvidia",
+      "quantization": "nvfp4",
+      "discount": 0,
+      "context_length": null,
+      "max_completion_tokens": null,
+      "pricing": {
+        "input": 0.3,
+        "output": 1.2,
+        "cache_read": 0.06,
+        "cache_write": null
+      }
+    }
+  ]
+}

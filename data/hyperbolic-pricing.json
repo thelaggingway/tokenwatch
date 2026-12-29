@@ -1,0 +1,164 @@
+{
+  "provider": "hyperbolic",
+  "source_url": "https://www.hyperbolic.ai/docs/inference/overview.md",
+  "fetched_at": "2026-12-29T03:28:19.991Z",
+  "models": [
+    {
+      "id": "glm-5.3-flash",
+      "name": "glm-5.3-flash",
+      "provider": "hyperbolic",
+      "org": "z-ai",
+      "quantization": null,
+      "discount": 0,
+      "context_length": 1048576,
+      "max_completion_tokens": 131072,
+      "pricing": {
+        "input": 0.15,
+        "output": 0.5,
+        "cache_read": 0.03,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "glm-5.3",
+      "name": "glm-5.3",
+      "provider": "hyperbolic",
+      "org": "z-ai",
+      "quantization": null,
+      "discount": 0,
+      "context_length": 1048576,
+      "max_completion_tokens": 943718,
+      "pricing": {
+        "input": 1.4,
+        "output": 4.4,
+        "cache_read": 0.26,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "kimi-k3",
+      "name": "kimi-k3",
+      "provider": "hyperbolic",
+      "org": "moonshot",
+      "quantization": null,
+      "discount": 0,
+      "context_length": 1048576,
+      "max_completion_tokens": 943718,
+      "pricing": {
+        "input": 3,
+        "output": 15,
+        "cache_read": 0.3,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "minimax-m3",
+      "name": "minimax-m3",
+      "provider": "hyperbolic",
+      "org": "minimax",
+      "quantization": null,
+      "discount": 0,
+      "context_length": 524288,
+      "max_completion_tokens": 512000,
+      "pricing": {
+        "input": 0.3,
+        "output": 1.2,
+        "cache_read": 0.06,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "deepseek-v4.1-flash",
+      "name": "deepseek-v4.1-flash",
+      "provider": "hyperbolic",
+      "org": "deepseek",
+      "quantization": null,
+      "discount": 0,
+      "context_length": 1048576,
+      "max_completion_tokens": 943718,
+      "pricing": {
+        "input": 0.3,
+        "output": 1.2,
+        "cache_read": 0.006,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "deepseek-v4-flash-0731",
+      "name": "deepseek-v4-flash-0731",
+      "provider": "hyperbolic",
+      "org": "deepseek",
+      "quantization": null,
+      "discount": 0,
+      "context_length": 1048576,
+      "max_completion_tokens": 131072,
+      "pricing": {
+        "input": 0.06,
+        "output": 0.18,
+        "cache_read": 0.015,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "nemotron-3-ultra-550b-a55b",
+      "name": "nemotron-3-ultra-550b-a55b",
+      "provider": "hyperbolic",
+      "org": "nvidia",
+      "quantization": null,
+      "discount": 0,
+      "context_length": 202800,
+      "max_completion_tokens": 182520,
+      "pricing": {
+        "input": 0.5,
+        "output": 2.2,
+        "cache_read": 0.1,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "step-5-preview",
+      "name": "step-5-preview",
+      "provider": "hyperbolic",
+      "quantization": null,
+      "discount": 0,
+      "context_length": 1000000,
+      "max_completion_tokens": 64000,
+      "pricing": {
+        "input": 1,
+        "output": 2.7,
+        "cache_read": 0.1,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "mimo-v2.6-flash",
+      "name": "mimo-v2.6-flash",
+      "provider": "hyperbolic",
+      "quantization": null,
+      "discount": 0,
+      "context_length": 1048576,
+      "max_completion_tokens": 131072,
+      "pricing": {
+        "input": 0.14,
+        "output": 0.28,
+        "cache_read": 0.0028,
+        "cache_write": null
+      }
+    },
+    {
+      "id": "hy4-preview",
+      "name": "hy4-preview",
+      "provider": "hyperbolic",
+      "quantization": null,
+      "discount": 0,
+      "context_length": 1048576,
+      "max_completion_tokens": 64000,
+      "pricing": {
+        "input": 0.834,
+        "output": 2.501,
+        "cache_read": 0.042,
+        "cache_write": null
+      }
+    }
+  ]
+}
