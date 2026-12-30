@@ -103,8 +103,8 @@ test('parseOpenCodeGoDocs: MiMo V2.5 Pro + DeepSeek V4 Pro use current docs pric
 test('fetch-pricing OpenCode fallback keeps published cache_write rates', async () => {
   const src = await readFile(new URL('../scripts/fetch-pricing.mjs', import.meta.url), 'utf8');
   assert.match(src, /cache_write: m\.cache_write \?\? null/);
-  assert.match(src, /id: 'minimax-m2\.7'[\s\S]*?cache_write: 0\.375/);
-  assert.match(src, /id: 'qwen3\.7-max'[\s\S]*?cache_write: 3\.125/);
+  assert.match(src, /id: 'kimi-k3'[\s\S]*?cache_write: 3\.00/);
+  assert.match(src, /id: 'qwen3\.8-max'[\s\S]*?cache_write: 2\.50/);
 });
 
 test('parseOpenCodeGoDocs returns [] when no pricing table exists', () => {
