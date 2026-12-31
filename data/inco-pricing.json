@@ -1,6 +1,6 @@
 {
   "source_url": "https://api.inco.ai/v1/models",
-  "fetched_at": "2026-12-29T21:57:55.740Z",
+  "fetched_at": "2026-12-31T00:43:35.078Z",
   "models": [
     {
       "id": "kimi-k3.1-pro:fast",
@@ -10,9 +10,9 @@
         "text",
         "image"
       ],
-      "input": 2,
-      "output": 10,
-      "cache_read": 0.1
+      "input": 4,
+      "output": 20,
+      "cache_read": 0.2
     },
     {
       "id": "kimi-k3.1-pro",
