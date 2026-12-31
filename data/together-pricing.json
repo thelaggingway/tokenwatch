@@ -1,7 +1,7 @@
 {
   "provider": "together",
   "source_url": "https://docs.together.ai/docs/serverless/models.md",
-  "fetched_at": "2026-12-30T11:25:34.696Z",
+  "fetched_at": "2026-12-31T17:36:10.731Z",
   "models": [
     {
       "id": "deepseek-ai/DeepSeek-V4.1-Flash",
@@ -134,9 +134,9 @@
       "max_completion_tokens": null,
       "supported_parameters": null,
       "pricing": {
-        "input": 0.06,
-        "output": 0.24,
-        "cache_read": null,
+        "input": 0.075,
+        "output": 0.3,
+        "cache_read": 0.0015,
         "cache_write": null
       }
     },
