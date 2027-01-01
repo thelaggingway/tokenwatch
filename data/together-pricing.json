@@ -1,7 +1,7 @@
 {
   "provider": "together",
   "source_url": "https://docs.together.ai/docs/serverless/models.md",
-  "fetched_at": "2026-12-31T17:36:10.731Z",
+  "fetched_at": "2027-01-01T21:53:04.776Z",
   "models": [
     {
       "id": "deepseek-ai/DeepSeek-V4.1-Flash",
