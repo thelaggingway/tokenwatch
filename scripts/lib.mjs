@@ -862,7 +862,7 @@ export function parseRefuselessPricingHtml(html) {
   const seen = new Set();
   const trs = html.match(/<tr\b[^>]*class="[^"]*\bpt-row\b[^"]*"[\s\S]*?<\/tr>/gi) || [];
   for (const tr of trs) {
-    const id = tr.match(/class="[^"]*\bpt-id\b[^"]*"[^>]*>\s*<span>([^<]+)<\/span>/i)?.[1]?.trim();
+    const id = tr.match(/class="[^"]*\bpt-id\b[^"]*"[^>]*>\s*<span\b[^>]*>([^<]+)<\/span>/i)?.[1]?.trim();
     if (!id || seen.has(id)) continue;
     const cell = (label) => {
       const m = tr.match(new RegExp(`<td\\b[^>]*data-label="${label}"[^>]*>([\\s\\S]*?)<\\/td>`, 'i'));

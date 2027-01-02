@@ -1086,20 +1086,21 @@ const CSV_PROVIDER_NAMES = {
 
 
 const XIAOMIMIMO_CONTEXT_LENGTHS = {
-  'mimo-v2.5': 1000000,
-  'mimo-v2.5-pro': 1000000,
-  'mimo-v2.5-pro-ultraspeed': 1000000,
+  'mimo-v2.6-pro': 1000000,
+  'mimo-v2.6-flash': 1000000,
+  'mimo-v2.6-pro-ultraspeed': 1000000,
 };
 
 // Makora context lengths (verified against live /v1/models 2026-07-29 — endpoint confirmed
-// working with auth; no pricing fields returned, so prices stay CSV-sourced)
+// working with auth; no pricing fields returned, so prices stay CSV-sourced; kimi-k3 context
+// now published on the live homepage card as 256k)
 const MAKORA_CONTEXT_LENGTHS = {
-  'deepseek-v4-flash': 1000000,
+  'deepseek-v4-flash-0731': 1000000,
   'deepseek-v4-pro': 1000000,
   'gemma-4-26b-a4b': 262144,
   'glm-5.2-fp8': 980000,
   'glm-5.2-nvfp4': 980000,
-  // kimi-k3: unknown — not in /v1/models yet, no ctx published; leave null until live
+  'kimi-k3': 262144,
 };
 
 function parseCsvProviders(csvText) {
@@ -1156,22 +1157,44 @@ function parseCsvProviders(csvText) {
 
 // Context lengths manually maintained — update when OpenCode Go adds/changes models
 const OPENCODE_GO_MODELS = [
-  { id: 'glm-5.2', name: 'GLM-5.2', input: 1.40, output: 4.40, cache_read: 0.26, cache_write: null, context_length: 1048576 },
-  { id: 'glm-5.1', name: 'GLM-5.1', input: 1.40, output: 4.40, cache_read: 0.26, cache_write: null, context_length: 202000 },
-  { id: 'kimi-k2.7-code', name: 'Kimi K2.7 Code', input: 0.95, output: 4.00, cache_read: 0.19, cache_write: null, context_length: 262000 },
-  { id: 'kimi-k2.6', name: 'Kimi K2.6', input: 0.95, output: 4.00, cache_read: 0.16, cache_write: null, context_length: 262000 },
-  { id: 'mimo-v2.5', name: 'MiMo V2.5', input: 0.14, output: 0.28, cache_read: 0.0028, cache_write: null, context_length: 1000000 },
-  { id: 'mimo-v2.5-pro', name: 'MiMo V2.5 Pro', input: 1.74, output: 3.48, cache_read: 0.0145, cache_write: null, context_length: 1000000 },
-  { id: 'minimax-m3', name: 'MiniMax M3', input: 0.30, output: 1.20, cache_read: 0.06, cache_write: null, context_length: null },
-  { id: 'minimax-m2.7', name: 'MiniMax M2.7', input: 0.30, output: 1.20, cache_read: 0.06, cache_write: 0.375, context_length: 204000 },
-  { id: 'minimax-m2.5', name: 'MiniMax M2.5', input: 0.30, output: 1.20, cache_read: 0.06, cache_write: 0.375, context_length: null },
-  { id: 'qwen3.7-max', name: 'Qwen3.7 Max', input: 2.50, output: 7.50, cache_read: 0.50, cache_write: 3.125, context_length: 1000000 },
+  { id: 'kimi-k3', name: 'Kimi K3', input: 3.00, output: 15.00, cache_read: 0.30, cache_write: 3.00, context_length: null },
+  { id: 'glm-5.3-fast', name: 'GLM-5.3 Fast', input: 2.80, output: 8.80, cache_read: 0.52, cache_write: null, context_length: null },
+  { id: 'kimi-k3.1-pro-fast', name: 'Kimi K3.1 Pro Fast', input: 4.00, output: 20.00, cache_read: 0.40, cache_write: 4.00, context_length: null },
+  { id: 'gemini-4-argon', name: 'Gemini 4 Argon', input: 4.00, output: 20.00, cache_read: 0.20, cache_write: null, context_length: null },
+  { id: 'qwen3.8-max', name: 'Qwen3.8 Max', input: 2.00, output: 6.00, cache_read: 0.25, cache_write: 2.50, context_length: null },
+  { id: 'grok-4.7', name: 'Grok 4.7', input: 2.00, output: 6.00, cache_read: 0.50, cache_write: null, context_length: null },
+  { id: 'grok-4.7-long', name: 'Grok 4.7 (>200K)', input: 4.00, output: 12.00, cache_read: 1.00, cache_write: null, context_length: null },
+  { id: 'glm-5.4', name: 'GLM-5.4', input: 1.40, output: 4.40, cache_read: 0.26, cache_write: null, context_length: null },
+  { id: 'step-5', name: 'Step 5', input: 1.00, output: 2.70, cache_read: 0.10, cache_write: null, context_length: null },
+  { id: 'qwen4-max', name: 'Qwen4 Max', input: 1.50, output: 4.50, cache_read: 0.075, cache_write: 1.875, context_length: null },
+  { id: 'kimi-k3.1-pro', name: 'Kimi K3.1 Pro', input: 2.00, output: 10.00, cache_read: 0.20, cache_write: 2.00, context_length: null },
+  { id: 'minimax-m4', name: 'MiniMax M4', input: 0.80, output: 3.10, cache_read: 0.05, cache_write: null, context_length: null },
+  { id: 'deepseek-v4-pro', name: 'DeepSeek V4 Pro', input: 0.66, output: 1.98, cache_read: 0.022, cache_write: null, context_length: 1000000 },
+  { id: 'gpt-5.6-luna', name: 'GPT-5.6 Luna', input: 0.20, output: 1.20, cache_read: 0.02, cache_write: 0.25, context_length: null },
+  { id: 'gpt-5.6-luna-long', name: 'GPT-5.6 Luna (>272K)', input: 0.40, output: 1.80, cache_read: 0.04, cache_write: 0.50, context_length: null },
+  { id: 'glm-5.3', name: 'GLM-5.3', input: 1.40, output: 4.40, cache_read: 0.26, cache_write: null, context_length: null },
+  { id: 'kimi-k3.2-flash', name: 'Kimi K3.2 Flash', input: 0.30, output: 1.20, cache_read: 0.006, cache_write: 0.30, context_length: null },
+  { id: 'hy4', name: 'Hy4', input: 0.834, output: 2.501, cache_read: 0.042, cache_write: null, context_length: null },
+  { id: 'minimax-m3', name: 'MiniMax-M3', input: 0.30, output: 1.20, cache_read: 0.06, cache_write: null, context_length: null },
+  { id: 'minimax-m3-long', name: 'MiniMax-M3 (>512K)', input: 0.60, output: 2.40, cache_read: 0.12, cache_write: null, context_length: null },
+  { id: 'mimo-v2.6-pro', name: 'MiMo-V2.6-Pro', input: 0.435, output: 0.87, cache_read: 0.0036, cache_write: null, context_length: null },
+  { id: 'claude-haiku-5.5', name: 'Claude Haiku 5.5', input: 0.10, output: 0.50, cache_read: 0.01, cache_write: 0.125, context_length: null },
+  { id: 'claude-haiku-5.5-long', name: 'Claude Haiku 5.5 (>100K)', input: 0.50, output: 2.50, cache_read: 0.05, cache_write: 0.625, context_length: null },
+  { id: 'minimax-m3.1-flash', name: 'MiniMax M3.1 Flash', input: 0.15, output: 0.60, cache_read: 0.015, cache_write: null, context_length: null },
+  { id: 'gpt-6-luna', name: 'GPT-6 Luna', input: 0.10, output: 0.50, cache_read: 0.01, cache_write: 0.125, context_length: null },
+  { id: 'gpt-6-luna-long', name: 'GPT-6 Luna (>272K)', input: 0.20, output: 0.75, cache_read: 0.02, cache_write: 0.25, context_length: null },
+  { id: 'deepseek-v4.1-flash-1214-fast', name: 'DeepSeek V4.1 Flash 1214 Fast', input: 0.30, output: 1.20, cache_read: 0.006, cache_write: null, context_length: null },
   { id: 'qwen3.7-plus', name: 'Qwen3.7 Plus (≤256K)', input: 0.40, output: 1.60, cache_read: 0.04, cache_write: 0.50, context_length: 256000 },
   { id: 'qwen3.7-plus-long', name: 'Qwen3.7 Plus (>256K)', input: 1.20, output: 4.80, cache_read: 0.12, cache_write: 1.50, context_length: 1000000 },
-  { id: 'qwen3.6-plus', name: 'Qwen3.6 Plus (≤256K)', input: 0.50, output: 3.00, cache_read: 0.05, cache_write: 0.625, context_length: 256000 },
-  { id: 'qwen3.6-plus-long', name: 'Qwen3.6 Plus (>256K)', input: 2.00, output: 6.00, cache_read: 0.20, cache_write: 2.50, context_length: 1000000 },
-  { id: 'deepseek-v4-pro', name: 'DeepSeek V4 Pro', input: 1.74, output: 3.48, cache_read: 0.0145, cache_write: null, context_length: 1000000 },
-  { id: 'deepseek-v4-flash', name: 'DeepSeek V4 Flash', input: 0.14, output: 0.28, cache_read: 0.0028, cache_write: null, context_length: 1000000 },
+  { id: 'qwen3.8-flash', name: 'Qwen3.8 Flash', input: 0.15, output: 0.47, cache_read: 0.016, cache_write: 0.20, context_length: null },
+  { id: 'glm-5.3-flash', name: 'GLM-5.3-Flash', input: 0.15, output: 0.50, cache_read: 0.03, cache_write: null, context_length: null },
+  { id: 'longcat-2.5', name: 'LongCat-2.5', input: 0.30, output: 1.20, cache_read: 0.006, cache_write: 0, context_length: null },
+  { id: 'subq-savant-1.4', name: 'SubQ Savant 1.4', input: 0.10, output: 0.50, cache_read: 0.01, cache_write: null, context_length: null },
+  { id: 'subq-savant-1.5', name: 'SubQ Savant 1.5', input: 0.10, output: 0.50, cache_read: 0.01, cache_write: null, context_length: null },
+  { id: 'mimo-v2.6-flash', name: 'MiMo-V2.6-Flash', input: 0.14, output: 0.28, cache_read: 0.0028, cache_write: null, context_length: null },
+  { id: 'muse-ember-1.1', name: 'Muse Ember 1.1', input: 0.07, output: 0.35, cache_read: 0.002, cache_write: null, context_length: null },
+  { id: 'deepseek-v4.1-flash-1214', name: 'DeepSeek V4.1 Flash 1214', input: 0.15, output: 0.60, cache_read: 0.003, cache_write: null, context_length: null },
+  { id: 'hy4.1-flash', name: 'Hy4.1 flash', input: 0.07, output: 0.281, cache_read: 0.003, cache_write: null, context_length: null },
 ];
 
 function parseOpenCodeGo() {
@@ -1235,9 +1258,12 @@ async function fetchOpenCodeGoPricing() {
   // Manually maintained — update when Umans changes pricing at https://api.code.umans.ai/v1/models
 
   const UMANS_MODELS = [
-    { id: 'umans-kimi-k2.7', name: 'Umans Kimi K2.7 Code', input: 0.95, output: 4.00, cache_read: 0.19, context_length: 262144 },
-    { id: 'umans-glm-5.2',    name: 'Umans GLM 5.2',       input: 1.40, output: 4.40, cache_read: 0.26, context_length: 405504 },
-    { id: 'umans-flash',      name: 'Umans Flash',          input: 0.15, output: 1.00, cache_read: 0.05, context_length: 262144 },
+    { id: 'umans-coder',                name: 'Umans Coder',                input: 0.15, output: 0.60, cache_read: 0.028, context_length: 1048576 },
+    { id: 'umans-deepseek-v4.1-flash',  name: 'Umans DeepSeek V4.1 Flash',  input: 0.15, output: 0.60, cache_read: 0.028, context_length: 1048576 },
+    { id: 'umans-flash',                name: 'Umans Flash',                input: 0.15, output: 0.60, cache_read: 0.028, context_length: 1048576 },
+    { id: 'umans-glm-5.4',              name: 'Umans GLM 5.4',              input: 1.40, output: 4.40, cache_read: 0.26,  context_length: 1048576 },
+    { id: 'umans-kimi-k3.1-pro',        name: 'Umans Kimi K3.1 Pro',        input: 2.00, output: 10.00, cache_read: 0.20, context_length: 1048576 },
+    { id: 'umans-ergo',                 name: 'Umans Ergo',                 input: 1.00, output: 3.00, cache_read: 0.03,  cache_write: 1.25, context_length: 1048576 },
     ];
 
   function parseUmansHardcoded() {
@@ -1248,7 +1274,7 @@ async function fetchOpenCodeGoPricing() {
       quantization: null,
       discount: 0,
       context_length: m.context_length || null,
-      pricing: { input: m.input, output: m.output, cache_read: m.cache_read || null, cache_write: null },
+      pricing: { input: m.input, output: m.output, cache_read: m.cache_read || null, cache_write: m.cache_write ?? null },
     }));
   }
 
