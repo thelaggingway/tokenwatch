@@ -1262,6 +1262,8 @@ async function fetchOpenCodeGoPricing() {
     { id: 'umans-deepseek-v4.1-flash',  name: 'Umans DeepSeek V4.1 Flash',  input: 0.15, output: 0.60, cache_read: 0.028, context_length: 1048576 },
     { id: 'umans-flash',                name: 'Umans Flash',                input: 0.15, output: 0.60, cache_read: 0.028, context_length: 1048576 },
     { id: 'umans-glm-5.4',              name: 'Umans GLM 5.4',              input: 1.40, output: 4.40, cache_read: 0.26,  context_length: 1048576 },
+    { id: 'umans-kimi-k3.1-pro',        name: 'Umans Kimi K3.1 Pro',        input: 2.00, output: 10.00, cache_read: 0.20, context_length: 1048576 },
+    { id: 'umans-ergo',                 name: 'Umans Ergo',                 input: 1.00, output: 3.00, cache_read: 0.03,  cache_write: 1.25, context_length: 1048576 },
     ];
 
   function parseUmansHardcoded() {
@@ -1272,7 +1274,7 @@ async function fetchOpenCodeGoPricing() {
       quantization: null,
       discount: 0,
       context_length: m.context_length || null,
-      pricing: { input: m.input, output: m.output, cache_read: m.cache_read || null, cache_write: null },
+      pricing: { input: m.input, output: m.output, cache_read: m.cache_read || null, cache_write: m.cache_write ?? null },
     }));
   }
 

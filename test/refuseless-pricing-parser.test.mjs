@@ -84,6 +84,14 @@ test('parseRefuselessPricingHtml takes the fraction from a "% off" badge when no
   assert.equal(row.discount, 0.3);
 });
 
+test('parseRefuselessPricingHtml reads the copy-button id inside an attributed span', () => {
+  const html = `<table><tbody><tr class="pt-row"><td><span class="pt-title"><a class="pt-name" href="/models/x">X Model</a></span><button type="button" class="pt-id" aria-label="Copy x-model"><span title="x-model">x-model</span><svg></svg></button></td><td data-label="Input">$1.00</td><td data-label="Output">$2.00</td><td data-label="Cached">$0.15</td><td data-label="Context">1M</td></tr></tbody></table>`;
+  const rows = parseRefuselessPricingHtml(html);
+  assert.deepEqual(rows.map((r) => r.id), ['x-model']);
+  assert.equal(rows[0].input, 1);
+  assert.equal(rows[0].output, 2);
+});
+
 test('parseRefuselessPricingHtml keeps a badge inside the name link out of the model name', () => {
   const html = `<table><tbody><tr class="pt-row"><td><span class="pt-title"><a class="pt-name" href="/models/x">X Model <span class="pt-tag">Best at cyber</span></a></span><button class="pt-id"><span>x-model</span></button></td><td data-label="Input">$1.00</td><td data-label="Output">$2.00</td><td data-label="Cached">$0.10</td><td data-label="Context">1M</td></tr></tbody></table>`;
   assert.equal(parseRefuselessPricingHtml(html)[0].name, 'X Model');
